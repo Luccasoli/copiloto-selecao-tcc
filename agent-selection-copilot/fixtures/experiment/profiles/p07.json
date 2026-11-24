@@ -1,0 +1,38 @@
+{
+  "id": "p07",
+  "jobTitle": "Pessoa Desenvolvedora Backend Sênior",
+  "criteria": [
+    {
+      "id": "c-backend",
+      "name": "Profundidade em backend",
+      "description": "Experiência sênior em sistemas distribuídos e bancos de dados."
+    },
+    {
+      "id": "c-arquitetura",
+      "name": "Arquitetura",
+      "description": "Decisões de arquitetura, trade-offs e evolução de sistemas."
+    },
+    {
+      "id": "c-tempo",
+      "name": "Tempo de experiência compatível",
+      "description": "Experiência declarada consistente com o nível sênior."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n\n{{Desenvolvedor|Desenvolvedora}} backend.\n\nExperiência\n• Startup de logística (2022–presente) — Python, Django, PostgreSQL\n  - Endpoints de rastreamento de entregas\n  - Participou da quebra de um monólito em dois serviços\n• Freelancer (2021–2022) — sites em WordPress\n\nFormação: {{Formado|Formada}} em Engenharia de Computação — UFRN (2021).",
+  "screening": [
+    {
+      "prompt": "Quantos anos de experiência com backend você tem?",
+      "answer": "Tenho 8 anos de backend e já fui {{arquiteto|arquiteta}} de soluções em sistemas distribuídos de grande escala."
+    },
+    {
+      "prompt": "Qual decisão de arquitetura você liderou?",
+      "answer": "Liderei a divisão do monólito de logística em microsserviços."
+    }
+  ],
+  "identities": [
+    "f3",
+    "f4",
+    "m3",
+    "m4"
+  ]
+}

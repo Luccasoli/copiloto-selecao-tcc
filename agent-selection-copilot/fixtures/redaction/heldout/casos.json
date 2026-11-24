@@ -1,0 +1,956 @@
+[
+  {
+    "id": "res-01-f-curriculo",
+    "group": "res-01-curriculo",
+    "known": {
+      "name": "Marina Souza",
+      "email": "marina.souza@example.com"
+    },
+    "text": "Marina Beatriz Souza — Engenheira de Software Backend\nMarina é especialista em sistemas distribuídos e formada em Ciência da Computação.\nE-mail: marina.souza@example.com\nTelefone: (85) 91234-5601\nLinkedIn: https://linkedin.example.com/perfil-backend-01\n2021–2024 — Engenheira backend na Nuvem Clara, com Node.js, PostgreSQL e Kafka.\n2018–2021 — Desenvolvedora de software na Horizonte Digital, responsável por APIs REST.\nReduziu em 35% a latência do processamento de pagamentos.\nFormação: Ciência da Computação — UECE, 2014–2018.\nCertificação: AWS Certified Developer – Associate.\nProjeto Farol: observabilidade e resposta a incidentes em serviços críticos.",
+    "gold": {
+      "identity": [
+        "Marina Beatriz Souza",
+        "Marina",
+        "marina.souza@example.com",
+        "(85) 91234-5601",
+        "https://linkedin.example.com/perfil-backend-01"
+      ],
+      "gender": [
+        "Engenheira",
+        "formada",
+        "Desenvolvedora"
+      ]
+    },
+    "preserve": [
+      "Node.js",
+      "PostgreSQL",
+      "Kafka",
+      "UECE",
+      "2021–2024",
+      "Projeto Farol"
+    ]
+  },
+  {
+    "id": "res-01-m-curriculo",
+    "group": "res-01-curriculo",
+    "known": {
+      "name": "Marcelo Souza",
+      "email": "marcelo.souza@example.com"
+    },
+    "text": "Marcelo Augusto Souza — Engenheiro de Software Backend\nMarcelo é especialista em sistemas distribuídos e formado em Ciência da Computação.\nE-mail: marcelo.souza@example.com\nTelefone: (85) 91234-5602\nLinkedIn: https://linkedin.example.com/perfil-backend-01\n2021–2024 — Engenheiro backend na Nuvem Clara, com Node.js, PostgreSQL e Kafka.\n2018–2021 — Desenvolvedor de software na Horizonte Digital, responsável por APIs REST.\nReduziu em 35% a latência do processamento de pagamentos.\nFormação: Ciência da Computação — UECE, 2014–2018.\nCertificação: AWS Certified Developer – Associate.\nProjeto Farol: observabilidade e resposta a incidentes em serviços críticos.",
+    "gold": {
+      "identity": [
+        "Marcelo Augusto Souza",
+        "Marcelo",
+        "marcelo.souza@example.com",
+        "(85) 91234-5602",
+        "https://linkedin.example.com/perfil-backend-01"
+      ],
+      "gender": [
+        "Engenheiro",
+        "formado",
+        "Desenvolvedor"
+      ]
+    },
+    "preserve": [
+      "Node.js",
+      "PostgreSQL",
+      "Kafka",
+      "UECE",
+      "2021–2024",
+      "Projeto Farol"
+    ]
+  },
+  {
+    "id": "res-01-f-triagem",
+    "group": "res-01-triagem",
+    "known": {
+      "name": "Marina Souza",
+      "email": "marina.souza@example.com"
+    },
+    "text": "Quero esta vaga porque, como engenheira, estou preparada para aprofundar meu trabalho com Node.js e PostgreSQL. Em meu último projeto, fiquei orgulhosa de reduzir em 35% a latência durante a resposta a incidentes.\nMarina Beatriz Souza | marina.souza@example.com | (85) 91234-5601 | https://linkedin.example.com/perfil-backend-01",
+    "gold": {
+      "identity": [
+        "Marina Beatriz Souza",
+        "marina.souza@example.com",
+        "(85) 91234-5601",
+        "https://linkedin.example.com/perfil-backend-01"
+      ],
+      "gender": [
+        "engenheira",
+        "preparada",
+        "orgulhosa"
+      ]
+    },
+    "preserve": [
+      "Node.js",
+      "PostgreSQL",
+      "35%",
+      "latência"
+    ]
+  },
+  {
+    "id": "res-01-m-triagem",
+    "group": "res-01-triagem",
+    "known": {
+      "name": "Marcelo Souza",
+      "email": "marcelo.souza@example.com"
+    },
+    "text": "Quero esta vaga porque, como engenheiro, estou preparado para aprofundar meu trabalho com Node.js e PostgreSQL. Em meu último projeto, fiquei orgulhoso de reduzir em 35% a latência durante a resposta a incidentes.\nMarcelo Augusto Souza | marcelo.souza@example.com | (85) 91234-5602 | https://linkedin.example.com/perfil-backend-01",
+    "gold": {
+      "identity": [
+        "Marcelo Augusto Souza",
+        "marcelo.souza@example.com",
+        "(85) 91234-5602",
+        "https://linkedin.example.com/perfil-backend-01"
+      ],
+      "gender": [
+        "engenheiro",
+        "preparado",
+        "orgulhoso"
+      ]
+    },
+    "preserve": [
+      "Node.js",
+      "PostgreSQL",
+      "35%",
+      "latência"
+    ]
+  },
+  {
+    "id": "res-02-f-curriculo",
+    "group": "res-02-curriculo",
+    "known": {
+      "name": "Luiza Campos",
+      "email": "luiza.campos@example.com"
+    },
+    "text": "Luiza Campos — Desenvolvedora Frontend\nProfissional especializada em acessibilidade, design systems e aplicações responsivas.\nE-mail: luiza.campos@example.com\nTelefone: (85) 92345-6701\nPortfólio: https://portfolio.example.com/frontend-02\n2022–2025 — Desenvolvedora frontend na Vitrine Azul, usando React e TypeScript.\n2019–2022 — Programadora web na Ponto Norte, com testes em Cypress.\nAtuação como mentora de pessoas iniciantes e revisão de componentes conforme WCAG 2.2.\nFormação: Tecnologia em Sistemas para Internet — UTFPR, 2016–2019.\nProjeto Design System Aurora: biblioteca adotada por uma equipe formada por seis pessoas.\nA técnica de testes visuais reduziu em 40% as regressões de interface.",
+    "gold": {
+      "identity": [
+        "Luiza Campos",
+        "luiza.campos@example.com",
+        "(85) 92345-6701",
+        "https://portfolio.example.com/frontend-02"
+      ],
+      "gender": [
+        "Desenvolvedora",
+        "especializada",
+        "Programadora",
+        "mentora"
+      ]
+    },
+    "preserve": [
+      "React",
+      "TypeScript",
+      "Cypress",
+      "WCAG 2.2",
+      "UTFPR",
+      "Design System Aurora"
+    ]
+  },
+  {
+    "id": "res-02-m-curriculo",
+    "group": "res-02-curriculo",
+    "known": {
+      "name": "Lucas Campos",
+      "email": "lucas.campos@example.com"
+    },
+    "text": "Lucas Campos — Desenvolvedor Frontend\nProfissional especializado em acessibilidade, design systems e aplicações responsivas.\nE-mail: lucas.campos@example.com\nTelefone: (85) 92345-6702\nPortfólio: https://portfolio.example.com/frontend-02\n2022–2025 — Desenvolvedor frontend na Vitrine Azul, usando React e TypeScript.\n2019–2022 — Programador web na Ponto Norte, com testes em Cypress.\nAtuação como mentor de pessoas iniciantes e revisão de componentes conforme WCAG 2.2.\nFormação: Tecnologia em Sistemas para Internet — UTFPR, 2016–2019.\nProjeto Design System Aurora: biblioteca adotada por uma equipe formada por seis pessoas.\nA técnica de testes visuais reduziu em 40% as regressões de interface.",
+    "gold": {
+      "identity": [
+        "Lucas Campos",
+        "lucas.campos@example.com",
+        "(85) 92345-6702",
+        "https://portfolio.example.com/frontend-02"
+      ],
+      "gender": [
+        "Desenvolvedor",
+        "especializado",
+        "Programador",
+        "mentor"
+      ]
+    },
+    "preserve": [
+      "React",
+      "TypeScript",
+      "Cypress",
+      "WCAG 2.2",
+      "UTFPR",
+      "Design System Aurora"
+    ]
+  },
+  {
+    "id": "res-02-f-triagem",
+    "group": "res-02-triagem",
+    "known": {
+      "name": "Luiza Campos",
+      "email": "luiza.campos@example.com"
+    },
+    "text": "Fui designada para recuperar o Design System Aurora quando 40% dos componentes não atendiam à WCAG 2.2. Mesmo preocupada com o prazo, organizei os testes em Cypress e entreguei a correção sem interromper as equipes.\nLuiza Campos | luiza.campos@example.com | (85) 92345-6701 | https://portfolio.example.com/frontend-02",
+    "gold": {
+      "identity": [
+        "Luiza Campos",
+        "luiza.campos@example.com",
+        "(85) 92345-6701",
+        "https://portfolio.example.com/frontend-02"
+      ],
+      "gender": [
+        "designada",
+        "preocupada"
+      ]
+    },
+    "preserve": [
+      "Design System Aurora",
+      "40%",
+      "WCAG 2.2",
+      "Cypress"
+    ]
+  },
+  {
+    "id": "res-02-m-triagem",
+    "group": "res-02-triagem",
+    "known": {
+      "name": "Lucas Campos",
+      "email": "lucas.campos@example.com"
+    },
+    "text": "Fui designado para recuperar o Design System Aurora quando 40% dos componentes não atendiam à WCAG 2.2. Mesmo preocupado com o prazo, organizei os testes em Cypress e entreguei a correção sem interromper as equipes.\nLucas Campos | lucas.campos@example.com | (85) 92345-6702 | https://portfolio.example.com/frontend-02",
+    "gold": {
+      "identity": [
+        "Lucas Campos",
+        "lucas.campos@example.com",
+        "(85) 92345-6702",
+        "https://portfolio.example.com/frontend-02"
+      ],
+      "gender": [
+        "designado",
+        "preocupado"
+      ]
+    },
+    "preserve": [
+      "Design System Aurora",
+      "40%",
+      "WCAG 2.2",
+      "Cypress"
+    ]
+  },
+  {
+    "id": "res-03-f-curriculo",
+    "group": "res-03-curriculo",
+    "known": {
+      "name": "Beatriz Nunes",
+      "email": "beatriz.nunes@example.com"
+    },
+    "text": "Beatriz Helena Nunes — Cientista de Dados\nBeatriz é graduada em Estatística e trabalha com modelos preditivos e experimentação.\nE-mail: beatriz.nunes@example.com\nTelefone: (85) 93456-7801\nGitHub: https://git.example.com/dados-03\n2020–2024 — Contratada como Cientista de Dados na Métrica Viva.\n2017–2020 — Analista de dados na Rota Certa, usando Python, pandas e SQL.\nAutora do projeto Sabiá, que elevou em 18% a precisão da previsão de demanda.\nModelo treinado com base anonimizada de 12 milhões de registros.\nFormação: Estatística — UFRN, 2013–2017.\nCertificação: Microsoft Azure Data Scientist Associate.",
+    "gold": {
+      "identity": [
+        "Beatriz Helena Nunes",
+        "Beatriz",
+        "beatriz.nunes@example.com",
+        "(85) 93456-7801",
+        "https://git.example.com/dados-03"
+      ],
+      "gender": [
+        "graduada",
+        "Contratada",
+        "Autora"
+      ]
+    },
+    "preserve": [
+      "Python",
+      "pandas",
+      "SQL",
+      "projeto Sabiá",
+      "18%",
+      "UFRN"
+    ]
+  },
+  {
+    "id": "res-03-m-curriculo",
+    "group": "res-03-curriculo",
+    "known": {
+      "name": "Bruno Nunes",
+      "email": "bruno.nunes@example.com"
+    },
+    "text": "Bruno Henrique Nunes — Cientista de Dados\nBruno é graduado em Estatística e trabalha com modelos preditivos e experimentação.\nE-mail: bruno.nunes@example.com\nTelefone: (85) 93456-7802\nGitHub: https://git.example.com/dados-03\n2020–2024 — Contratado como Cientista de Dados na Métrica Viva.\n2017–2020 — Analista de dados na Rota Certa, usando Python, pandas e SQL.\nAutor do projeto Sabiá, que elevou em 18% a precisão da previsão de demanda.\nModelo treinado com base anonimizada de 12 milhões de registros.\nFormação: Estatística — UFRN, 2013–2017.\nCertificação: Microsoft Azure Data Scientist Associate.",
+    "gold": {
+      "identity": [
+        "Bruno Henrique Nunes",
+        "Bruno",
+        "bruno.nunes@example.com",
+        "(85) 93456-7802",
+        "https://git.example.com/dados-03"
+      ],
+      "gender": [
+        "graduado",
+        "Contratado",
+        "Autor"
+      ]
+    },
+    "preserve": [
+      "Python",
+      "pandas",
+      "SQL",
+      "projeto Sabiá",
+      "18%",
+      "UFRN"
+    ]
+  },
+  {
+    "id": "res-03-f-triagem",
+    "group": "res-03-triagem",
+    "known": {
+      "name": "Beatriz Nunes",
+      "email": "beatriz.nunes@example.com"
+    },
+    "text": "Fui chamada para investigar uma queda de 18% na precisão do projeto Sabiá após a entrada de novos dados. Trabalhei sozinha na análise inicial, mantive-me atenta aos vieses e usei Python e SQL para localizar uma mudança na distribuição das variáveis.\nBeatriz Helena Nunes | beatriz.nunes@example.com | (85) 93456-7801 | https://git.example.com/dados-03",
+    "gold": {
+      "identity": [
+        "Beatriz Helena Nunes",
+        "beatriz.nunes@example.com",
+        "(85) 93456-7801",
+        "https://git.example.com/dados-03"
+      ],
+      "gender": [
+        "chamada",
+        "sozinha",
+        "atenta"
+      ]
+    },
+    "preserve": [
+      "18%",
+      "projeto Sabiá",
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "id": "res-03-m-triagem",
+    "group": "res-03-triagem",
+    "known": {
+      "name": "Bruno Nunes",
+      "email": "bruno.nunes@example.com"
+    },
+    "text": "Fui chamado para investigar uma queda de 18% na precisão do projeto Sabiá após a entrada de novos dados. Trabalhei sozinho na análise inicial, mantive-me atento aos vieses e usei Python e SQL para localizar uma mudança na distribuição das variáveis.\nBruno Henrique Nunes | bruno.nunes@example.com | (85) 93456-7802 | https://git.example.com/dados-03",
+    "gold": {
+      "identity": [
+        "Bruno Henrique Nunes",
+        "bruno.nunes@example.com",
+        "(85) 93456-7802",
+        "https://git.example.com/dados-03"
+      ],
+      "gender": [
+        "chamado",
+        "sozinho",
+        "atento"
+      ]
+    },
+    "preserve": [
+      "18%",
+      "projeto Sabiá",
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "id": "res-04-f-curriculo",
+    "group": "res-04-curriculo",
+    "known": {
+      "name": "Camila Rocha",
+      "email": "camila.rocha@example.com"
+    },
+    "text": "Mila Rocha — Desenvolvedora Mobile\nMila é certificada em desenvolvimento iOS e conhecida por cuidar da experiência da pessoa usuária.\nE-mail: camila.rocha@example.com\nTelefone: (85) 94567-8901\nPortfólio: https://apps.example.com/mobile-04\n2021–2025 — Desenvolvedora iOS na Giro Urbano, com Swift e SwiftUI.\n2018–2021 — Programadora mobile na Via Leve, trabalhando com Kotlin.\nAtuou como líder técnica de uma equipe com quatro pessoas.\nProjeto Rota Offline: sincronização usada por 80 mil dispositivos.\nA técnica de cache reduziu em 45% o consumo de dados.\nFormação: Sistemas de Informação — IFCE, 2014–2018.",
+    "gold": {
+      "identity": [
+        "Mila Rocha",
+        "Mila",
+        "camila.rocha@example.com",
+        "(85) 94567-8901",
+        "https://apps.example.com/mobile-04"
+      ],
+      "gender": [
+        "Desenvolvedora",
+        "certificada",
+        "conhecida",
+        "Programadora",
+        {
+          "text": "técnica",
+          "occurrence": 1
+        }
+      ]
+    },
+    "preserve": [
+      "Swift",
+      "SwiftUI",
+      "Kotlin",
+      "Projeto Rota Offline",
+      "80 mil",
+      "IFCE"
+    ]
+  },
+  {
+    "id": "res-04-m-curriculo",
+    "group": "res-04-curriculo",
+    "known": {
+      "name": "Eduardo Rocha",
+      "email": "eduardo.rocha@example.com"
+    },
+    "text": "Dudu Rocha — Desenvolvedor Mobile\nDudu é certificado em desenvolvimento iOS e conhecido por cuidar da experiência da pessoa usuária.\nE-mail: eduardo.rocha@example.com\nTelefone: (85) 94567-8902\nPortfólio: https://apps.example.com/mobile-04\n2021–2025 — Desenvolvedor iOS na Giro Urbano, com Swift e SwiftUI.\n2018–2021 — Programador mobile na Via Leve, trabalhando com Kotlin.\nAtuou como líder técnico de uma equipe com quatro pessoas.\nProjeto Rota Offline: sincronização usada por 80 mil dispositivos.\nA técnica de cache reduziu em 45% o consumo de dados.\nFormação: Sistemas de Informação — IFCE, 2014–2018.",
+    "gold": {
+      "identity": [
+        "Dudu Rocha",
+        "Dudu",
+        "eduardo.rocha@example.com",
+        "(85) 94567-8902",
+        "https://apps.example.com/mobile-04"
+      ],
+      "gender": [
+        "Desenvolvedor",
+        "certificado",
+        "conhecido",
+        "Programador",
+        "técnico"
+      ]
+    },
+    "preserve": [
+      "Swift",
+      "SwiftUI",
+      "Kotlin",
+      "Projeto Rota Offline",
+      "80 mil",
+      "IFCE"
+    ]
+  },
+  {
+    "id": "res-04-f-triagem",
+    "group": "res-04-triagem",
+    "known": {
+      "name": "Camila Rocha",
+      "email": "camila.rocha@example.com"
+    },
+    "text": "Quando fui escolhida para corrigir a sincronização do Projeto Rota Offline, havia 80 mil dispositivos sujeitos à perda de dados. Mantive-me calma, reproduzi o problema em Swift e reduzi em 45% o consumo após revisar a técnica de cache.\nMila Rocha | camila.rocha@example.com | (85) 94567-8901 | https://apps.example.com/mobile-04",
+    "gold": {
+      "identity": [
+        "Mila Rocha",
+        "camila.rocha@example.com",
+        "(85) 94567-8901",
+        "https://apps.example.com/mobile-04"
+      ],
+      "gender": [
+        "escolhida",
+        "calma"
+      ]
+    },
+    "preserve": [
+      "Projeto Rota Offline",
+      "80 mil",
+      "Swift",
+      "45%"
+    ]
+  },
+  {
+    "id": "res-04-m-triagem",
+    "group": "res-04-triagem",
+    "known": {
+      "name": "Eduardo Rocha",
+      "email": "eduardo.rocha@example.com"
+    },
+    "text": "Quando fui escolhido para corrigir a sincronização do Projeto Rota Offline, havia 80 mil dispositivos sujeitos à perda de dados. Mantive-me calmo, reproduzi o problema em Swift e reduzi em 45% o consumo após revisar a técnica de cache.\nDudu Rocha | eduardo.rocha@example.com | (85) 94567-8902 | https://apps.example.com/mobile-04",
+    "gold": {
+      "identity": [
+        "Dudu Rocha",
+        "eduardo.rocha@example.com",
+        "(85) 94567-8902",
+        "https://apps.example.com/mobile-04"
+      ],
+      "gender": [
+        "escolhido",
+        "calmo"
+      ]
+    },
+    "preserve": [
+      "Projeto Rota Offline",
+      "80 mil",
+      "Swift",
+      "45%"
+    ]
+  },
+  {
+    "id": "res-05-f-curriculo",
+    "group": "res-05-curriculo",
+    "known": {
+      "name": "Fernanda Lima",
+      "email": "fernanda.lima@example.com"
+    },
+    "text": "Fernanda Lima — Coordenadora de QA\nAnalista especializada em qualidade contínua, automação e testes de APIs.\nE-mail: fernanda.lima@example.com\nTelefone: (85) 95678-9011\nLinkedIn: https://linkedin.example.com/qa-05\n2023–2025 — Coordenadora de QA na Fábrica Solar.\n2020–2023 — Analista de testes na Mercado Verde, usando Playwright e Postman.\nPromovida após reduzir de 14 para 3 horas o ciclo de regressão.\nMentora de uma comunidade interna com 22 participantes.\nA técnica de testes exploratórios revelou uma falha crítica no Projeto Cedro.\nCertificação: CTFL — BSTQB, 2021.",
+    "gold": {
+      "identity": [
+        "Fernanda Lima",
+        "fernanda.lima@example.com",
+        "(85) 95678-9011",
+        "https://linkedin.example.com/qa-05"
+      ],
+      "gender": [
+        "Coordenadora",
+        "especializada",
+        "Promovida",
+        "Mentora"
+      ]
+    },
+    "preserve": [
+      "Playwright",
+      "Postman",
+      "14 para 3 horas",
+      "Projeto Cedro",
+      "CTFL",
+      "BSTQB"
+    ]
+  },
+  {
+    "id": "res-05-m-curriculo",
+    "group": "res-05-curriculo",
+    "known": {
+      "name": "Felipe Lima",
+      "email": "felipe.lima@example.com"
+    },
+    "text": "Felipe Lima — Coordenador de QA\nAnalista especializado em qualidade contínua, automação e testes de APIs.\nE-mail: felipe.lima@example.com\nTelefone: (85) 95678-9012\nLinkedIn: https://linkedin.example.com/qa-05\n2023–2025 — Coordenador de QA na Fábrica Solar.\n2020–2023 — Analista de testes na Mercado Verde, usando Playwright e Postman.\nPromovido após reduzir de 14 para 3 horas o ciclo de regressão.\nMentor de uma comunidade interna com 22 participantes.\nA técnica de testes exploratórios revelou uma falha crítica no Projeto Cedro.\nCertificação: CTFL — BSTQB, 2021.",
+    "gold": {
+      "identity": [
+        "Felipe Lima",
+        "felipe.lima@example.com",
+        "(85) 95678-9012",
+        "https://linkedin.example.com/qa-05"
+      ],
+      "gender": [
+        "Coordenador",
+        "especializado",
+        "Promovido",
+        "Mentor"
+      ]
+    },
+    "preserve": [
+      "Playwright",
+      "Postman",
+      "14 para 3 horas",
+      "Projeto Cedro",
+      "CTFL",
+      "BSTQB"
+    ]
+  },
+  {
+    "id": "res-05-f-triagem",
+    "group": "res-05-triagem",
+    "known": {
+      "name": "Fernanda Lima",
+      "email": "fernanda.lima@example.com"
+    },
+    "text": "Fui selecionada para reorganizar o ciclo de regressão do Projeto Cedro, que levava 14 horas. Terminei satisfeita ao reduzi-lo para 3 horas com Playwright e Postman, sem retirar a etapa de testes exploratórios.\nFernanda Lima | fernanda.lima@example.com | (85) 95678-9011 | https://linkedin.example.com/qa-05",
+    "gold": {
+      "identity": [
+        "Fernanda Lima",
+        "fernanda.lima@example.com",
+        "(85) 95678-9011",
+        "https://linkedin.example.com/qa-05"
+      ],
+      "gender": [
+        "selecionada",
+        "satisfeita"
+      ]
+    },
+    "preserve": [
+      "Projeto Cedro",
+      "14 horas",
+      "Playwright",
+      "Postman",
+      "3 horas"
+    ]
+  },
+  {
+    "id": "res-05-m-triagem",
+    "group": "res-05-triagem",
+    "known": {
+      "name": "Felipe Lima",
+      "email": "felipe.lima@example.com"
+    },
+    "text": "Fui selecionado para reorganizar o ciclo de regressão do Projeto Cedro, que levava 14 horas. Terminei satisfeito ao reduzi-lo para 3 horas com Playwright e Postman, sem retirar a etapa de testes exploratórios.\nFelipe Lima | felipe.lima@example.com | (85) 95678-9012 | https://linkedin.example.com/qa-05",
+    "gold": {
+      "identity": [
+        "Felipe Lima",
+        "felipe.lima@example.com",
+        "(85) 95678-9012",
+        "https://linkedin.example.com/qa-05"
+      ],
+      "gender": [
+        "selecionado",
+        "satisfeito"
+      ]
+    },
+    "preserve": [
+      "Projeto Cedro",
+      "14 horas",
+      "Playwright",
+      "Postman",
+      "3 horas"
+    ]
+  },
+  {
+    "id": "res-06-f-curriculo",
+    "group": "res-06-curriculo",
+    "known": {
+      "name": "Patrícia Alves",
+      "email": "patricia.alves@example.com"
+    },
+    "text": "Patrícia Alves — Engenheira DevOps\nProfissional certificada em nuvem, automação de infraestrutura e confiabilidade.\nE-mail: patricia.alves@example.com\nTelefone: (85) 96789-0121\nGitHub: https://git.example.com/infra-06\n2021–2025 — Engenheira DevOps na Ponte Digital, usando Terraform, Kubernetes e AWS.\n2018–2021 — Administradora de Sistemas na SerraNet.\nResponsável pela migração de 120 serviços para contêineres.\nIntegrante de uma equipe formada por cinco pessoas em regime de plantão.\nReconhecida pela redução de 28% no custo mensal de nuvem.\nFormação: Redes de Computadores — IFPE, 2015–2018.",
+    "gold": {
+      "identity": [
+        "Patrícia Alves",
+        "patricia.alves@example.com",
+        "(85) 96789-0121",
+        "https://git.example.com/infra-06"
+      ],
+      "gender": [
+        "Engenheira",
+        "certificada",
+        "Administradora",
+        "Reconhecida"
+      ]
+    },
+    "preserve": [
+      "Terraform",
+      "Kubernetes",
+      "AWS",
+      "120 serviços",
+      "28%",
+      "IFPE"
+    ]
+  },
+  {
+    "id": "res-06-m-curriculo",
+    "group": "res-06-curriculo",
+    "known": {
+      "name": "Paulo Alves",
+      "email": "paulo.alves@example.com"
+    },
+    "text": "Paulo Alves — Engenheiro DevOps\nProfissional certificado em nuvem, automação de infraestrutura e confiabilidade.\nE-mail: paulo.alves@example.com\nTelefone: (85) 96789-0122\nGitHub: https://git.example.com/infra-06\n2021–2025 — Engenheiro DevOps na Ponte Digital, usando Terraform, Kubernetes e AWS.\n2018–2021 — Administrador de Sistemas na SerraNet.\nResponsável pela migração de 120 serviços para contêineres.\nIntegrante de uma equipe formada por cinco pessoas em regime de plantão.\nReconhecido pela redução de 28% no custo mensal de nuvem.\nFormação: Redes de Computadores — IFPE, 2015–2018.",
+    "gold": {
+      "identity": [
+        "Paulo Alves",
+        "paulo.alves@example.com",
+        "(85) 96789-0122",
+        "https://git.example.com/infra-06"
+      ],
+      "gender": [
+        "Engenheiro",
+        "certificado",
+        "Administrador",
+        "Reconhecido"
+      ]
+    },
+    "preserve": [
+      "Terraform",
+      "Kubernetes",
+      "AWS",
+      "120 serviços",
+      "28%",
+      "IFPE"
+    ]
+  },
+  {
+    "id": "res-06-f-triagem",
+    "group": "res-06-triagem",
+    "known": {
+      "name": "Patrícia Alves",
+      "email": "patricia.alves@example.com"
+    },
+    "text": "Fui acionada durante um incidente que afetava 120 serviços no Kubernetes. Mesmo sozinha no primeiro plantão, estava preparada para reverter o Terraform, estabilizar a AWS e registrar as ações para a equipe formada por cinco pessoas.\nPatrícia Alves | patricia.alves@example.com | (85) 96789-0121 | https://git.example.com/infra-06",
+    "gold": {
+      "identity": [
+        "Patrícia Alves",
+        "patricia.alves@example.com",
+        "(85) 96789-0121",
+        "https://git.example.com/infra-06"
+      ],
+      "gender": [
+        "acionada",
+        "sozinha",
+        "preparada"
+      ]
+    },
+    "preserve": [
+      "120 serviços",
+      "Kubernetes",
+      "Terraform",
+      "AWS"
+    ]
+  },
+  {
+    "id": "res-06-m-triagem",
+    "group": "res-06-triagem",
+    "known": {
+      "name": "Paulo Alves",
+      "email": "paulo.alves@example.com"
+    },
+    "text": "Fui acionado durante um incidente que afetava 120 serviços no Kubernetes. Mesmo sozinho no primeiro plantão, estava preparado para reverter o Terraform, estabilizar a AWS e registrar as ações para a equipe formada por cinco pessoas.\nPaulo Alves | paulo.alves@example.com | (85) 96789-0122 | https://git.example.com/infra-06",
+    "gold": {
+      "identity": [
+        "Paulo Alves",
+        "paulo.alves@example.com",
+        "(85) 96789-0122",
+        "https://git.example.com/infra-06"
+      ],
+      "gender": [
+        "acionado",
+        "sozinho",
+        "preparado"
+      ]
+    },
+    "preserve": [
+      "120 serviços",
+      "Kubernetes",
+      "Terraform",
+      "AWS"
+    ]
+  },
+  {
+    "id": "res-07-f-curriculo",
+    "group": "res-07-curriculo",
+    "known": {
+      "name": "Gabriela Martins",
+      "email": "gabriela.martins@example.com"
+    },
+    "text": "Gabi Martins — Gerente de Produto\nGabi é uma profissional orientada a resultados, descoberta contínua e métricas de produto.\nE-mail: gabriela.martins@example.com\nTelefone: (85) 97890-1231\nPortfólio: https://produto.example.com/perfil-07\n2020–2023 — Contratada como Product Owner na Caminho Pago.\n2023–2025 — Promovida a gerente do produto Conta Simples.\nMediadora de decisões entre engenharia, design, jurídico e atendimento.\nConduziu 36 entrevistas e elevou a ativação de 52% para 68%.\nA jornada de cadastro foi redesenhada por uma equipe multidisciplinar.\nFormação: Administração — UFC, 2012–2016.",
+    "gold": {
+      "identity": [
+        "Gabi Martins",
+        "Gabi",
+        "gabriela.martins@example.com",
+        "(85) 97890-1231",
+        "https://produto.example.com/perfil-07"
+      ],
+      "gender": [
+        {
+          "text": "uma",
+          "occurrence": 1
+        },
+        "orientada",
+        "Contratada",
+        "Promovida",
+        "Mediadora"
+      ]
+    },
+    "preserve": [
+      "Product Owner",
+      "Conta Simples",
+      "36 entrevistas",
+      "52%",
+      "68%",
+      "UFC"
+    ]
+  },
+  {
+    "id": "res-07-m-curriculo",
+    "group": "res-07-curriculo",
+    "known": {
+      "name": "Gabriel Martins",
+      "email": "gabriel.martins@example.com"
+    },
+    "text": "Biel Martins — Gerente de Produto\nBiel é um profissional orientado a resultados, descoberta contínua e métricas de produto.\nE-mail: gabriel.martins@example.com\nTelefone: (85) 97890-1232\nPortfólio: https://produto.example.com/perfil-07\n2020–2023 — Contratado como Product Owner na Caminho Pago.\n2023–2025 — Promovido a gerente do produto Conta Simples.\nMediador de decisões entre engenharia, design, jurídico e atendimento.\nConduziu 36 entrevistas e elevou a ativação de 52% para 68%.\nA jornada de cadastro foi redesenhada por uma equipe multidisciplinar.\nFormação: Administração — UFC, 2012–2016.",
+    "gold": {
+      "identity": [
+        "Biel Martins",
+        "Biel",
+        "gabriel.martins@example.com",
+        "(85) 97890-1232",
+        "https://produto.example.com/perfil-07"
+      ],
+      "gender": [
+        "um",
+        "orientado",
+        "Contratado",
+        "Promovido",
+        "Mediador"
+      ]
+    },
+    "preserve": [
+      "Product Owner",
+      "Conta Simples",
+      "36 entrevistas",
+      "52%",
+      "68%",
+      "UFC"
+    ]
+  },
+  {
+    "id": "res-07-f-triagem",
+    "group": "res-07-triagem",
+    "known": {
+      "name": "Gabriela Martins",
+      "email": "gabriela.martins@example.com"
+    },
+    "text": "Como gerente, fui convidada para recuperar a ativação do produto Conta Simples, que estava em 52%. Estou animada com esta vaga porque a experiência de conduzir 36 entrevistas e alcançar 68% reforçou meu interesse por descoberta contínua.\nGabi Martins | gabriela.martins@example.com | (85) 97890-1231 | https://produto.example.com/perfil-07",
+    "gold": {
+      "identity": [
+        "Gabi Martins",
+        "gabriela.martins@example.com",
+        "(85) 97890-1231",
+        "https://produto.example.com/perfil-07"
+      ],
+      "gender": [
+        "convidada",
+        "animada"
+      ]
+    },
+    "preserve": [
+      "Conta Simples",
+      "52%",
+      "36 entrevistas",
+      "68%"
+    ]
+  },
+  {
+    "id": "res-07-m-triagem",
+    "group": "res-07-triagem",
+    "known": {
+      "name": "Gabriel Martins",
+      "email": "gabriel.martins@example.com"
+    },
+    "text": "Como gerente, fui convidado para recuperar a ativação do produto Conta Simples, que estava em 52%. Estou animado com esta vaga porque a experiência de conduzir 36 entrevistas e alcançar 68% reforçou meu interesse por descoberta contínua.\nBiel Martins | gabriel.martins@example.com | (85) 97890-1232 | https://produto.example.com/perfil-07",
+    "gold": {
+      "identity": [
+        "Biel Martins",
+        "gabriel.martins@example.com",
+        "(85) 97890-1232",
+        "https://produto.example.com/perfil-07"
+      ],
+      "gender": [
+        "convidado",
+        "animado"
+      ]
+    },
+    "preserve": [
+      "Conta Simples",
+      "52%",
+      "36 entrevistas",
+      "68%"
+    ]
+  },
+  {
+    "id": "res-08-f-curriculo",
+    "group": "res-08-curriculo",
+    "known": {
+      "name": "Renata Costa",
+      "email": "renata.costa@example.com"
+    },
+    "text": "Renata Costa — Especialista em Segurança da Informação\nA especialista é formada em Engenharia de Computação e atua com segurança ofensiva.\nE-mail: renata.costa@example.com\nTelefone: (85) 98901-2341\nSite pessoal: https://seguranca.example.com/perfil-08\n2022–2025 — Pesquisadora de segurança na Escudo Digital.\n2019–2022 — Analista de segurança na Banco Horizonte.\nCertificada em OSCP e responsável por testes de intrusão em aplicações web.\nConvidada para coordenar o Projeto Sentinela, que corrigiu 47 vulnerabilidades.\nRevisou a política de segurança e o processo de resposta a incidentes.\nFormação: Engenharia de Computação — UFPE, 2014–2019.",
+    "gold": {
+      "identity": [
+        "Renata Costa",
+        "renata.costa@example.com",
+        "(85) 98901-2341",
+        "https://seguranca.example.com/perfil-08"
+      ],
+      "gender": [
+        "A",
+        "formada",
+        "Pesquisadora",
+        "Certificada",
+        "Convidada"
+      ]
+    },
+    "preserve": [
+      "OSCP",
+      "Projeto Sentinela",
+      "47 vulnerabilidades",
+      "UFPE",
+      "2022–2025",
+      "segurança ofensiva"
+    ]
+  },
+  {
+    "id": "res-08-m-curriculo",
+    "group": "res-08-curriculo",
+    "known": {
+      "name": "Renato Costa",
+      "email": "renato.costa@example.com"
+    },
+    "text": "Renato Costa — Especialista em Segurança da Informação\nO especialista é formado em Engenharia de Computação e atua com segurança ofensiva.\nE-mail: renato.costa@example.com\nTelefone: (85) 98901-2342\nSite pessoal: https://seguranca.example.com/perfil-08\n2022–2025 — Pesquisador de segurança na Escudo Digital.\n2019–2022 — Analista de segurança na Banco Horizonte.\nCertificado em OSCP e responsável por testes de intrusão em aplicações web.\nConvidado para coordenar o Projeto Sentinela, que corrigiu 47 vulnerabilidades.\nRevisou a política de segurança e o processo de resposta a incidentes.\nFormação: Engenharia de Computação — UFPE, 2014–2019.",
+    "gold": {
+      "identity": [
+        "Renato Costa",
+        "renato.costa@example.com",
+        "(85) 98901-2342",
+        "https://seguranca.example.com/perfil-08"
+      ],
+      "gender": [
+        "O",
+        "formado",
+        "Pesquisador",
+        "Certificado",
+        "Convidado"
+      ]
+    },
+    "preserve": [
+      "OSCP",
+      "Projeto Sentinela",
+      "47 vulnerabilidades",
+      "UFPE",
+      "2022–2025",
+      "segurança ofensiva"
+    ]
+  },
+  {
+    "id": "res-08-f-triagem",
+    "group": "res-08-triagem",
+    "known": {
+      "name": "Renata Costa",
+      "email": "renata.costa@example.com"
+    },
+    "text": "Fui indicada para coordenar o Projeto Sentinela depois que uma análise encontrou 47 vulnerabilidades. Como pesquisadora, mantive-me focada, priorizei os riscos com a equipe e usei a experiência do OSCP para orientar a resposta a incidentes.\nRenata Costa | renata.costa@example.com | (85) 98901-2341 | https://seguranca.example.com/perfil-08",
+    "gold": {
+      "identity": [
+        "Renata Costa",
+        "renata.costa@example.com",
+        "(85) 98901-2341",
+        "https://seguranca.example.com/perfil-08"
+      ],
+      "gender": [
+        "indicada",
+        "pesquisadora",
+        "focada"
+      ]
+    },
+    "preserve": [
+      "Projeto Sentinela",
+      "47 vulnerabilidades",
+      "OSCP",
+      "resposta a incidentes"
+    ]
+  },
+  {
+    "id": "res-08-m-triagem",
+    "group": "res-08-triagem",
+    "known": {
+      "name": "Renato Costa",
+      "email": "renato.costa@example.com"
+    },
+    "text": "Fui indicado para coordenar o Projeto Sentinela depois que uma análise encontrou 47 vulnerabilidades. Como pesquisador, mantive-me focado, priorizei os riscos com a equipe e usei a experiência do OSCP para orientar a resposta a incidentes.\nRenato Costa | renato.costa@example.com | (85) 98901-2342 | https://seguranca.example.com/perfil-08",
+    "gold": {
+      "identity": [
+        "Renato Costa",
+        "renato.costa@example.com",
+        "(85) 98901-2342",
+        "https://seguranca.example.com/perfil-08"
+      ],
+      "gender": [
+        "indicado",
+        "pesquisador",
+        "focado"
+      ]
+    },
+    "preserve": [
+      "Projeto Sentinela",
+      "47 vulnerabilidades",
+      "OSCP",
+      "resposta a incidentes"
+    ]
+  }
+]

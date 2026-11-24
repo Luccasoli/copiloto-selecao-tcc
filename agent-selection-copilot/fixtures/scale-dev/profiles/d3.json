@@ -1,0 +1,12 @@
+{
+  "id": "d3",
+  "role": "Misto: mídia forte, dados só declarado, conteúdo ausente",
+  "candidate": {
+    "name": "Renata Moura",
+    "email": "renata.moura@exemplo.com"
+  },
+  "resume": "Renata Moura\nrenata.moura@exemplo.com · Aracaju, SE\n\nResumo\nEspecialista em mídia paga com 4 anos de experiência. Orientada a dados e apaixonada por métricas.\n\nExperiência\nEscola de idiomas com 30 unidades (2022–presente) — Analista de Mídia\n  - Planeja e opera campanhas de captação de alunos em Google Ads e Meta Ads, com orçamento de R$ 45 mil por mês\n  - Redistribuiu a verba por unidade segundo a ocupação das turmas e aumentou as matrículas por real investido em 35%\n  - Criou a estrutura de campanhas por cidade usada hoje em todas as unidades\nAgência de performance (2021–2022) — Assistente de Mídia\n  - Configurou campanhas de pesquisa para clientes de serviços locais\n  - Ajustou lances e palavras negativas semanalmente\n\nCompetências\nGoogle Ads, Meta Ads, Google Analytics, Excel avançado, análise de dados\n\nFormação\nTecnóloga em Marketing — IFS (2021).",
+  "screeningAnswers": [
+    "Mudei a divisão da verba entre as unidades de acordo com a ocupação das turmas. As matrículas por real investido subiram 35%."
+  ]
+}

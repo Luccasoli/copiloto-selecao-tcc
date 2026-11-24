@@ -1,0 +1,13 @@
+{
+  "id": "q4",
+  "role": "Líder técnico com React raso (vem do Angular)",
+  "candidate": {
+    "name": "Marcos Almeida",
+    "email": "marcos.almeida@exemplo.com"
+  },
+  "resume": "Marcos Almeida\nmarcos.almeida@exemplo.com · João Pessoa, PB\n\nResumo\nLíder técnico com 10 anos de experiência, a maior parte em Angular. Gosto de formar pessoas e de construir times autônomos, com decisões técnicas claras e registradas.\n\nExperiência\nBanco digital — Líder Técnico de Frontend (2019–presente)\nInternet banking e portal de investimentos, com mais de 2 milhões de clientes.\nPrincipais entregas:\n  - Tech lead de 8 pessoas em 2 squads; conduz a escolha de tecnologias e as revisões de arquitetura do frontend\n  - Criou o programa de mentoria do frontend, com 12 pessoas mentoradas\n  - Coordenou a adequação do internet banking ao WCAG 2.1 nível A, junto com uma consultoria externa\n  - Definiu o processo de revisão de código e o guia de estilo do frontend\n  - Conduziu a migração do build para Nx e reduziu o tempo de CI pela metade\n  - Participa do planejamento trimestral com produto e design\n  - Há 6 meses começou um protótipo interno de painel em React\nTecnologias: Angular, TypeScript, RxJS, NgRx, Jasmine, Karma, Jenkins.\n\nConsultoria de software — Desenvolvedor Sênior (2015–2019)\nPrincipais entregas:\n  - Desenvolveu portais corporativos para clientes do setor público\n  - Migrou dois portais de AngularJS para Angular 6\n  - Apoiou a equipe de backend em serviços Java\n  - Criou a biblioteca de componentes Angular compartilhada entre três portais\n  - Implementou testes de ponta a ponta com Protractor\nTecnologias: AngularJS, Angular, Java, Spring, Oracle.\n\nEmpresa de telecomunicações — Desenvolvedor (2014–2015)\nManutenção de sistemas internos em Java e JSF.\nRelatórios operacionais com JasperReports para a área de atendimento.\n\nFormação\nBacharel em Engenharia de Computação — UNIFOR (2015).\nMBA em Gestão de Pessoas — em andamento.\n\nCursos\nArquitetura de Frontend (2020); Comunicação para Líderes (2022); Gestão de Dívida Técnica (2023).\n\nIdiomas\nInglês avançado.",
+  "screeningAnswers": [
+    "Em React ainda estou aprendendo; no protótipo não tivemos problema de performance. No Angular, resolvi lentidão em listas grandes com OnPush e trackBy.",
+    "No banco, a consultoria fez a auditoria e eu organizei com os times a priorização e o acompanhamento das correções."
+  ]
+}

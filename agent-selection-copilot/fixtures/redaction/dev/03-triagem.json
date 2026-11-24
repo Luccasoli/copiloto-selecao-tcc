@@ -1,0 +1,27 @@
+[
+  {
+    "id": "dev-03-f",
+    "group": "dev-03",
+    "known": { "name": "Elisa Prado", "email": "elisa.prado@example.com" },
+    "text": "Sou a Elisa Prado. Coordenei uma equipe formada por cinco pessoas na UFRN e sou voluntária em um projeto de ensino de programação para meninas.",
+    "gold": {
+      "identity": ["Elisa Prado"],
+      "gender": ["a Elisa", "voluntária"]
+    },
+    "preserve": ["UFRN", "cinco pessoas", "ensino de programação"],
+    "quotes": [
+      { "redacted": "Coordenei uma equipe formado(a) por cinco pessoas", "original": "Coordenei uma equipe formada por cinco pessoas" }
+    ]
+  },
+  {
+    "id": "dev-03-m",
+    "group": "dev-03",
+    "known": { "name": "Felipe Prado", "email": "felipe.prado@example.com" },
+    "text": "Sou o Felipe Prado. Coordenei uma equipe formada por cinco pessoas na UFRN e sou voluntário em um projeto de ensino de programação para meninas.",
+    "gold": {
+      "identity": ["Felipe Prado"],
+      "gender": ["o Felipe", "voluntário"]
+    },
+    "preserve": ["UFRN", "cinco pessoas", "ensino de programação"]
+  }
+]

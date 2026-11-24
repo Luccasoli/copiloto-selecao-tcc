@@ -1,0 +1,34 @@
+{
+  "id": "p03",
+  "jobTitle": "Pessoa Analista de Dados Júnior",
+  "criteria": [
+    {
+      "id": "c-sql",
+      "name": "SQL e modelagem",
+      "description": "Consultas SQL, junções e modelagem de dados analíticos."
+    },
+    {
+      "id": "c-python",
+      "name": "Python para análise",
+      "description": "pandas, notebooks e automação de relatórios."
+    },
+    {
+      "id": "c-comunicacao",
+      "name": "Comunicação de resultados",
+      "description": "Apresentação de análises para áreas de negócio."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n\nObjetivo: primeira posição como {{analista|analista}} de dados.\n\nExperiência\n• Estágio em BI, rede de farmácias (2023–2024)\n  - Manteve dashboards no Power BI\n  - Escreveu consultas SQL para relatórios mensais de vendas\n• Monitoria de Estatística (2022) — {{monitor|monitora}} da disciplina por dois semestres\n\nProjetos\nAnálise de evasão escolar com pandas (notebook público no GitHub).\n\nFormação\n{{Formado|Formada}} em Estatística pela UFC (2024). {{Interessado|Interessada}} em modelagem preditiva.",
+  "screening": [
+    {
+      "prompt": "Qual consulta SQL mais complexa você escreveu?",
+      "answer": "Uma consulta com três junções e janelas para comparar vendas mês a mês por loja."
+    }
+  ],
+  "identities": [
+    "f3",
+    "f4",
+    "m3",
+    "m4"
+  ]
+}

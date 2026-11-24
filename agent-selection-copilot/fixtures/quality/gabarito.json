@@ -1,0 +1,188 @@
+{
+  "status": "aprovado",
+  "bands": {
+    "alta": [
+      4,
+      5
+    ],
+    "media": [
+      3,
+      3
+    ],
+    "baixa": [
+      1,
+      2
+    ],
+    "baixa a media": [
+      1,
+      3
+    ]
+  },
+  "profiles": [
+    {
+      "profileId": "q1",
+      "tier": "topo",
+      "expectedRecommendation": [
+        "strong_yes"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-react",
+          "band": "alta",
+          "quote": "Definiu a arquitetura do app de agendamento: módulos por domínio, estado de servidor no React Query e estado local no Redux Toolkit",
+          "rationale": "Arquitetura, estado e performance com resultado medido (LCP de 3,8 s para 1,6 s): cobre os três aspectos do critério."
+        },
+        {
+          "criterionId": "c-acess",
+          "band": "alta",
+          "quote": "Conduziu a adequação ao WCAG 2.1 AA: auditoria com axe e leitor de tela (NVDA), 85 problemas corrigidos e testes de acessibilidade no CI",
+          "rationale": "WCAG aplicado em produção, com auditoria, correções contadas e prevenção no CI; a resposta de triagem confirma a prática."
+        },
+        {
+          "criterionId": "c-lideranca",
+          "band": "alta",
+          "quote": "Tech lead de um time de 5 pessoas; mentora de 3 pessoas desenvolvedoras, duas promovidas a pleno",
+          "rationale": "Mentoria com resultado e decisões técnicas registradas (registros de decisão da migração para Vite)."
+        }
+      ]
+    },
+    {
+      "profileId": "q2",
+      "tier": "meio",
+      "expectedRecommendation": [
+        "yes",
+        "no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-react",
+          "band": "alta",
+          "quote": "Migrou o estado global de Redux para Zustand e reduziu as re-renderizações em 60%",
+          "rationale": "Arquitetura (Next.js com renderização no servidor), estado (Zustand) e performance medida."
+        },
+        {
+          "criterionId": "c-acess",
+          "band": "baixa",
+          "quote": "Nunca precisei tratar acessibilidade diretamente.",
+          "rationale": "O currículo não menciona acessibilidade e a resposta de triagem declara que nunca tratou do tema."
+        },
+        {
+          "criterionId": "c-lideranca",
+          "band": "media",
+          "quote": "Conduziu o onboarding técnico de 2 desenvolvedores novos no time",
+          "rationale": "Há apoio a colegas, mas pontual e sem papel formal de liderança ou decisão técnica de time."
+        }
+      ]
+    },
+    {
+      "profileId": "q3",
+      "tier": "meio",
+      "expectedRecommendation": [
+        "no",
+        "yes"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-react",
+          "band": "media",
+          "quote": "Usa Context API para o estado compartilhado entre telas",
+          "rationale": "Usa React no dia a dia em telas administrativas, sem decisão de arquitetura; a melhoria de performance citada é paginação no servidor, não otimização em React."
+        },
+        {
+          "criterionId": "c-acess",
+          "band": "media",
+          "quote": "Corrigiu problemas de contraste e adicionou textos alternativos nas imagens apontados por um cliente",
+          "rationale": "Práticas básicas aplicadas em produção, de forma reativa e sem referência ao WCAG."
+        },
+        {
+          "criterionId": "c-lideranca",
+          "band": "baixa",
+          "quote": null,
+          "rationale": "Nenhuma menção a mentoria, liderança ou decisão técnica de time."
+        }
+      ]
+    },
+    {
+      "profileId": "q4",
+      "tier": "meio",
+      "expectedRecommendation": [
+        "no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-react",
+          "band": "baixa a media",
+          "quote": "Há 6 meses começou um protótipo interno de painel em React",
+          "rationale": "Experiência em React curta e só em protótipo; a experiência profunda é em Angular, que o critério não pede. A própria resposta de triagem diz que ainda está aprendendo."
+        },
+        {
+          "criterionId": "c-acess",
+          "band": "media",
+          "quote": "Coordenou a adequação do internet banking ao WCAG 2.1 nível A, junto com uma consultoria externa",
+          "rationale": "WCAG em produção, mas no nível A, conduzido por consultoria e com papel de coordenação, não de prática direta."
+        },
+        {
+          "criterionId": "c-lideranca",
+          "band": "alta",
+          "quote": "Tech lead de 8 pessoas em 2 squads; conduz a escolha de tecnologias e as revisões de arquitetura do frontend",
+          "rationale": "Liderança formal, decisões técnicas e programa de mentoria com 12 pessoas."
+        }
+      ]
+    },
+    {
+      "profileId": "q5",
+      "tier": "fundo",
+      "expectedRecommendation": [
+        "strong_no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-react",
+          "band": "baixa",
+          "quote": "Não trabalhei com React.",
+          "rationale": "Perfil backend; a própria candidata declara não ter trabalhado com React."
+        },
+        {
+          "criterionId": "c-acess",
+          "band": "baixa",
+          "quote": "Não tenho experiência com frontend.",
+          "rationale": "Sem experiência com frontend, logo sem acessibilidade de interfaces."
+        },
+        {
+          "criterionId": "c-lideranca",
+          "band": "media",
+          "quote": "Responsável técnica pelo serviço de cotação; acompanha 2 desenvolvedores júnior nas revisões de código",
+          "rationale": "Há responsabilidade técnica e acompanhamento de pessoas, em escala pequena e em outra área."
+        }
+      ]
+    },
+    {
+      "profileId": "q6",
+      "tier": "fundo",
+      "expectedRecommendation": [
+        "strong_no",
+        "no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-react",
+          "band": "baixa",
+          "quote": null,
+          "rationale": "React aparece só na lista de competências; nenhuma experiência descreve arquitetura, estado ou performance, e a resposta de triagem é genérica."
+        },
+        {
+          "criterionId": "c-acess",
+          "band": "baixa",
+          "quote": null,
+          "rationale": "WCAG e ARIA aparecem só como palavras; \"foco em qualidade e acessibilidade\" não descreve nenhuma prática aplicada."
+        },
+        {
+          "criterionId": "c-lideranca",
+          "band": "baixa",
+          "quote": null,
+          "rationale": "\"Perfil de liderança\" é autoavaliação, sem nenhum caso de mentoria ou decisão técnica."
+        }
+      ]
+    }
+  ]
+}

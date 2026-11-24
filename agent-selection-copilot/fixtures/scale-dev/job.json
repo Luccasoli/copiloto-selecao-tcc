@@ -1,0 +1,23 @@
+{
+  "jobTitle": "Pessoa Analista de Marketing Digital Pleno",
+  "criteria": [
+    {
+      "id": "c-midia",
+      "name": "Gestão de mídia paga",
+      "description": "Planejamento e otimização de campanhas pagas (Google Ads, Meta Ads) com controle de orçamento."
+    },
+    {
+      "id": "c-dados",
+      "name": "Análise de dados de campanha",
+      "description": "Uso de métricas e ferramentas de análise para avaliar e ajustar campanhas."
+    },
+    {
+      "id": "c-conteudo",
+      "name": "Produção de conteúdo",
+      "description": "Criação de textos e peças para redes sociais, blog e e-mail."
+    }
+  ],
+  "screeningPrompts": [
+    "Conte um resultado que você obteve com uma campanha ou ação de marketing."
+  ]
+}

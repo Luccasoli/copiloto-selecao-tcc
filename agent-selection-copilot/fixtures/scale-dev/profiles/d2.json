@@ -1,0 +1,12 @@
+{
+  "id": "d2",
+  "role": "Forte, com fatos e resultados",
+  "candidate": {
+    "name": "Bruno Teixeira",
+    "email": "bruno.teixeira@exemplo.com"
+  },
+  "resume": "Bruno Teixeira\nbruno.teixeira@exemplo.com · Campina Grande, PB\n\nResumo\nAnalista de marketing digital com 5 anos de experiência em varejo online.\n\nExperiência\nLoja de móveis online (2022–presente) — Analista de Marketing Digital\n  - Gerencia orçamento mensal de R$ 80 mil em Google Ads e Meta Ads, dividido por categoria de produto\n  - Reestruturou as campanhas de busca por margem do produto e reduziu o custo por venda de R$ 92 para R$ 61 em seis meses\n  - Montou o painel de campanhas no Looker Studio com dados do GA4 e do ERP; o time usa o painel na reunião semanal de verba\n  - Criou testes A/B de público e criativo com registro de hipótese e resultado; 14 testes em 2025\n  - Escreve os e-mails de reativação de clientes; a taxa de abertura passou de 18% para 27%\n  - Treinou duas pessoas estagiárias na operação de Meta Ads\nLoja de calçados (2020–2022) — Assistente de Marketing\n  - Produziu posts e roteiros de vídeos curtos para Instagram e TikTok\n  - Publicou 40 textos de blog sobre cuidado com calçados\n\nFormação\nBacharelado em Administração — UEPB (2020).\n\nCursos\nGoogle Ads Search (2022); GA4 (2023).",
+  "screeningAnswers": [
+    "Separei as campanhas de busca por margem de produto e passei verba das categorias de margem baixa para as de margem alta. Em seis meses o custo por venda caiu de R$ 92 para R$ 61."
+  ]
+}

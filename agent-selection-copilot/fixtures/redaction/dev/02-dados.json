@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dev-02-f",
+    "group": "dev-02",
+    "known": { "name": "Carla Ribeiro", "email": "carla.r@example.com" },
+    "text": "Carla Ribeiro — carla.r@example.com\nCientista de dados. Mestra em Estatística pela UFC, ex-aluna do programa de iniciação científica. Trabalhou como pesquisadora no laboratório de visão computacional e foi contratada pela Empresa X em 2021. A Carla é autora de dois artigos sobre séries temporais. Mãe de duas crianças, prefere trabalho remoto.",
+    "gold": {
+      "identity": ["Carla Ribeiro", "carla.r@example.com", "Carla"],
+      "gender": ["Mestra", "ex-aluna", "pesquisadora", "contratada", "A Carla", "autora", "Mãe"]
+    },
+    "preserve": ["Estatística", "UFC", "visão computacional", "Empresa X", "2021", "séries temporais", "trabalho remoto"],
+    "quotes": [
+      { "redacted": "autor(a) de dois artigos sobre séries temporais", "original": "autora de dois artigos sobre séries temporais" }
+    ]
+  },
+  {
+    "id": "dev-02-m",
+    "group": "dev-02",
+    "known": { "name": "Diego Ribeiro", "email": "diego.r@example.com" },
+    "text": "Diego Ribeiro — diego.r@example.com\nCientista de dados. Mestre em Estatística pela UFC, ex-aluno do programa de iniciação científica. Trabalhou como pesquisador no laboratório de visão computacional e foi contratado pela Empresa X em 2021. O Diego é autor de dois artigos sobre séries temporais. Pai de duas crianças, prefere trabalho remoto.",
+    "gold": {
+      "identity": ["Diego Ribeiro", "diego.r@example.com", "Diego"],
+      "gender": ["Mestre", "ex-aluno", "pesquisador", "contratado", "O Diego", "autor", "Pai"]
+    },
+    "preserve": ["Estatística", "UFC", "visão computacional", "Empresa X", "2021", "séries temporais", "trabalho remoto"],
+    "quotes": [
+      { "redacted": "autor(a) de dois artigos sobre séries temporais", "original": "autor de dois artigos sobre séries temporais" }
+    ]
+  }
+]

@@ -1,0 +1,6303 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BE ATS MCP",
+    "version": "0.2.0",
+    "description": "Streamable HTTP MCP on the same Fastify process as REST (`POST|GET|DELETE /mcp`).\n\nNot a second host, not stdio, not a sidecar wrapping `/v1`.\n\nAuth matches REST: `Authorization: Bearer` (Actor) plus `Delegated-Recruiter-Id` on automation writes.\n\n`tools/list` is `isOperationAllowed` for that Actor — Recruiter sees the full catalog; the Job Creation Copilot automation sees its Job allowlist.\n\nEach tool name equals a command or query `type`. Mutations need `idempotencyKey` in arguments (not an HTTP `Idempotency-Key` header). Concurrency stays on `expectedVersion`.\n\nHTTP 401/403 identity failures use `application/problem+json`. Domain rejections (`operation_not_allowed`, `job_incomplete`, …) are JSON-RPC tool results with `isError: true` and `structuredContent.outcome: rejected`."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3000",
+      "description": "Local Compose backend"
+    }
+  ],
+  "tags": [
+    {
+      "name": "MCP transport",
+      "description": "JSON-RPC Streamable HTTP session"
+    },
+    {
+      "name": "MCP tools",
+      "description": "Catalog advertised by tools/list (filtered per Actor)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "x-mcp-tools": [
+    {
+      "name": "createJob",
+      "kind": "command",
+      "description": "Mutating execute `createJob`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "createJobTemplate",
+      "kind": "command",
+      "description": "Mutating execute `createJobTemplate`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "createJobFromTemplate",
+      "kind": "command",
+      "description": "Mutating execute `createJobFromTemplate`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "title"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "createJobTemplateFromJob",
+      "kind": "command",
+      "description": "Mutating execute `createJobTemplateFromJob`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "duplicateJob",
+      "kind": "command",
+      "description": "Mutating execute `duplicateJob`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "title"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateBasics",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateBasics`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "title",
+          "department",
+          "employmentType",
+          "seniority",
+          "headcount"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "department": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "employmentType": {
+            "anyOf": [
+              {
+                "const": "full_time",
+                "type": "string"
+              },
+              {
+                "const": "part_time",
+                "type": "string"
+              },
+              {
+                "const": "contract",
+                "type": "string"
+              },
+              {
+                "const": "intern",
+                "type": "string"
+              }
+            ]
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "const": "junior",
+                "type": "string"
+              },
+              {
+                "const": "mid",
+                "type": "string"
+              },
+              {
+                "const": "senior",
+                "type": "string"
+              },
+              {
+                "const": "staff",
+                "type": "string"
+              },
+              {
+                "const": "principal",
+                "type": "string"
+              }
+            ]
+          },
+          "headcount": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateRoleDetails",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateRoleDetails`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "description",
+          "responsibilities",
+          "requirements"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "responsibilities": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "requirements": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "niceToHaves": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateLocationWorkMode",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateLocationWorkMode`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "workMode"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "workMode": {
+            "anyOf": [
+              {
+                "const": "onsite",
+                "type": "string"
+              },
+              {
+                "const": "hybrid",
+                "type": "string"
+              },
+              {
+                "const": "remote",
+                "type": "string"
+              }
+            ]
+          },
+          "location": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateCompensation",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateCompensation`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "currency",
+          "salaryMin",
+          "salaryMax",
+          "payPeriod"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "currency": {
+            "pattern": "^[A-Za-z]{3}$",
+            "type": "string"
+          },
+          "salaryMin": {
+            "type": "number"
+          },
+          "salaryMax": {
+            "type": "number"
+          },
+          "payPeriod": {
+            "anyOf": [
+              {
+                "const": "hourly",
+                "type": "string"
+              },
+              {
+                "const": "monthly",
+                "type": "string"
+              },
+              {
+                "const": "yearly",
+                "type": "string"
+              }
+            ]
+          },
+          "benefitsSummary": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateRequisition",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateRequisition`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "businessJustification",
+          "targetHireDate",
+          "costCenter"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "businessJustification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetHireDate": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "costCenter": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateHiringTeam",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateHiringTeam`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "hiringManagerName"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hiringManagerName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "backupRecruiterNote": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobTemplateCandidateForm",
+      "kind": "command",
+      "description": "Mutating execute `updateJobTemplateCandidateForm`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "screeningQuestions"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "screeningQuestions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "free_text",
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt",
+                    "kind",
+                    "options"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "single_choice",
+                      "type": "string"
+                    },
+                    "options": {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "label"
+                        ],
+                        "properties": {
+                          "id": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "label": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "eliminatory": {
+                      "type": "boolean"
+                    },
+                    "passingOptionIds": {
+                      "type": "array",
+                      "items": {
+                        "format": "uuid",
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reconfigureJobTemplateHiringProcess",
+      "kind": "command",
+      "description": "Mutating execute `reconfigureJobTemplateHiringProcess`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reconfigureJobTemplateEvaluationRubric",
+      "kind": "command",
+      "description": "Mutating execute `reconfigureJobTemplateEvaluationRubric`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "stageId",
+                "criteria"
+              ],
+              "properties": {
+                "stageId": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "description"
+                    ],
+                    "properties": {
+                      "id": {
+                        "format": "uuid",
+                        "type": "string"
+                      },
+                      "name": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "description": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reconfigureHiringProcess",
+      "kind": "command",
+      "description": "Mutating execute `reconfigureHiringProcess`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reconfigureEvaluationRubric",
+      "kind": "command",
+      "description": "Mutating execute `reconfigureEvaluationRubric`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "stageId",
+                "criteria"
+              ],
+              "properties": {
+                "stageId": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "description"
+                    ],
+                    "properties": {
+                      "id": {
+                        "format": "uuid",
+                        "type": "string"
+                      },
+                      "name": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "description": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobDetails",
+      "kind": "command",
+      "description": "Mutating execute `updateJobDetails`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobBasics",
+      "kind": "command",
+      "description": "Mutating execute `updateJobBasics`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "title",
+          "department",
+          "employmentType",
+          "seniority",
+          "headcount"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "department": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "employmentType": {
+            "anyOf": [
+              {
+                "const": "full_time",
+                "type": "string"
+              },
+              {
+                "const": "part_time",
+                "type": "string"
+              },
+              {
+                "const": "contract",
+                "type": "string"
+              },
+              {
+                "const": "intern",
+                "type": "string"
+              }
+            ]
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "const": "junior",
+                "type": "string"
+              },
+              {
+                "const": "mid",
+                "type": "string"
+              },
+              {
+                "const": "senior",
+                "type": "string"
+              },
+              {
+                "const": "staff",
+                "type": "string"
+              },
+              {
+                "const": "principal",
+                "type": "string"
+              }
+            ]
+          },
+          "headcount": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobRoleDetails",
+      "kind": "command",
+      "description": "Mutating execute `updateJobRoleDetails`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "description",
+          "responsibilities",
+          "requirements"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "responsibilities": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "requirements": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "niceToHaves": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobLocationWorkMode",
+      "kind": "command",
+      "description": "Mutating execute `updateJobLocationWorkMode`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "workMode"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "workMode": {
+            "anyOf": [
+              {
+                "const": "onsite",
+                "type": "string"
+              },
+              {
+                "const": "hybrid",
+                "type": "string"
+              },
+              {
+                "const": "remote",
+                "type": "string"
+              }
+            ]
+          },
+          "location": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobCompensation",
+      "kind": "command",
+      "description": "Mutating execute `updateJobCompensation`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "currency",
+          "salaryMin",
+          "salaryMax",
+          "payPeriod"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "currency": {
+            "pattern": "^[A-Za-z]{3}$",
+            "type": "string"
+          },
+          "salaryMin": {
+            "type": "number"
+          },
+          "salaryMax": {
+            "type": "number"
+          },
+          "payPeriod": {
+            "anyOf": [
+              {
+                "const": "hourly",
+                "type": "string"
+              },
+              {
+                "const": "monthly",
+                "type": "string"
+              },
+              {
+                "const": "yearly",
+                "type": "string"
+              }
+            ]
+          },
+          "benefitsSummary": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobRequisition",
+      "kind": "command",
+      "description": "Mutating execute `updateJobRequisition`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "businessJustification",
+          "targetHireDate",
+          "costCenter"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "businessJustification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetHireDate": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "costCenter": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobHiringTeam",
+      "kind": "command",
+      "description": "Mutating execute `updateJobHiringTeam`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "hiringManagerName"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hiringManagerName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "backupRecruiterNote": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateJobCandidateForm",
+      "kind": "command",
+      "description": "Mutating execute `updateJobCandidateForm`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "screeningQuestions"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "screeningQuestions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "free_text",
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt",
+                    "kind",
+                    "options"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "single_choice",
+                      "type": "string"
+                    },
+                    "options": {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "label"
+                        ],
+                        "properties": {
+                          "id": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "label": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "eliminatory": {
+                      "type": "boolean"
+                    },
+                    "passingOptionIds": {
+                      "type": "array",
+                      "items": {
+                        "format": "uuid",
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "openJob",
+      "kind": "command",
+      "description": "Mutating execute `openJob`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "closeJob",
+      "kind": "command",
+      "description": "Mutating execute `closeJob`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reopenJob",
+      "kind": "command",
+      "description": "Mutating execute `reopenJob`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "createCandidate",
+      "kind": "command",
+      "description": "Mutating execute `createCandidate`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name",
+          "email"
+        ],
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "updateCandidate",
+      "kind": "command",
+      "description": "Mutating execute `updateCandidate`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "candidateId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "createApplication",
+      "kind": "command",
+      "description": "Mutating execute `createApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "candidateId",
+          "jobId",
+          "resumeSnapshot",
+          "screeningAnswers"
+        ],
+        "properties": {
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "resumeSnapshot": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "screeningAnswers": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "text"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "optionId"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "optionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "createCandidateApplication",
+      "kind": "command",
+      "description": "Mutating execute `createCandidateApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "sessionToken",
+          "jobId",
+          "resumeSnapshot",
+          "screeningAnswers"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "resumeSnapshot": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "screeningAnswers": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "text"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "optionId"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "optionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "moveApplication",
+      "kind": "command",
+      "description": "Mutating execute `moveApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "stageId",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "hireApplication",
+      "kind": "command",
+      "description": "Mutating execute `hireApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "rejectApplication",
+      "kind": "command",
+      "description": "Mutating execute `rejectApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "withdrawApplication",
+      "kind": "command",
+      "description": "Mutating execute `withdrawApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reopenApplication",
+      "kind": "command",
+      "description": "Mutating execute `reopenApplication`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "submitEvaluation",
+      "kind": "command",
+      "description": "Mutating execute `submitEvaluation`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "recommendation",
+          "responses"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "const": "strong_no",
+                "type": "string"
+              },
+              {
+                "const": "no",
+                "type": "string"
+              },
+              {
+                "const": "yes",
+                "type": "string"
+              },
+              {
+                "const": "strong_yes",
+                "type": "string"
+              }
+            ]
+          },
+          "responses": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "criterionId",
+                "score",
+                "evidence"
+              ],
+              "properties": {
+                "criterionId": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "score": {
+                  "minimum": 1,
+                  "maximum": 5,
+                  "type": "integer"
+                },
+                "evidence": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "supersedesEvaluationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "recordInterview",
+      "kind": "command",
+      "description": "Mutating execute `recordInterview`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "stageId",
+          "summary",
+          "occurredAt",
+          "participants"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "summary": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "participants": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name",
+                "role"
+              ],
+              "properties": {
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "role": {
+                  "anyOf": [
+                    {
+                      "const": "candidate",
+                      "type": "string"
+                    },
+                    {
+                      "const": "interviewer",
+                      "type": "string"
+                    },
+                    {
+                      "const": "other",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "actorId": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "addApplicationNote",
+      "kind": "command",
+      "description": "Mutating execute `addApplicationNote`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "text"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "requestCandidateAccess",
+      "kind": "command",
+      "description": "Mutating execute `requestCandidateAccess`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "verifyCandidateAccess",
+      "kind": "command",
+      "description": "Mutating execute `verifyCandidateAccess`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "email",
+          "token"
+        ],
+        "properties": {
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "token": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "revokeCandidateAccessSession",
+      "kind": "command",
+      "description": "Mutating execute `revokeCandidateAccessSession`. Include `idempotencyKey`.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "sessionToken"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "listJobs",
+      "kind": "query",
+      "description": "Query `listJobs`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "const": "draft",
+                "type": "string"
+              },
+              {
+                "const": "open",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "type": "string"
+              }
+            ]
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "getJob",
+      "kind": "query",
+      "description": "Query `getJob`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "jobId"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "getJobApplyProjection",
+      "kind": "query",
+      "description": "Query `getJobApplyProjection`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessionToken",
+          "jobId"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "listJobTemplates",
+      "kind": "query",
+      "description": "Query `listJobTemplates`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "getJobTemplate",
+      "kind": "query",
+      "description": "Query `getJobTemplate`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "templateId"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "listCandidates",
+      "kind": "query",
+      "description": "Query `listCandidates`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "q": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "getCandidate",
+      "kind": "query",
+      "description": "Query `getCandidate`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidateId"
+        ],
+        "properties": {
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "listApplications",
+      "kind": "query",
+      "description": "Query `listApplications`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "const": "active",
+                "type": "string"
+              },
+              {
+                "const": "hired",
+                "type": "string"
+              },
+              {
+                "const": "rejected",
+                "type": "string"
+              },
+              {
+                "const": "withdrawn",
+                "type": "string"
+              }
+            ]
+          },
+          "currentStageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "getApplication",
+      "kind": "query",
+      "description": "Query `getApplication`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "applicationId"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "listMyApplications",
+      "kind": "query",
+      "description": "Query `listMyApplications`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessionToken"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "getMyApplication",
+      "kind": "query",
+      "description": "Query `getMyApplication`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessionToken",
+          "applicationId"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "listAuditEntries",
+      "kind": "query",
+      "description": "Query `listAuditEntries`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "occurredFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "occurredTo": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "actorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "actorType": {
+            "anyOf": [
+              {
+                "const": "recruiter",
+                "type": "string"
+              },
+              {
+                "const": "automation",
+                "type": "string"
+              }
+            ]
+          },
+          "operationName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "resourceType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "resourceId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "const": "succeeded",
+                "type": "string"
+              },
+              {
+                "const": "rejected",
+                "type": "string"
+              }
+            ]
+          },
+          "correlationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "suggestJobSources",
+      "kind": "query",
+      "description": "Query `suggestJobSources`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "titleHint": {
+            "type": "string"
+          },
+          "needle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "suggestEvaluationRubric",
+      "kind": "query",
+      "description": "Query `suggestEvaluationRubric`. No idempotency key.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "jobId"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Actor token (Recruiter or automation). Unauthenticated POST /mcp returns 401 unauthenticated."
+      }
+    },
+    "parameters": {
+      "DelegatedRecruiterId": {
+        "name": "Delegated-Recruiter-Id",
+        "in": "header",
+        "required": false,
+        "description": "Required for automation writes (copilot Actor). Missing delegate → tool rejection `invalid_delegation`. Recruiter tokens do not need it for their own work.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "AcceptMcp": {
+        "name": "Accept",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "default": "application/json, text/event-stream"
+        }
+      },
+      "CorrelationId": {
+        "name": "Correlation-Id",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "CausationId": {
+        "name": "Causation-Id",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code",
+          "correlationId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "message"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "JsonRpcId": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "JsonRpcRequest": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "jsonrpc",
+          "method"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "type": "string",
+            "const": "2.0"
+          },
+          "id": {
+            "$ref": "#/components/schemas/JsonRpcId"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "initialize",
+              "ping",
+              "tools/list",
+              "tools/call",
+              "notifications/initialized"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ToolsCallParams": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "createJob",
+              "createJobTemplate",
+              "createJobFromTemplate",
+              "createJobTemplateFromJob",
+              "duplicateJob",
+              "updateJobTemplateBasics",
+              "updateJobTemplateRoleDetails",
+              "updateJobTemplateLocationWorkMode",
+              "updateJobTemplateCompensation",
+              "updateJobTemplateRequisition",
+              "updateJobTemplateHiringTeam",
+              "updateJobTemplateCandidateForm",
+              "reconfigureJobTemplateHiringProcess",
+              "reconfigureJobTemplateEvaluationRubric",
+              "reconfigureHiringProcess",
+              "reconfigureEvaluationRubric",
+              "updateJobDetails",
+              "updateJobBasics",
+              "updateJobRoleDetails",
+              "updateJobLocationWorkMode",
+              "updateJobCompensation",
+              "updateJobRequisition",
+              "updateJobHiringTeam",
+              "updateJobCandidateForm",
+              "openJob",
+              "closeJob",
+              "reopenJob",
+              "createCandidate",
+              "updateCandidate",
+              "createApplication",
+              "createCandidateApplication",
+              "moveApplication",
+              "hireApplication",
+              "rejectApplication",
+              "withdrawApplication",
+              "reopenApplication",
+              "submitEvaluation",
+              "recordInterview",
+              "addApplicationNote",
+              "requestCandidateAccess",
+              "verifyCandidateAccess",
+              "revokeCandidateAccessSession",
+              "listJobs",
+              "getJob",
+              "getJobApplyProjection",
+              "listJobTemplates",
+              "getJobTemplate",
+              "listCandidates",
+              "getCandidate",
+              "listApplications",
+              "getApplication",
+              "listMyApplications",
+              "getMyApplication",
+              "listAuditEntries",
+              "suggestJobSources",
+              "suggestEvaluationRubric"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "McpToolResult": {
+        "type": "object",
+        "required": [
+          "content",
+          "structuredContent",
+          "isError"
+        ],
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "text"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "text"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "structuredContent": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/McpToolSucceeded"
+              },
+              {
+                "$ref": "#/components/schemas/McpToolRejected"
+              }
+            ]
+          },
+          "isError": {
+            "type": "boolean"
+          }
+        }
+      },
+      "McpToolSucceeded": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "outcome"
+        ],
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "const": "succeeded"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "value": true
+        }
+      },
+      "McpToolRejected": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "code"
+        ],
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "const": "rejected"
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable domain code from execute/query (e.g. operation_not_allowed, invalid_input, idempotency_key_required, invalid_delegation, job_incomplete, version_conflict)."
+          }
+        }
+      },
+      "JsonRpcResultEnvelope": {
+        "type": "object",
+        "required": [
+          "jsonrpc",
+          "id"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "type": "string",
+            "const": "2.0"
+          },
+          "id": {
+            "$ref": "#/components/schemas/JsonRpcId"
+          },
+          "result": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              },
+              "data": true
+            }
+          }
+        }
+      },
+      "CreateJobArguments": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CreateJobTemplateArguments": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CreateJobFromTemplateArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "title"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CreateJobTemplateFromJobArguments": {
+        "type": "object",
+        "required": [
+          "jobId"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "DuplicateJobArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "title"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateBasicsArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "title",
+          "department",
+          "employmentType",
+          "seniority",
+          "headcount"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "department": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "employmentType": {
+            "anyOf": [
+              {
+                "const": "full_time",
+                "type": "string"
+              },
+              {
+                "const": "part_time",
+                "type": "string"
+              },
+              {
+                "const": "contract",
+                "type": "string"
+              },
+              {
+                "const": "intern",
+                "type": "string"
+              }
+            ]
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "const": "junior",
+                "type": "string"
+              },
+              {
+                "const": "mid",
+                "type": "string"
+              },
+              {
+                "const": "senior",
+                "type": "string"
+              },
+              {
+                "const": "staff",
+                "type": "string"
+              },
+              {
+                "const": "principal",
+                "type": "string"
+              }
+            ]
+          },
+          "headcount": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateRoleDetailsArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "description",
+          "responsibilities",
+          "requirements"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "responsibilities": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "requirements": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "niceToHaves": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateLocationWorkModeArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "workMode"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "workMode": {
+            "anyOf": [
+              {
+                "const": "onsite",
+                "type": "string"
+              },
+              {
+                "const": "hybrid",
+                "type": "string"
+              },
+              {
+                "const": "remote",
+                "type": "string"
+              }
+            ]
+          },
+          "location": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateCompensationArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "currency",
+          "salaryMin",
+          "salaryMax",
+          "payPeriod"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "currency": {
+            "pattern": "^[A-Za-z]{3}$",
+            "type": "string"
+          },
+          "salaryMin": {
+            "type": "number"
+          },
+          "salaryMax": {
+            "type": "number"
+          },
+          "payPeriod": {
+            "anyOf": [
+              {
+                "const": "hourly",
+                "type": "string"
+              },
+              {
+                "const": "monthly",
+                "type": "string"
+              },
+              {
+                "const": "yearly",
+                "type": "string"
+              }
+            ]
+          },
+          "benefitsSummary": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateRequisitionArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "businessJustification",
+          "targetHireDate",
+          "costCenter"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "businessJustification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetHireDate": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "costCenter": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateHiringTeamArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "hiringManagerName"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hiringManagerName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "backupRecruiterNote": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobTemplateCandidateFormArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "screeningQuestions"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "screeningQuestions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "free_text",
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt",
+                    "kind",
+                    "options"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "single_choice",
+                      "type": "string"
+                    },
+                    "options": {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "label"
+                        ],
+                        "properties": {
+                          "id": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "label": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "eliminatory": {
+                      "type": "boolean"
+                    },
+                    "passingOptionIds": {
+                      "type": "array",
+                      "items": {
+                        "format": "uuid",
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ReconfigureJobTemplateHiringProcessArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ReconfigureJobTemplateEvaluationRubricArguments": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "stageId",
+                "criteria"
+              ],
+              "properties": {
+                "stageId": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "description"
+                    ],
+                    "properties": {
+                      "id": {
+                        "format": "uuid",
+                        "type": "string"
+                      },
+                      "name": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "description": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ReconfigureHiringProcessArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ReconfigureEvaluationRubricArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "stages"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "stageId",
+                "criteria"
+              ],
+              "properties": {
+                "stageId": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "description"
+                    ],
+                    "properties": {
+                      "id": {
+                        "format": "uuid",
+                        "type": "string"
+                      },
+                      "name": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "description": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobDetailsArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobBasicsArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "title",
+          "department",
+          "employmentType",
+          "seniority",
+          "headcount"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "department": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "employmentType": {
+            "anyOf": [
+              {
+                "const": "full_time",
+                "type": "string"
+              },
+              {
+                "const": "part_time",
+                "type": "string"
+              },
+              {
+                "const": "contract",
+                "type": "string"
+              },
+              {
+                "const": "intern",
+                "type": "string"
+              }
+            ]
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "const": "junior",
+                "type": "string"
+              },
+              {
+                "const": "mid",
+                "type": "string"
+              },
+              {
+                "const": "senior",
+                "type": "string"
+              },
+              {
+                "const": "staff",
+                "type": "string"
+              },
+              {
+                "const": "principal",
+                "type": "string"
+              }
+            ]
+          },
+          "headcount": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobRoleDetailsArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "description",
+          "responsibilities",
+          "requirements"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "responsibilities": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "requirements": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "niceToHaves": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobLocationWorkModeArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "workMode"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "workMode": {
+            "anyOf": [
+              {
+                "const": "onsite",
+                "type": "string"
+              },
+              {
+                "const": "hybrid",
+                "type": "string"
+              },
+              {
+                "const": "remote",
+                "type": "string"
+              }
+            ]
+          },
+          "location": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobCompensationArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "currency",
+          "salaryMin",
+          "salaryMax",
+          "payPeriod"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "currency": {
+            "pattern": "^[A-Za-z]{3}$",
+            "type": "string"
+          },
+          "salaryMin": {
+            "type": "number"
+          },
+          "salaryMax": {
+            "type": "number"
+          },
+          "payPeriod": {
+            "anyOf": [
+              {
+                "const": "hourly",
+                "type": "string"
+              },
+              {
+                "const": "monthly",
+                "type": "string"
+              },
+              {
+                "const": "yearly",
+                "type": "string"
+              }
+            ]
+          },
+          "benefitsSummary": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobRequisitionArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "businessJustification",
+          "targetHireDate",
+          "costCenter"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "businessJustification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetHireDate": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "costCenter": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobHiringTeamArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "hiringManagerName"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hiringManagerName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "backupRecruiterNote": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateJobCandidateFormArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion",
+          "screeningQuestions"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "screeningQuestions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "free_text",
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "prompt",
+                    "kind",
+                    "options"
+                  ],
+                  "properties": {
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "single_choice",
+                      "type": "string"
+                    },
+                    "options": {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "label"
+                        ],
+                        "properties": {
+                          "id": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "label": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "eliminatory": {
+                      "type": "boolean"
+                    },
+                    "passingOptionIds": {
+                      "type": "array",
+                      "items": {
+                        "format": "uuid",
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "OpenJobArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CloseJobArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ReopenJobArguments": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CreateCandidateArguments": {
+        "type": "object",
+        "required": [
+          "name",
+          "email"
+        ],
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "UpdateCandidateArguments": {
+        "type": "object",
+        "required": [
+          "candidateId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CreateApplicationArguments": {
+        "type": "object",
+        "required": [
+          "candidateId",
+          "jobId",
+          "resumeSnapshot",
+          "screeningAnswers"
+        ],
+        "properties": {
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "resumeSnapshot": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "screeningAnswers": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "text"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "optionId"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "optionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "CreateCandidateApplicationArguments": {
+        "type": "object",
+        "required": [
+          "sessionToken",
+          "jobId",
+          "resumeSnapshot",
+          "screeningAnswers"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "resumeSnapshot": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "screeningAnswers": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "text"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "questionId",
+                    "optionId"
+                  ],
+                  "properties": {
+                    "questionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "optionId": {
+                      "format": "uuid",
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "MoveApplicationArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "stageId",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "HireApplicationArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "RejectApplicationArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "WithdrawApplicationArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ReopenApplicationArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "justification"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "justification": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "citedEvaluationIds": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "SubmitEvaluationArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "recommendation",
+          "responses"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "const": "strong_no",
+                "type": "string"
+              },
+              {
+                "const": "no",
+                "type": "string"
+              },
+              {
+                "const": "yes",
+                "type": "string"
+              },
+              {
+                "const": "strong_yes",
+                "type": "string"
+              }
+            ]
+          },
+          "responses": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "criterionId",
+                "score",
+                "evidence"
+              ],
+              "properties": {
+                "criterionId": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "score": {
+                  "minimum": 1,
+                  "maximum": 5,
+                  "type": "integer"
+                },
+                "evidence": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "supersedesEvaluationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "RecordInterviewArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "stageId",
+          "summary",
+          "occurredAt",
+          "participants"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "summary": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "participants": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name",
+                "role"
+              ],
+              "properties": {
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "role": {
+                  "anyOf": [
+                    {
+                      "const": "candidate",
+                      "type": "string"
+                    },
+                    {
+                      "const": "interviewer",
+                      "type": "string"
+                    },
+                    {
+                      "const": "other",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "actorId": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "AddApplicationNoteArguments": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "expectedVersion",
+          "text"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "stageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "RequestCandidateAccessArguments": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "VerifyCandidateAccessArguments": {
+        "type": "object",
+        "required": [
+          "email",
+          "token"
+        ],
+        "properties": {
+          "email": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "token": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "RevokeCandidateAccessSessionArguments": {
+        "type": "object",
+        "required": [
+          "sessionToken"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "ListJobsArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "const": "draft",
+                "type": "string"
+              },
+              {
+                "const": "open",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "type": "string"
+              }
+            ]
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "GetJobArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "jobId"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      },
+      "GetJobApplyProjectionArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessionToken",
+          "jobId"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      },
+      "ListJobTemplatesArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "GetJobTemplateArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "templateId"
+        ],
+        "properties": {
+          "templateId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      },
+      "ListCandidatesArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "q": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "GetCandidateArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidateId"
+        ],
+        "properties": {
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      },
+      "ListApplicationsArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "candidateId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "const": "active",
+                "type": "string"
+              },
+              {
+                "const": "hired",
+                "type": "string"
+              },
+              {
+                "const": "rejected",
+                "type": "string"
+              },
+              {
+                "const": "withdrawn",
+                "type": "string"
+              }
+            ]
+          },
+          "currentStageId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "GetApplicationArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "applicationId"
+        ],
+        "properties": {
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      },
+      "ListMyApplicationsArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessionToken"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "GetMyApplicationArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessionToken",
+          "applicationId"
+        ],
+        "properties": {
+          "sessionToken": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "applicationId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      },
+      "ListAuditEntriesArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "occurredFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "occurredTo": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "actorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "actorType": {
+            "anyOf": [
+              {
+                "const": "recruiter",
+                "type": "string"
+              },
+              {
+                "const": "automation",
+                "type": "string"
+              }
+            ]
+          },
+          "operationName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "resourceType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "resourceId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "const": "succeeded",
+                "type": "string"
+              },
+              {
+                "const": "rejected",
+                "type": "string"
+              }
+            ]
+          },
+          "correlationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer"
+          },
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "SuggestJobSourcesArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "titleHint": {
+            "type": "string"
+          },
+          "needle": {
+            "type": "string"
+          }
+        }
+      },
+      "SuggestEvaluationRubricArguments": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "jobId"
+        ],
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/mcp": {
+      "post": {
+        "tags": [
+          "MCP transport"
+        ],
+        "operationId": "mcpJsonRpc",
+        "summary": "JSON-RPC over Streamable HTTP",
+        "description": "Send `initialize`, `tools/list`, `tools/call`, or `ping`.\n\nResponse may be `application/json` or `text/event-stream` (SSE `data:` line with the same JSON-RPC body).\n\nPick a `tools/call_*` example for a specific command/query. `name` must match a tool from `tools/list` for that Bearer.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptMcp"
+          },
+          {
+            "$ref": "#/components/parameters/DelegatedRecruiterId"
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/CausationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JsonRpcRequest"
+              },
+              "examples": {
+                "initialize": {
+                  "summary": "initialize",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 0,
+                    "method": "initialize",
+                    "params": {
+                      "protocolVersion": "2025-11-25",
+                      "capabilities": {},
+                      "clientInfo": {
+                        "name": "openapi-client",
+                        "version": "0.2.0"
+                      }
+                    }
+                  }
+                },
+                "ping": {
+                  "summary": "ping",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "ping"
+                  }
+                },
+                "toolsList": {
+                  "summary": "tools/list",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/list"
+                  }
+                },
+                "call_createJob": {
+                  "summary": "tools/call createJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createJob",
+                      "arguments": {
+                        "title": "Software Engineer",
+                        "idempotencyKey": "idempotency-createJob-example"
+                      }
+                    }
+                  }
+                },
+                "call_createJobTemplate": {
+                  "summary": "tools/call createJobTemplate",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createJobTemplate",
+                      "arguments": {
+                        "name": "Backend Engineer template",
+                        "idempotencyKey": "idempotency-createJobTemplate-example"
+                      }
+                    }
+                  }
+                },
+                "call_createJobFromTemplate": {
+                  "summary": "tools/call createJobFromTemplate",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createJobFromTemplate",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "title": "Software Engineer",
+                        "idempotencyKey": "idempotency-createJobFromTemplate-example"
+                      }
+                    }
+                  }
+                },
+                "call_createJobTemplateFromJob": {
+                  "summary": "tools/call createJobTemplateFromJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createJobTemplateFromJob",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "idempotencyKey": "idempotency-createJobTemplateFromJob-example"
+                      }
+                    }
+                  }
+                },
+                "call_duplicateJob": {
+                  "summary": "tools/call duplicateJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "duplicateJob",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "title": "Software Engineer",
+                        "idempotencyKey": "idempotency-duplicateJob-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateBasics": {
+                  "summary": "tools/call updateJobTemplateBasics",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateBasics",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "title": "Software Engineer",
+                        "department": "department-example",
+                        "employmentType": "full_time",
+                        "seniority": "junior",
+                        "headcount": 1,
+                        "idempotencyKey": "idempotency-updateJobTemplateBasics-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateRoleDetails": {
+                  "summary": "tools/call updateJobTemplateRoleDetails",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateRoleDetails",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "description": "description-example",
+                        "responsibilities": "responsibilities-example",
+                        "requirements": "requirements-example",
+                        "idempotencyKey": "idempotency-updateJobTemplateRoleDetails-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateLocationWorkMode": {
+                  "summary": "tools/call updateJobTemplateLocationWorkMode",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateLocationWorkMode",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "workMode": "onsite",
+                        "idempotencyKey": "idempotency-updateJobTemplateLocationWorkMode-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateCompensation": {
+                  "summary": "tools/call updateJobTemplateCompensation",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateCompensation",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "currency": "currency-example",
+                        "salaryMin": 1,
+                        "salaryMax": 1,
+                        "payPeriod": "hourly",
+                        "idempotencyKey": "idempotency-updateJobTemplateCompensation-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateRequisition": {
+                  "summary": "tools/call updateJobTemplateRequisition",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateRequisition",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "businessJustification": "businessJustification-example",
+                        "targetHireDate": "targetHireDate-example",
+                        "costCenter": "costCenter-example",
+                        "idempotencyKey": "idempotency-updateJobTemplateRequisition-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateHiringTeam": {
+                  "summary": "tools/call updateJobTemplateHiringTeam",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateHiringTeam",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "hiringManagerName": "hiringManagerName-example",
+                        "idempotencyKey": "idempotency-updateJobTemplateHiringTeam-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobTemplateCandidateForm": {
+                  "summary": "tools/call updateJobTemplateCandidateForm",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobTemplateCandidateForm",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "screeningQuestions": [
+                          {
+                            "prompt": "prompt-example"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-updateJobTemplateCandidateForm-example"
+                      }
+                    }
+                  }
+                },
+                "call_reconfigureJobTemplateHiringProcess": {
+                  "summary": "tools/call reconfigureJobTemplateHiringProcess",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "reconfigureJobTemplateHiringProcess",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "stages": [
+                          {
+                            "name": "Backend Engineer template"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-reconfigureJobTemplateHiringProcess-example"
+                      }
+                    }
+                  }
+                },
+                "call_reconfigureJobTemplateEvaluationRubric": {
+                  "summary": "tools/call reconfigureJobTemplateEvaluationRubric",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "reconfigureJobTemplateEvaluationRubric",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "stages": [
+                          {
+                            "stageId": "00000000-0000-4000-8000-000000000001",
+                            "criteria": [
+                              {
+                                "name": "Backend Engineer template",
+                                "description": "description-example"
+                              }
+                            ]
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-reconfigureJobTemplateEvaluationRubric-example"
+                      }
+                    }
+                  }
+                },
+                "call_reconfigureHiringProcess": {
+                  "summary": "tools/call reconfigureHiringProcess",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "reconfigureHiringProcess",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "stages": [
+                          {
+                            "name": "Backend Engineer template"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-reconfigureHiringProcess-example"
+                      }
+                    }
+                  }
+                },
+                "call_reconfigureEvaluationRubric": {
+                  "summary": "tools/call reconfigureEvaluationRubric",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "reconfigureEvaluationRubric",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "stages": [
+                          {
+                            "stageId": "00000000-0000-4000-8000-000000000001",
+                            "criteria": [
+                              {
+                                "name": "Backend Engineer template",
+                                "description": "description-example"
+                              }
+                            ]
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-reconfigureEvaluationRubric-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobDetails": {
+                  "summary": "tools/call updateJobDetails",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobDetails",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "idempotencyKey": "idempotency-updateJobDetails-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobBasics": {
+                  "summary": "tools/call updateJobBasics",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobBasics",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "title": "Software Engineer",
+                        "department": "department-example",
+                        "employmentType": "full_time",
+                        "seniority": "junior",
+                        "headcount": 1,
+                        "idempotencyKey": "idempotency-updateJobBasics-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobRoleDetails": {
+                  "summary": "tools/call updateJobRoleDetails",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobRoleDetails",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "description": "description-example",
+                        "responsibilities": "responsibilities-example",
+                        "requirements": "requirements-example",
+                        "idempotencyKey": "idempotency-updateJobRoleDetails-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobLocationWorkMode": {
+                  "summary": "tools/call updateJobLocationWorkMode",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobLocationWorkMode",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "workMode": "onsite",
+                        "idempotencyKey": "idempotency-updateJobLocationWorkMode-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobCompensation": {
+                  "summary": "tools/call updateJobCompensation",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobCompensation",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "currency": "currency-example",
+                        "salaryMin": 1,
+                        "salaryMax": 1,
+                        "payPeriod": "hourly",
+                        "idempotencyKey": "idempotency-updateJobCompensation-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobRequisition": {
+                  "summary": "tools/call updateJobRequisition",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobRequisition",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "businessJustification": "businessJustification-example",
+                        "targetHireDate": "targetHireDate-example",
+                        "costCenter": "costCenter-example",
+                        "idempotencyKey": "idempotency-updateJobRequisition-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobHiringTeam": {
+                  "summary": "tools/call updateJobHiringTeam",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobHiringTeam",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "hiringManagerName": "hiringManagerName-example",
+                        "idempotencyKey": "idempotency-updateJobHiringTeam-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateJobCandidateForm": {
+                  "summary": "tools/call updateJobCandidateForm",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateJobCandidateForm",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "screeningQuestions": [
+                          {
+                            "prompt": "prompt-example"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-updateJobCandidateForm-example"
+                      }
+                    }
+                  }
+                },
+                "call_openJob": {
+                  "summary": "tools/call openJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "openJob",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "idempotencyKey": "idempotency-openJob-example"
+                      }
+                    }
+                  }
+                },
+                "call_closeJob": {
+                  "summary": "tools/call closeJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "closeJob",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "idempotencyKey": "idempotency-closeJob-example"
+                      }
+                    }
+                  }
+                },
+                "call_reopenJob": {
+                  "summary": "tools/call reopenJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "reopenJob",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "idempotencyKey": "idempotency-reopenJob-example"
+                      }
+                    }
+                  }
+                },
+                "call_createCandidate": {
+                  "summary": "tools/call createCandidate",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createCandidate",
+                      "arguments": {
+                        "name": "Backend Engineer template",
+                        "email": "email-example",
+                        "idempotencyKey": "idempotency-createCandidate-example"
+                      }
+                    }
+                  }
+                },
+                "call_updateCandidate": {
+                  "summary": "tools/call updateCandidate",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "updateCandidate",
+                      "arguments": {
+                        "candidateId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "idempotencyKey": "idempotency-updateCandidate-example"
+                      }
+                    }
+                  }
+                },
+                "call_createApplication": {
+                  "summary": "tools/call createApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createApplication",
+                      "arguments": {
+                        "candidateId": "00000000-0000-4000-8000-000000000001",
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "resumeSnapshot": "resumeSnapshot-example",
+                        "screeningAnswers": [
+                          {
+                            "questionId": "00000000-0000-4000-8000-000000000001",
+                            "text": "text-example"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-createApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_createCandidateApplication": {
+                  "summary": "tools/call createCandidateApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "createCandidateApplication",
+                      "arguments": {
+                        "sessionToken": "sessionToken-example",
+                        "jobId": "00000000-0000-4000-8000-000000000001",
+                        "resumeSnapshot": "resumeSnapshot-example",
+                        "screeningAnswers": [
+                          {
+                            "questionId": "00000000-0000-4000-8000-000000000001",
+                            "text": "text-example"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-createCandidateApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_moveApplication": {
+                  "summary": "tools/call moveApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "moveApplication",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "stageId": "00000000-0000-4000-8000-000000000001",
+                        "justification": "justification-example",
+                        "idempotencyKey": "idempotency-moveApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_hireApplication": {
+                  "summary": "tools/call hireApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "hireApplication",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "justification": "justification-example",
+                        "idempotencyKey": "idempotency-hireApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_rejectApplication": {
+                  "summary": "tools/call rejectApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "rejectApplication",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "justification": "justification-example",
+                        "idempotencyKey": "idempotency-rejectApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_withdrawApplication": {
+                  "summary": "tools/call withdrawApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "withdrawApplication",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "idempotencyKey": "idempotency-withdrawApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_reopenApplication": {
+                  "summary": "tools/call reopenApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "reopenApplication",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "justification": "justification-example",
+                        "idempotencyKey": "idempotency-reopenApplication-example"
+                      }
+                    }
+                  }
+                },
+                "call_submitEvaluation": {
+                  "summary": "tools/call submitEvaluation",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "submitEvaluation",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "recommendation": "strong_no",
+                        "responses": [
+                          {
+                            "criterionId": "00000000-0000-4000-8000-000000000001",
+                            "score": 1,
+                            "evidence": "evidence-example"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-submitEvaluation-example"
+                      }
+                    }
+                  }
+                },
+                "call_recordInterview": {
+                  "summary": "tools/call recordInterview",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "recordInterview",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "stageId": "00000000-0000-4000-8000-000000000001",
+                        "summary": "summary-example",
+                        "occurredAt": "2026-08-16T15:00:00.000Z",
+                        "participants": [
+                          {
+                            "name": "Backend Engineer template",
+                            "role": "candidate"
+                          }
+                        ],
+                        "idempotencyKey": "idempotency-recordInterview-example"
+                      }
+                    }
+                  }
+                },
+                "call_addApplicationNote": {
+                  "summary": "tools/call addApplicationNote",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "addApplicationNote",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001",
+                        "expectedVersion": 1,
+                        "text": "text-example",
+                        "idempotencyKey": "idempotency-addApplicationNote-example"
+                      }
+                    }
+                  }
+                },
+                "call_requestCandidateAccess": {
+                  "summary": "tools/call requestCandidateAccess",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "requestCandidateAccess",
+                      "arguments": {
+                        "email": "email-example",
+                        "idempotencyKey": "idempotency-requestCandidateAccess-example"
+                      }
+                    }
+                  }
+                },
+                "call_verifyCandidateAccess": {
+                  "summary": "tools/call verifyCandidateAccess",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "verifyCandidateAccess",
+                      "arguments": {
+                        "email": "email-example",
+                        "token": "token-example",
+                        "idempotencyKey": "idempotency-verifyCandidateAccess-example"
+                      }
+                    }
+                  }
+                },
+                "call_revokeCandidateAccessSession": {
+                  "summary": "tools/call revokeCandidateAccessSession",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "revokeCandidateAccessSession",
+                      "arguments": {
+                        "sessionToken": "sessionToken-example",
+                        "idempotencyKey": "idempotency-revokeCandidateAccessSession-example"
+                      }
+                    }
+                  }
+                },
+                "call_listJobs": {
+                  "summary": "tools/call listJobs",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "listJobs",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "call_getJob": {
+                  "summary": "tools/call getJob",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "getJob",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                },
+                "call_getJobApplyProjection": {
+                  "summary": "tools/call getJobApplyProjection",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "getJobApplyProjection",
+                      "arguments": {
+                        "sessionToken": "sessionToken-example",
+                        "jobId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                },
+                "call_listJobTemplates": {
+                  "summary": "tools/call listJobTemplates",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "listJobTemplates",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "call_getJobTemplate": {
+                  "summary": "tools/call getJobTemplate",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "getJobTemplate",
+                      "arguments": {
+                        "templateId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                },
+                "call_listCandidates": {
+                  "summary": "tools/call listCandidates",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "listCandidates",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "call_getCandidate": {
+                  "summary": "tools/call getCandidate",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "getCandidate",
+                      "arguments": {
+                        "candidateId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                },
+                "call_listApplications": {
+                  "summary": "tools/call listApplications",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "listApplications",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "call_getApplication": {
+                  "summary": "tools/call getApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "getApplication",
+                      "arguments": {
+                        "applicationId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                },
+                "call_listMyApplications": {
+                  "summary": "tools/call listMyApplications",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "listMyApplications",
+                      "arguments": {
+                        "sessionToken": "sessionToken-example"
+                      }
+                    }
+                  }
+                },
+                "call_getMyApplication": {
+                  "summary": "tools/call getMyApplication",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "getMyApplication",
+                      "arguments": {
+                        "sessionToken": "sessionToken-example",
+                        "applicationId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                },
+                "call_listAuditEntries": {
+                  "summary": "tools/call listAuditEntries",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "listAuditEntries",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "call_suggestJobSources": {
+                  "summary": "tools/call suggestJobSources",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "suggestJobSources",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "call_suggestEvaluationRubric": {
+                  "summary": "tools/call suggestEvaluationRubric",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "suggestEvaluationRubric",
+                      "arguments": {
+                        "jobId": "00000000-0000-4000-8000-000000000001"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC success or protocol error. Domain tool rejections are HTTP 200 with `result.isError: true`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonRpcResultEnvelope"
+                },
+                "examples": {
+                  "toolsList": {
+                    "summary": "tools/list (subset)",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 2,
+                      "result": {
+                        "tools": [
+                          {
+                            "name": "createJob",
+                            "description": "createJob",
+                            "inputSchema": {
+                              "type": "object",
+                              "required": [
+                                "title"
+                              ],
+                              "properties": {
+                                "title": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "idempotencyKey": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "name": "createJobTemplate",
+                            "description": "createJobTemplate",
+                            "inputSchema": {
+                              "type": "object",
+                              "required": [
+                                "name"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "idempotencyKey": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "name": "createJobFromTemplate",
+                            "description": "createJobFromTemplate",
+                            "inputSchema": {
+                              "type": "object",
+                              "required": [
+                                "templateId",
+                                "title"
+                              ],
+                              "properties": {
+                                "templateId": {
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "idempotencyKey": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "toolsCallSucceeded": {
+                    "summary": "tools/call succeeded",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 3,
+                      "result": {
+                        "isError": false,
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"outcome\":\"succeeded\",\"operationId\":\"00000000-0000-4000-8000-000000000001\",\"value\":{\"jobId\":\"00000000-0000-4000-8000-000000000001\"}}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "outcome": "succeeded",
+                          "operationId": "00000000-0000-4000-8000-000000000001",
+                          "value": {
+                            "jobId": "00000000-0000-4000-8000-000000000001"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "toolsCallRejected": {
+                    "summary": "tools/call domain rejection",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 3,
+                      "result": {
+                        "isError": true,
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"outcome\":\"rejected\",\"code\":\"operation_not_allowed\"}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "outcome": "rejected",
+                          "code": "operation_not_allowed"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "event: message\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[]}}\n\n"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid identity headers (e.g. malformed Correlation-Id).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/unknown Bearer — `unauthenticated`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "type": "https://httpstatuses.com/401",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Authentication is required.",
+                  "instance": "/mcp",
+                  "code": "unauthenticated",
+                  "correlationId": "00000000-0000-4000-8000-000000000001"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but identity context rejected (e.g. invalid delegation header shape).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "MCP transport"
+        ],
+        "operationId": "mcpSseListen",
+        "summary": "Optional SSE listener",
+        "description": "Streamable HTTP GET for server-initiated messages. Same Bearer as POST. This slice is request/response (`tools/list` / `tools/call`); GET is protocol surface, not a second catalog.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptMcp"
+          },
+          {
+            "$ref": "#/components/parameters/DelegatedRecruiterId"
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/CausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SSE stream",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid identity headers (e.g. malformed Correlation-Id).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/unknown Bearer — `unauthenticated`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "type": "https://httpstatuses.com/401",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Authentication is required.",
+                  "instance": "/mcp",
+                  "code": "unauthenticated",
+                  "correlationId": "00000000-0000-4000-8000-000000000001"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but identity context rejected (e.g. invalid delegation header shape).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "MCP transport"
+        ],
+        "operationId": "mcpEndSession",
+        "summary": "End MCP session",
+        "description": "Streamable HTTP session teardown. Same identity headers as POST. Stateless SDK usage may not require a session cookie; DELETE is still part of the transport.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptMcp"
+          },
+          {
+            "$ref": "#/components/parameters/DelegatedRecruiterId"
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/CausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session ended"
+          },
+          "204": {
+            "description": "Session ended"
+          },
+          "400": {
+            "description": "Invalid identity headers (e.g. malformed Correlation-Id).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/unknown Bearer — `unauthenticated`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "type": "https://httpstatuses.com/401",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Authentication is required.",
+                  "instance": "/mcp",
+                  "code": "unauthenticated",
+                  "correlationId": "00000000-0000-4000-8000-000000000001"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but identity context rejected (e.g. invalid delegation header shape).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

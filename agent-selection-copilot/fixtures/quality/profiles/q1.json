@@ -1,0 +1,13 @@
+{
+  "id": "q1",
+  "role": "Sênior completo",
+  "candidate": {
+    "name": "Fernanda Lima",
+    "email": "fernanda.lima@exemplo.com"
+  },
+  "resume": "Fernanda Lima\nfernanda.lima@exemplo.com · Fortaleza, CE\n\nResumo\nEngenheira frontend com 9 anos de experiência em React e TypeScript. Gosto de produtos que qualquer pessoa consegue usar e de times que decidem com dados. Nos últimos anos, trabalhei com arquitetura de aplicações, performance e acessibilidade, e com o desenvolvimento de pessoas.\n\nExperiência\nPlataforma de saúde — Engenheira de Software Sênior (2021–presente)\nAplicativo web de agendamento de consultas usado por clínicas em 14 estados.\nPrincipais entregas:\n  - Definiu a arquitetura do app de agendamento: módulos por domínio, estado de servidor no React Query e estado local no Redux Toolkit\n  - Reduziu o Largest Contentful Paint de 3,8 s para 1,6 s com divisão de código, memoização e virtualização de listas\n  - Conduziu a adequação ao WCAG 2.1 AA: auditoria com axe e leitor de tela (NVDA), 85 problemas corrigidos e testes de acessibilidade no CI\n  - Tech lead de um time de 5 pessoas; mentora de 3 pessoas desenvolvedoras, duas promovidas a pleno\n  - Escreveu os registros de decisão de arquitetura da migração de Create React App para Vite\nTecnologias: React, TypeScript, Redux Toolkit, React Query, Vite, Jest, Testing Library, Playwright, GitHub Actions.\n\nE-commerce de moda — Desenvolvedora Frontend (2017–2021)\nLoja online com cerca de 40 mil pedidos por mês.\nPrincipais entregas:\n  - Desenvolveu o checkout e a biblioteca de componentes da loja\n  - Integrou meios de pagamento e cálculo de frete no checkout\n  - Criou testes de ponta a ponta para o fluxo de compra\nTecnologias: React, JavaScript, Sass, Storybook, Cypress.\n\nAgência digital — Estagiária de Desenvolvimento (2016–2017)\nSites institucionais em HTML, CSS e JavaScript a partir de layouts prontos.\n\nFormação\nBacharela em Ciência da Computação — UFC (2017).\n\nCursos\nWeb Performance (curso online, 2022); Acessibilidade Digital na Prática (2021); Liderança Técnica (2023).\n\nIdiomas\nInglês avançado; espanhol básico.",
+  "screeningAnswers": [
+    "No app de agendamento, o LCP estava em 3,8 s. Medi com Lighthouse e React Profiler, separei as rotas em chunks, memoizei a lista de horários e virtualizei a agenda. Chegamos a 1,6 s.",
+    "Critérios WCAG no definition of done, axe no CI, teste manual com NVDA a cada release e revisão de contraste no design system."
+  ]
+}

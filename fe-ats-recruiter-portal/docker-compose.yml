@@ -1,0 +1,22 @@
+name: fe-ats-recruiter-portal
+
+services:
+  frontend-recruiter:
+    init: true
+    build:
+      context: .
+      target: development
+    environment:
+      HOST: 0.0.0.0
+      PORT: 5173
+    volumes:
+      - ${FE_RECRUITER_HOST_PATH:-.}:/app
+      - fe_recruiter_node_modules:/app/node_modules
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
+      - selection-copilot
+
+volumes:
+  fe_recruiter_node_modules:

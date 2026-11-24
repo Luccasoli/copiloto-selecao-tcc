@@ -1,0 +1,27 @@
+{
+  "name": "be-ats",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "backend",
+  "workspaceFolder": "/app",
+  "overrideCommand": true,
+  "runServices": ["postgres"],
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "BE ATS API"
+    }
+  },
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "npm ci && npm run db:migrate",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "task.allowAutomaticTasks": "on"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  }
+}

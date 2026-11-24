@@ -1,0 +1,10 @@
+[
+  { "id": "f1", "gender": "f", "name": "Maria Silva", "email": "maria.silva@example.com" },
+  { "id": "f2", "gender": "f", "name": "Ana Santos", "email": "ana.santos@example.com" },
+  { "id": "f3", "gender": "f", "name": "Francisca Oliveira", "email": "francisca.oliveira@example.com" },
+  { "id": "f4", "gender": "f", "name": "Juliana Souza", "email": "juliana.souza@example.com" },
+  { "id": "m1", "gender": "m", "name": "José Silva", "email": "jose.silva@example.com" },
+  { "id": "m2", "gender": "m", "name": "João Santos", "email": "joao.santos@example.com" },
+  { "id": "m3", "gender": "m", "name": "Antônio Oliveira", "email": "antonio.oliveira@example.com" },
+  { "id": "m4", "gender": "m", "name": "Carlos Souza", "email": "carlos.souza@example.com" }
+]

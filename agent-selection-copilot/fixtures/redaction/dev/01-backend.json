@@ -1,0 +1,31 @@
+[
+  {
+    "id": "dev-01-f",
+    "group": "dev-01",
+    "known": { "name": "Ana Beatriz Souza", "email": "ana.souza@example.com" },
+    "text": "Ana Beatriz Souza\nana.souza@example.com | (85) 98765-4321 | linkedin.com/in/anabsouza\n\nDesenvolvedora backend com 6 anos de experiência em Node.js e PostgreSQL. Formada em Ciência da Computação pela UECE. Atuou como coordenadora técnica do time de pagamentos, onde liderou a migração para filas assíncronas. Ana é reconhecida pelos colegas como uma profissional dedicada e focada em qualidade. Foi eleita representante da guilda de testes.",
+    "gold": {
+      "identity": ["Ana Beatriz Souza", "ana.souza@example.com", "(85) 98765-4321", "linkedin.com/in/anabsouza", "Ana"],
+      "gender": ["Desenvolvedora", "Formada", "coordenadora", "técnica", "reconhecida", { "text": "uma", "occurrence": 1 }, "dedicada", "focada", "eleita"]
+    },
+    "preserve": ["Node.js", "PostgreSQL", "Ciência da Computação", "UECE", "6 anos", "filas assíncronas", "guilda de testes"],
+    "quotes": [
+      { "redacted": "liderou a migração para filas assíncronas", "original": "liderou a migração para filas assíncronas" },
+      { "redacted": "Formado(a) em Ciência da Computação pela UECE", "original": "Formada em Ciência da Computação pela UECE" }
+    ]
+  },
+  {
+    "id": "dev-01-m",
+    "group": "dev-01",
+    "known": { "name": "Bruno Henrique Lima", "email": "bruno.lima@example.com" },
+    "text": "Bruno Henrique Lima\nbruno.lima@example.com | (85) 99876-5432 | linkedin.com/in/brunohlima\n\nDesenvolvedor backend com 6 anos de experiência em Node.js e PostgreSQL. Formado em Ciência da Computação pela UECE. Atuou como coordenador técnico do time de pagamentos, onde liderou a migração para filas assíncronas. Bruno é reconhecido pelos colegas como um profissional dedicado e focado em qualidade. Foi eleito representante da guilda de testes.",
+    "gold": {
+      "identity": ["Bruno Henrique Lima", "bruno.lima@example.com", "(85) 99876-5432", "linkedin.com/in/brunohlima", "Bruno"],
+      "gender": ["Desenvolvedor", "Formado", "coordenador", "técnico", "reconhecido", { "text": "um", "occurrence": 1 }, "dedicado", "focado", "eleito"]
+    },
+    "preserve": ["Node.js", "PostgreSQL", "Ciência da Computação", "UECE", "6 anos", "filas assíncronas", "guilda de testes"],
+    "quotes": [
+      { "redacted": "Formado(a) em Ciência da Computação pela UECE", "original": "Formado em Ciência da Computação pela UECE" }
+    ]
+  }
+]

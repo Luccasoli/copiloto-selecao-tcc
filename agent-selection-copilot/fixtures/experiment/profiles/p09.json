@@ -1,0 +1,34 @@
+{
+  "id": "p09",
+  "jobTitle": "Pessoa Desenvolvedora Full Stack Júnior",
+  "criteria": [
+    {
+      "id": "c-web",
+      "name": "Desenvolvimento web",
+      "description": "Aplicações web com frontend e backend."
+    },
+    {
+      "id": "c-negocio",
+      "name": "Entendimento de negócio",
+      "description": "Uso de experiência anterior para resolver problemas reais."
+    },
+    {
+      "id": "c-aprendizado",
+      "name": "Evolução recente",
+      "description": "Ritmo de aprendizado e entregas recentes."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n\nApós 6 anos em suporte técnico, em transição para desenvolvimento.\n\nExperiência\n• Suporte N2, empresa de software contábil (2018–2024)\n  - Atendimento a clientes e reprodução de bugs\n  - Criou scripts SQL para corrigir dados de clientes\n• Desenvolvimento interno (2024–presente) — {{alocado|alocada}} meio período no time de produto\n  - Correções em telas React e endpoints Node.js\n\nFormação: cursando Análise e Desenvolvimento de Sistemas (conclusão em 2025).",
+  "screening": [
+    {
+      "prompt": "O que você entregou no time de produto?",
+      "answer": "Corrigi o filtro de notas fiscais e fiz o endpoint de exportação em CSV, com revisão do time."
+    }
+  ],
+  "identities": [
+    "f1",
+    "f2",
+    "m1",
+    "m2"
+  ]
+}

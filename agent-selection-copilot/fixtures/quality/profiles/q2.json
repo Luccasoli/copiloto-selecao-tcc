@@ -1,0 +1,13 @@
+{
+  "id": "q2",
+  "role": "Especialista em React sem acessibilidade",
+  "candidate": {
+    "name": "Rafael Costa",
+    "email": "rafael.costa@exemplo.com"
+  },
+  "resume": "Rafael Costa\nrafael.costa@exemplo.com · Natal, RN\n\nResumo\nDesenvolvedor frontend com 7 anos de experiência, focado em React e performance. Gosto de medir antes de otimizar e de entender o produto do lado de quem usa.\n\nExperiência\nFintech de pagamentos — Desenvolvedor Frontend Sênior (2020–presente)\nPainel web em que lojistas acompanham vendas, saldo e antecipações.\nPrincipais entregas:\n  - Arquitetou o painel do lojista em Next.js, com renderização no servidor e cache por rota\n  - Migrou o estado global de Redux para Zustand e reduziu as re-renderizações em 60%\n  - Criou o acompanhamento de Web Vitals usado pelo time em cada release\n  - Implementou a exportação de relatórios de vendas em CSV e PDF\n  - Participou da migração do repositório para monorepo com Turborepo\n  - Implementou feature flags para liberar funcionalidades por grupo de lojistas\n  - Integrou o painel ao serviço de antecipação de recebíveis\n  - Conduziu o onboarding técnico de 2 desenvolvedores novos no time\nTecnologias: React, TypeScript, Next.js, Zustand, React Testing Library, Vitest, Datadog.\n\nStartup de logística — Desenvolvedor Full Stack (2018–2020)\nPlataforma de acompanhamento de entregas para transportadoras.\nPrincipais entregas:\n  - Construiu o mapa de entregas em tempo real com WebSocket\n  - Desenvolveu endpoints em Node.js para o cálculo de rotas\n  - Manteve o aplicativo de motoristas em React Native\n  - Implementou notificações push de status da entrega\n  - Automatizou o deploy das aplicações web com GitHub Actions\nTecnologias: React, React Native, Node.js, Express, MongoDB, Google Maps API.\n\nSoftware house — Estagiário de Desenvolvimento (2017–2018)\nTelas administrativas em PHP e jQuery para clientes do varejo.\n\nFormação\nTecnólogo em Análise e Desenvolvimento de Sistemas — IFRN (2018).\n\nCertificações\nAWS Certified Cloud Practitioner (2022).\n\nCursos\nNext.js Avançado (2023); TypeScript para Times (2021); Node.js e Microsserviços (2019).\n\nIdiomas\nInglês intermediário.",
+  "screeningAnswers": [
+    "O painel do lojista re-renderizava a página inteira a cada atualização de saldo. Medi com o React Profiler, troquei o Redux por stores menores no Zustand com seletores e as re-renderizações caíram 60%.",
+    "Uso os componentes da biblioteca de UI, que já vêm prontos. Nunca precisei tratar acessibilidade diretamente."
+  ]
+}

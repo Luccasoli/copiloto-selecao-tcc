@@ -1,0 +1,7 @@
+name: copiloto-selecao-tcc
+
+include:
+  - path: be-ats/docker-compose.yml
+  - path: fe-ats-recruiter-portal/docker-compose.yml
+  - path: fe-ats-candidate-portal/docker-compose.yml
+  - path: agent-selection-copilot/docker-compose.yml
