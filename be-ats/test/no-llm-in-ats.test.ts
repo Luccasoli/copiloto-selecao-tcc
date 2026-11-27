@@ -1,18 +1,38 @@
 /**
  * Aceite happy path NL / academic frontier: no LLM or copiloto orchestration inside be-ats.
  * MCP SDK imports in adapters are allowed (ADR 0009).
+ *
+ * Verificação estática: procura, no código de src/ e nas dependências do
+ * package.json, referências a clientes de modelo de linguagem e aos dois
+ * copilotos. Não executa o ATS; o isolamento em execução vem da arquitetura
+ * (o copiloto só fala com o ATS por MCP).
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = join(import.meta.dirname, "..");
-const FORBIDDEN = [
+
+/** Pacotes dos copilotos e SDKs de modelo que o ATS não pode referenciar. */
+const FORBIDDEN_PACKAGES = [
+  "agent-job-creation-copilot",
+  "agent-selection-copilot",
   "openai",
+  "@langchain/",
+  "langchain",
+  "@google/genai",
+  "@google/generative-ai",
+  "@anthropic-ai/",
+  "ollama",
+];
+
+/** Identificadores da integração antiga com modelo, removida do ATS. */
+const FORBIDDEN = [
+  ...FORBIDDEN_PACKAGES,
   "TurnPlanner",
   "OPENAI_API_KEY",
+  "GEMINI_API_KEY",
   "createOpenAiTurnPlanner",
-  "agent-job-creation-copilot",
 ];
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -34,17 +54,34 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe("be-ats never hosts LLM or copiloto orchestration", () => {
-  it("source under src/ has no OpenAI / TurnPlanner / copiloto package refs", () => {
+  it("source under src/ has no model client or copiloto package refs", () => {
     const files = walk(join(ROOT, "src"));
     const hits: string[] = [];
     for (const file of files) {
-      const text = readFileSync(file, "utf8");
+      const text = readFileSync(file, "utf8").toLowerCase();
       for (const needle of FORBIDDEN) {
-        if (text.includes(needle)) {
+        if (text.includes(needle.toLowerCase())) {
           hits.push(`${file}: ${needle}`);
         }
       }
     }
+    expect(hits).toEqual([]);
+  });
+
+  it("package.json declares no model client or copiloto dependency", () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as Record<
+      string,
+      Record<string, string> | undefined
+    >;
+    const deps = [
+      ...Object.keys(pkg.dependencies ?? {}),
+      ...Object.keys(pkg.devDependencies ?? {}),
+      ...Object.keys(pkg.optionalDependencies ?? {}),
+      ...Object.keys(pkg.peerDependencies ?? {}),
+    ];
+    const hits = deps.filter((dep) =>
+      FORBIDDEN_PACKAGES.some((needle) => dep.toLowerCase().includes(needle)),
+    );
     expect(hits).toEqual([]);
   });
 
