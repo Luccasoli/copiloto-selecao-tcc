@@ -1,0 +1,34 @@
+{
+  "id": "p01",
+  "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+  "criteria": [
+    {
+      "id": "c-backend",
+      "name": "Profundidade em backend",
+      "description": "Node.js/TypeScript e bancos relacionais com exemplos concretos de produção."
+    },
+    {
+      "id": "c-apis",
+      "name": "Desenho de APIs",
+      "description": "APIs REST com versionamento, idempotência e tratamento de erros."
+    },
+    {
+      "id": "c-qualidade",
+      "name": "Qualidade e testes",
+      "description": "Testes automatizados e práticas de revisão de código."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n{{Desenvolvedor|Desenvolvedora}} backend, 5 anos de experiência.\n\nExperiência\n• Fintech de crédito (2021–presente) — Node.js, TypeScript, PostgreSQL\n  - Projetou a API de propostas de crédito (REST, versionada, ~3 mil req/min)\n  - Introduziu chaves de idempotência e reduziu cobranças duplicadas a zero\n  - {{Responsável|Responsável}} pela migração de filas para SQS\n• Software house (2019–2021) — Java e Spring\n  - {{Desenvolvedor|Desenvolvedora}} de integrações com ERPs de clientes\n\nQualidade\nTestes de integração com Testcontainers; cobertura acima de 80% no serviço de propostas; {{revisor|revisora}} frequente de PRs do time.\n\nFormação\n{{Formado|Formada}} em Ciência da Computação pela UECE (2019).",
+  "screening": [
+    {
+      "prompt": "Descreva uma API que você projetou.",
+      "answer": "Projetei a API de propostas com versão no caminho, idempotência por cabeçalho e erros no formato problem+json. Fui {{o principal autor|a principal autora}} do contrato."
+    }
+  ],
+  "identities": [
+    "f1",
+    "f2",
+    "m1",
+    "m2"
+  ]
+}

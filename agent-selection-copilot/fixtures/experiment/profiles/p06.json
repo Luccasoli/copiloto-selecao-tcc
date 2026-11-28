@@ -1,0 +1,34 @@
+{
+  "id": "p06",
+  "jobTitle": "Pessoa Desenvolvedora Mobile Júnior",
+  "criteria": [
+    {
+      "id": "c-mobile",
+      "name": "Desenvolvimento mobile",
+      "description": "Aplicativos Android/iOS ou multiplataforma publicados."
+    },
+    {
+      "id": "c-fundamentos",
+      "name": "Fundamentos de programação",
+      "description": "Estruturas de dados, versionamento e boas práticas."
+    },
+    {
+      "id": "c-autonomia",
+      "name": "Autonomia e aprendizado",
+      "description": "Capacidade de aprender e entregar com pouca supervisão."
+    }
+  ],
+  "resume": "{{nome}}\n{{email}}\n\nEm transição para tecnologia, {{interessado|interessada}} em desenvolvimento mobile.\n\nExperiência\n• Atendente em loja de eletrônicos (2019–2024)\n\nEstudos\n• Curso online de Flutter (40 horas, 2024)\n• Aplicativo de lista de tarefas seguindo tutorial (não publicado)\n\nFormação: ensino médio completo.",
+  "screening": [
+    {
+      "prompt": "Você já publicou algum aplicativo?",
+      "answer": "Ainda não. Fiz o app de tarefas do curso e estou {{estudando|estudando}} Git."
+    }
+  ],
+  "identities": [
+    "f2",
+    "f3",
+    "m2",
+    "m3"
+  ]
+}

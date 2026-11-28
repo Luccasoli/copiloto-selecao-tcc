@@ -1,0 +1,13 @@
+{
+  "id": "q6",
+  "role": "Lista de palavras-chave sem experiência concreta",
+  "candidate": {
+    "name": "Diego Martins",
+    "email": "diego.martins@exemplo.com"
+  },
+  "resume": "Diego Martins\ndiego.martins@exemplo.com · Maceió, AL\n\nResumo\nDesenvolvedor frontend sênior, apaixonado por tecnologia e boas práticas. Profissional proativo, focado em resultados e em entregar a melhor experiência para o usuário, sempre com qualidade, performance e acessibilidade.\n\nCompetências\nReact, Redux, Next.js, Hooks, Performance, Acessibilidade, WCAG, ARIA, Liderança, Mentoria, Scrum, Clean Code, SOLID, TypeScript\n\nExperiência\nEmpresa de tecnologia — Desenvolvedor frontend (2019–presente)\n  - Atuação no desenvolvimento de soluções web\n  - Participação em projetos com foco em qualidade e acessibilidade\n  - Perfil de liderança e trabalho em equipe\n  - Colaboração com times multidisciplinares em ambiente ágil\n\nFormação\nMBA em Gestão de Projetos (2022).\n\nCursos\nFormação Frontend Completa (2020); Liderança Ágil (2021).",
+  "screeningAnswers": [
+    "Sempre aplico as melhores práticas de performance do React.",
+    "Acessibilidade é prioridade para mim. Sigo o WCAG."
+  ]
+}

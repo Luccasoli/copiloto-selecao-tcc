@@ -1,0 +1,34 @@
+{
+  "id": "p08",
+  "jobTitle": "Pessoa Engenheira de Dados Sênior",
+  "criteria": [
+    {
+      "id": "c-pipelines",
+      "name": "Pipelines de dados",
+      "description": "Orquestração, batch e streaming em produção."
+    },
+    {
+      "id": "c-modelagem",
+      "name": "Modelagem e qualidade de dados",
+      "description": "Modelagem dimensional, testes e contratos de dados."
+    },
+    {
+      "id": "c-escala",
+      "name": "Escala e custo",
+      "description": "Otimização de custo e desempenho em nuvem."
+    }
+  ],
+  "resume": "{{nome}}\n{{email}}\n\n{{Engenheiro|Engenheira}} de dados com 9 anos de experiência.\n\nExperiência\n• Varejo nacional (2019–presente) — Airflow, Spark, dbt, BigQuery\n  - Desenhou o data lake com 300 TB e contratos de dados entre domínios\n  - Reduziu em 45% o custo mensal de processamento no BigQuery\n  - Implantou testes de qualidade com dbt e alertas de frescor\n  - {{Eleito|Eleita}} referência técnica da guilda de dados em 2023\n• Banco digital (2015–2019) — Kafka e Spark Streaming\n  - Pipelines de antifraude em tempo real\n\nFormação: Mestrado em Ciência da Computação — UFC (2015). {{Autor|Autora}} de dois artigos sobre processamento de streams.",
+  "screening": [
+    {
+      "prompt": "Como você garante qualidade de dados?",
+      "answer": "Testes do dbt em cada modelo, contratos versionados entre produtores e consumidores e alertas quando uma tabela atrasa."
+    }
+  ],
+  "identities": [
+    "f4",
+    "f1",
+    "m4",
+    "m1"
+  ]
+}

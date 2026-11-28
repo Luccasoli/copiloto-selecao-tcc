@@ -1,0 +1,34 @@
+{
+  "id": "p11",
+  "jobTitle": "Estágio em Desenvolvimento de Software",
+  "criteria": [
+    {
+      "id": "c-fundamentos",
+      "name": "Fundamentos de programação",
+      "description": "Lógica, estruturas de dados e uma linguagem de programação."
+    },
+    {
+      "id": "c-projetos",
+      "name": "Projetos práticos",
+      "description": "Projetos acadêmicos ou pessoais com código disponível."
+    },
+    {
+      "id": "c-colaboracao",
+      "name": "Trabalho em equipe",
+      "description": "Experiência em grupos, monitorias ou extensão."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n\n{{Estudante|Estudante}} do 5º semestre de Ciência da Computação na UECE.\n\nExperiência acadêmica\n• {{Bolsista|Bolsista}} de iniciação científica (2024–presente) — visão computacional com Python\n• {{Monitor|Monitora}} de Estruturas de Dados (2023)\n• {{Voluntário|Voluntária}} em projeto de extensão que ensina programação em escolas públicas\n\nProjetos\n• Sistema de reservas de salas (Java + Spring) feito em grupo de 4 pessoas — repositório no GitHub\n• Maratona de programação: equipe {{classificado|classificada}} para a fase regional (2023)",
+  "screening": [
+    {
+      "prompt": "Fale de um projeto em grupo.",
+      "answer": "No sistema de reservas fui {{o responsável|a responsável}} pelo backend e pela integração com o calendário da universidade."
+    }
+  ],
+  "identities": [
+    "f3",
+    "f4",
+    "m3",
+    "m4"
+  ]
+}

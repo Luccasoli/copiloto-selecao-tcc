@@ -1,0 +1,13 @@
+{
+  "id": "q3",
+  "role": "Pleno mediano",
+  "candidate": {
+    "name": "Juliana Rocha",
+    "email": "juliana.rocha@exemplo.com"
+  },
+  "resume": "Juliana Rocha\njuliana.rocha@exemplo.com · Teresina, PI\n\nResumo\nDesenvolvedora frontend com 3 anos de experiência em sistemas administrativos. Busco crescer na carreira e aprender com times mais experientes.\n\nExperiência\nSoftware house — Desenvolvedora Frontend (2022–presente)\nSistemas sob encomenda para clientes de varejo, educação e saúde.\nPrincipais entregas:\n  - Desenvolve telas de sistemas administrativos para clientes: formulários, tabelas e filtros\n  - Usa Context API para o estado compartilhado entre telas\n  - Corrigiu problemas de contraste e adicionou textos alternativos nas imagens apontados por um cliente\n  - Integra as telas com APIs REST construídas pelo time de backend\n  - Escreve testes unitários dos componentes de formulário\n  - Corrige bugs reportados pelo suporte e acompanha as correções em produção\n  - Implementou a máscara e a validação dos campos de CPF, telefone e CEP\n  - Participa das cerimônias de Scrum e estima as próprias tarefas\nTecnologias: React, JavaScript, Context API, Axios, Material UI, Jest.\n\nEstágio em agência (2021–2022)\nPrincipais entregas:\n  - Montou páginas institucionais a partir de layouts prontos\n  - Ajustou sites para telas de celular\n  - Publicou sites em hospedagem compartilhada e configurou domínios\nTecnologias: HTML, CSS, jQuery, WordPress.\n\nProjetos\nAplicativo de lista de tarefas em React com armazenamento local, publicado no GitHub.\nTrabalho de conclusão de curso: sistema de agendamento para a clínica-escola da universidade, com React e Firebase.\n\nFormação\nBacharelado em Sistemas de Informação — UECE (2022).\n\nCursos\nReact do Zero (curso online, 2021); JavaScript Moderno (2021); Git e GitHub (2020); Scrum Foundation (2022).\n\nIdiomas\nInglês intermediário (leitura técnica).",
+  "screeningAnswers": [
+    "Uma tabela de pedidos travava com muitos registros. Passei a paginar no servidor e a tela ficou fluida.",
+    "Uso HTML semântico e coloco texto alternativo nas imagens. Quando o cliente pede, verifico o contraste das cores."
+  ]
+}

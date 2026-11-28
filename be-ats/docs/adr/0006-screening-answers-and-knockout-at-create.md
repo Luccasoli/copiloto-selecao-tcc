@@ -1,0 +1,3 @@
+# Screening answers required; eliminatory knockout at create
+
+Creating an Application requires one answer per Screening Question on the Job (`free_text` non-empty, or a valid `single_choice` option id). Malformed answer sets still reject the command with no Application row. When answers are well-formed but an eliminatory question fails its passing option set, `createApplication` **succeeds** and persists an Application already `rejected`, with immutable answers and an Application Decision of kind `screening_knockout` (deterministic domain logic, no LLM). Initial Stage placement and Hiring Process freeze still apply; uniqueness Candidate+Job then blocks a second apply. This supersedes ADR 0002's deferred-answers stance.

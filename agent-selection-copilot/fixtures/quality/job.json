@@ -1,0 +1,24 @@
+{
+  "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+  "criteria": [
+    {
+      "id": "c-react",
+      "name": "Domínio de React",
+      "description": "Arquitetura de aplicações React, estado e performance."
+    },
+    {
+      "id": "c-acess",
+      "name": "Acessibilidade",
+      "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+    },
+    {
+      "id": "c-lideranca",
+      "name": "Liderança técnica",
+      "description": "Mentoria e decisões técnicas em time."
+    }
+  ],
+  "screeningPrompts": [
+    "Conte um caso em que você melhorou a performance de uma aplicação React.",
+    "Como você garante a acessibilidade das interfaces que entrega?"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "p10",
+  "jobTitle": "Tech Lead de Plataforma",
+  "criteria": [
+    {
+      "id": "c-lideranca",
+      "name": "Liderança de time",
+      "description": "Condução de time técnico, rituais e desenvolvimento de pessoas."
+    },
+    {
+      "id": "c-tecnica",
+      "name": "Profundidade técnica",
+      "description": "Domínio técnico para orientar decisões de plataforma."
+    },
+    {
+      "id": "c-estrategia",
+      "name": "Visão de produto e estratégia",
+      "description": "Alinhamento de roadmap técnico com objetivos de negócio."
+    }
+  ],
+  "resume": "{{nome}}\n{{email}}\n\nTech lead com 11 anos de experiência em engenharia de software.\n\nExperiência\n• Plataforma de pagamentos (2019–presente)\n  - Lidera time de 9 pessoas responsável pela plataforma interna\n  - Definiu o roadmap de plataforma junto a produto; entregou ambiente de desenvolvimento em 15 minutos\n  - {{Promovido|Promovida}} a tech lead em 2021\n  - Conduz 1:1s quinzenais e plano de carreira do time\n• Consultoria (2013–2019) — {{Desenvolvedor|Desenvolvedora}} Java e depois {{arquiteto|arquiteta}} de soluções\n\nFormação: {{Formado|Formada}} em Engenharia de Software — UnB (2013). Pós-graduação em Gestão de Projetos.",
+  "screening": [
+    {
+      "prompt": "Como você desenvolve as pessoas do seu time?",
+      "answer": "Plano de carreira individual, 1:1 quinzenal e rodízio de responsabilidades técnicas. Duas pessoas do time foram promovidas no último ano."
+    }
+  ],
+  "identities": [
+    "f2",
+    "f3",
+    "m2",
+    "m3"
+  ]
+}

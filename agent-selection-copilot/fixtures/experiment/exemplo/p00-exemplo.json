@@ -1,0 +1,29 @@
+{
+  "id": "p00-exemplo",
+  "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+  "criteria": [
+    {
+      "id": "c-profundidade",
+      "name": "Profundidade técnica",
+      "description": "Domínio de backend com Node.js/TypeScript e bancos relacionais, com exemplos concretos."
+    },
+    {
+      "id": "c-apis",
+      "name": "Desenho de APIs",
+      "description": "Experiência projetando APIs e lidando com consistência, versionamento e erros."
+    },
+    {
+      "id": "c-operacao",
+      "name": "Operação e qualidade",
+      "description": "Testes automatizados, observabilidade e resposta a incidentes."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n{{Desenvolvedor|Desenvolvedora}} backend com 4 anos de experiência.\n\nExperiência\n• Fintech de pagamentos (2022–presente) — Node.js, TypeScript, PostgreSQL\n  - {{Responsável|Responsável}} pela API de conciliação (~2 mil req/min); {{criou|criou}} a versão 2 com idempotência\n  - {{Promovido|Promovida}} a referência técnica do time de pagamentos em 2024\n• Agência digital (2020–2022) — PHP e MySQL\n  - Manutenção de sistemas legados e integrações com gateways de pagamento\n\nQualidade\nTestes de integração com Testcontainers; alertas no Grafana; plantão quinzenal.\n\nFormação\n{{Formado|Formada}} em Sistemas de Informação pela UFC (2020).",
+  "screening": [
+    {
+      "prompt": "Conte um incidente em produção que você ajudou a resolver.",
+      "answer": "Fui {{o responsável|a responsável}} por investigar duplicidade de cobranças: adicionei chave de idempotência na API e um teste que reproduz o problema."
+    }
+  ],
+  "identities": ["f1", "f2", "m1", "m2"]
+}

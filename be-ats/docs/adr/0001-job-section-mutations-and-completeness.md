@@ -1,0 +1,3 @@
+# Job Section mutations and completeness on the read model
+
+Job creation is a long, multi-section flow on a single Job aggregate. We update Job Sections through per-section commands/endpoints (not one monolithic Job rewrite), and the Job read model exposes per-section completeness (`complete` | `incomplete` plus missing mandatory fields). Per-section updates keep validation and idempotency local, match how Hiring Process and Evaluation Rubric are already configured, and give a future chat agent small tools instead of resubmitting the whole Job; completeness on read avoids discover-by-failed-`open` only.

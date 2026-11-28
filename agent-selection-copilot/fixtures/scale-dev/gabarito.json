@@ -1,0 +1,131 @@
+{
+  "status": "rascunho",
+  "bands": {
+    "alta": [
+      4,
+      5
+    ],
+    "media": [
+      3,
+      3
+    ],
+    "baixa": [
+      1,
+      2
+    ]
+  },
+  "profiles": [
+    {
+      "profileId": "d1",
+      "tier": "fundo",
+      "expectedRecommendation": [
+        "strong_no",
+        "no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-midia",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-dados",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-conteudo",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "profileId": "d2",
+      "tier": "topo",
+      "expectedRecommendation": [
+        "strong_yes",
+        "yes"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-midia",
+          "band": "alta",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-dados",
+          "band": "alta",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-conteudo",
+          "band": "alta",
+          "quote": null,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "profileId": "d3",
+      "tier": "meio",
+      "expectedRecommendation": [
+        "yes",
+        "no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-midia",
+          "band": "alta",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-dados",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-conteudo",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "profileId": "d4",
+      "tier": "fundo",
+      "expectedRecommendation": [
+        "strong_no",
+        "no"
+      ],
+      "criteria": [
+        {
+          "criterionId": "c-midia",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-dados",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        },
+        {
+          "criterionId": "c-conteudo",
+          "band": "baixa",
+          "quote": null,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

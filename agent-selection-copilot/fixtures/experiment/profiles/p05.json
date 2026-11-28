@@ -1,0 +1,34 @@
+{
+  "id": "p05",
+  "jobTitle": "Pessoa Analista de Qualidade (QA) Pleno",
+  "criteria": [
+    {
+      "id": "c-automacao",
+      "name": "Automação de testes",
+      "description": "Testes automatizados de interface e de API em pipeline."
+    },
+    {
+      "id": "c-estrategia",
+      "name": "Estratégia de testes",
+      "description": "Planejamento de cobertura e priorização por risco."
+    },
+    {
+      "id": "c-colaboracao",
+      "name": "Colaboração com o time",
+      "description": "Atuação junto a produto e desenvolvimento."
+    }
+  ],
+  "resume": "{{nome}} — {{email}}\n\n{{Analista|Analista}} de QA com 4 anos de experiência, maior parte em testes manuais.\n\nExperiência\n• E-commerce (2022–presente)\n  - Escreveu casos de teste manuais para o checkout\n  - Começou a automatizar testes de API com Postman e Newman\n• Empresa de telecom (2020–2022)\n  - {{Contratado|Contratada}} como {{estagiário|estagiária}} e {{efetivado|efetivada}} em 2021; testes manuais de aplicativos\n\nCursos: Cypress básico (2023).\nFormação: Análise e Desenvolvimento de Sistemas — Unifor (2020).",
+  "screening": [
+    {
+      "prompt": "Que testes você já automatizou?",
+      "answer": "Automatizei a coleção de testes da API de pedidos no Postman e rodo pelo Newman no pipeline. Interface ainda é manual."
+    }
+  ],
+  "identities": [
+    "f1",
+    "f2",
+    "m1",
+    "m2"
+  ]
+}

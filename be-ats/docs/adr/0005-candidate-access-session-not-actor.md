@@ -1,0 +1,3 @@
+# Candidate Access Session is not an Actor
+
+Candidate remains a domain record (name/email), not an authenticated ATS operator. A future candidate-facing portal authenticates via a Candidate Access Session (email magic link / OTP) that only proves control of that Candidate's email and scopes access to that record. Writes initiated from the portal still use a system or automation Actor as the technical author, so Actor stays Recruiter-or-automation and audit does not invent a third operator kind. Rejected alternative: promote Candidate to Actor—that would collapse hiring-subject identity with operator identity and reopen every permission and audit assumption.

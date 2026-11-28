@@ -1,0 +1,46 @@
+# Alternativa opcional, sem chave: copiloto com o modelo local llama3.1:8b (Ollama).
+# Uso: docker compose -f docker-compose.yml -f docker-compose.ollama.yml up -d
+# Não é o modelo dos experimentos da monografia: os resultados são diferentes, e a
+# primeira subida baixa cerca de 5 GB. Sem GPU, as avaliações são lentas.
+services:
+  selection-copilot:
+    environment:
+      OPENAI_API_KEY: ollama
+      OPENAI_BASE_URL: http://ollama:11434/v1
+      OPENAI_MODEL: llama3.1:8b
+      COPILOT_LLM_SEED_SUPPORTED: "true"
+      COPILOT_LLM_REASONING_EFFORT: ""
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+
+  ollama:
+    image: ollama/ollama:0.15.2
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
+  # Baixa o modelo uma vez, quando o Ollama sobe (não faz nada se já existir).
+  ollama-init:
+    image: ollama/ollama:0.15.2
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "llama3.1:8b"]
+    restart: "no"
+
+volumes:
+  ollama_data:

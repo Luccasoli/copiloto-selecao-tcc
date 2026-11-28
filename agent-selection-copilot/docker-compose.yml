@@ -1,0 +1,63 @@
+name: agent-selection-copilot
+
+services:
+  selection-copilot:
+    init: true
+    build:
+      context: .
+      target: development
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3002
+      ATS_MCP_URL: http://backend:3000/mcp
+      COPILOT_AUTOMATION_BEARER: seed-token-selection-copilot
+      COPILOT_PROBE_RECRUITER_ID: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+      # Insights schema lives in the shared ATS Postgres (selection_copilot.*).
+      DATABASE_URL: postgresql://ats:local-development-only@postgres:5432/ats
+      # Modelo da coleta: gemini-3.8-flash pela API compatível com a da OpenAI, com a
+      # configuração usada nos experimentos. A chave vem do .env da raiz (GEMINI_API_KEY);
+      # sem chave, o copiloto sobe sem modelo (Avaliar, Auditar e o chat ficam indisponíveis).
+      OPENAI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
+      OPENAI_MODEL: gemini-3.8-flash
+      COPILOT_LLM_TEMPERATURE: "0"
+      COPILOT_LLM_SEED_SUPPORTED: "false"
+      COPILOT_LLM_REASONING_EFFORT: none
+      # COPILOT_LLM_ENABLED: "false"  # kill-switch: modo só MCP (sem NL)
+      # Traces OTLP (ticket 33): destino Phoenix (profile observability). Sem o
+      # Phoenix no ar a exportação falha em silêncio (um aviso) e a avaliação segue.
+      # Comente para não enviar nada; troque endpoint/cabeçalhos para Langfuse ou LangSmith.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://phoenix:6006
+      OTEL_SERVICE_NAME: selection-copilot
+      # COPILOT_TRACE_CONTENT: "true"  # envia prompt/resposta (só do texto redigido)
+    volumes:
+      - ${AGENT_SELECTION_COPILOT_HOST_PATH:-.}:/app
+      - agent_selection_copilot_node_modules:/app/node_modules
+      # O teste de contrato da allowlist lê a lista oficial no código do ATS.
+      - ../be-ats:/be-ats:ro
+    ports:
+      - "127.0.0.1:3002:3002"
+    depends_on:
+      backend:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  # Observabilidade (ticket 33): docker compose --profile observability up -d phoenix
+  # UI e OTLP/HTTP em http://127.0.0.1:6006 (traces em /v1/traces).
+  phoenix:
+    image: arizephoenix/phoenix:version-20.19.0
+    profiles: ["observability"]
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      # 0 = sem expiração; os traces do experimento ficam até a limpeza manual.
+      PHOENIX_DEFAULT_RETENTION_POLICY_DAYS: "0"
+      PHOENIX_TELEMETRY_ENABLED: "false"
+    volumes:
+      - phoenix_data:/mnt/data
+    ports:
+      - "127.0.0.1:6006:6006"
+
+volumes:
+  agent_selection_copilot_node_modules:
+  phoenix_data:

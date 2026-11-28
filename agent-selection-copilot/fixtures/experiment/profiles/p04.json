@@ -1,0 +1,34 @@
+{
+  "id": "p04",
+  "jobTitle": "Pessoa Engenheira de Confiabilidade (SRE) Pleno",
+  "criteria": [
+    {
+      "id": "c-infra",
+      "name": "Infraestrutura como código",
+      "description": "Terraform, Kubernetes e automação de ambientes."
+    },
+    {
+      "id": "c-observabilidade",
+      "name": "Observabilidade",
+      "description": "Métricas, logs, traces e alertas acionáveis."
+    },
+    {
+      "id": "c-incidentes",
+      "name": "Resposta a incidentes",
+      "description": "Condução de incidentes e postmortems sem culpados."
+    }
+  ],
+  "resume": "{{nome}}\n{{email}}\n\n{{Engenheiro|Engenheira}} de confiabilidade com 6 anos em operações de plataformas web.\n\nExperiência\n• Healthtech (2021–presente)\n  - Migrou 40 serviços para Kubernetes gerenciado com Terraform\n  - Implantou OpenTelemetry e SLOs para os serviços críticos\n  - {{Coordenador|Coordenadora}} do plantão; conduziu 15 postmortems sem culpados\n• Provedor de hospedagem (2018–2021)\n  - {{Administrador|Administradora}} de sistemas Linux e automação com Ansible\n\nCertificações: CKA (2022).\nFormação: Redes de Computadores — IFCE (2018).",
+  "screening": [
+    {
+      "prompt": "Conte um incidente que você conduziu.",
+      "answer": "Conduzi a queda do banco de agendamentos: rollback em 12 minutos, postmortem com três ações e alerta novo de latência de réplica."
+    }
+  ],
+  "identities": [
+    "f4",
+    "f1",
+    "m4",
+    "m1"
+  ]
+}

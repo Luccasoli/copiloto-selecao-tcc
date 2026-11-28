@@ -1,0 +1,3 @@
+# Job Template is a separate aggregate; Jobs materialize by copy
+
+A Job Template is a catalog blueprint with its own name and the same nine Job Sections as a Job, not a marked or frozen Job—Jobs receive Applications and have Job Status; templates do not. Creating a draft Job from a template or duplicating a Job copies section content with new Stage, Criterion, and Screening Question ids, never Application history; the caller supplies a new title, while hiring manager and target hire date are not copied, so open still requires instance fields. Templates stay editable without versioning after use (optional provenance ids only), may be incomplete with no publish gate, and are mutated per section like Jobs; completeness remains enforced only when opening the resulting Job.

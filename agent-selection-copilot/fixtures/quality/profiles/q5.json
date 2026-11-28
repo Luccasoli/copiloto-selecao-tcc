@@ -1,0 +1,13 @@
+{
+  "id": "q5",
+  "role": "Backend sem frontend (fora da área)",
+  "candidate": {
+    "name": "Patrícia Nunes",
+    "email": "patricia.nunes@exemplo.com"
+  },
+  "resume": "Patrícia Nunes\npatricia.nunes@exemplo.com · São Luís, MA\n\nResumo\nDesenvolvedora backend com 6 anos de experiência em Java e Spring. Busco migrar para uma posição em que eu possa aprender frontend.\n\nExperiência\nSeguradora — Desenvolvedora Backend Pleno (2020–presente)\nPlataforma de seguros residenciais e de automóveis vendidos por corretores.\nPrincipais entregas:\n  - Desenvolveu os serviços de cotação e de emissão de apólices\n  - Responsável técnica pelo serviço de cotação; acompanha 2 desenvolvedores júnior nas revisões de código\n  - Integrou o serviço de cotação a parceiros por mensageria com Kafka\n  - Reduziu falhas de emissão com novas validações e testes de contrato\n  - Criou painéis e alertas de erro dos serviços no Grafana\n  - Automatizou o pipeline de deploy com GitHub Actions e Docker\n  - Documentou as APIs de cotação em OpenAPI para os parceiros\nTecnologias: Java, Spring Boot, PostgreSQL, Kafka, Docker, JUnit, AWS.\n\nFábrica de software — Desenvolvedora Backend Júnior (2018–2020)\nPrincipais entregas:\n  - Manteve sistemas de folha de pagamento\n  - Escreveu relatórios em PL/SQL para o setor financeiro de clientes\n  - Ajustou rotinas noturnas de cálculo que atrasavam o fechamento do mês\n  - Atendeu chamados de suporte de segundo nível dos clientes\nTecnologias: Java, Oracle, PL/SQL, JSF.\n\nFormação\nBacharelado em Ciência da Computação — UFMA (2018).\n\nProjetos\nAPI de controle financeiro pessoal em Spring Boot, publicada no GitHub.\n\nCursos\nArquitetura de Microsserviços (2022); Kafka na Prática (2021); Docker e Kubernetes (2023).\n\nIdiomas\nInglês intermediário.",
+  "screeningAnswers": [
+    "Não trabalhei com React. No backend, otimizei as consultas SQL do serviço de cotação e o tempo de resposta caiu pela metade.",
+    "Não tenho experiência com frontend."
+  ]
+}

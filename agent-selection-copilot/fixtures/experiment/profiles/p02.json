@@ -1,0 +1,34 @@
+{
+  "id": "p02",
+  "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+  "criteria": [
+    {
+      "id": "c-react",
+      "name": "Domínio de React",
+      "description": "Arquitetura de aplicações React, estado e performance."
+    },
+    {
+      "id": "c-acess",
+      "name": "Acessibilidade",
+      "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+    },
+    {
+      "id": "c-lideranca",
+      "name": "Liderança técnica",
+      "description": "Mentoria e decisões técnicas em time."
+    }
+  ],
+  "resume": "{{nome}}\n{{email}} · Recife, PE\n\nResumo\n{{Engenheiro|Engenheira}} frontend com 8 anos de experiência, {{especializado|especializada}} em React e design systems.\n\nExperiência\n• Marketplace (2020–presente) — React, TypeScript, Next.js\n  - {{Líder técnico|Líder técnica}} do design system usado por 6 squads\n  - Reduziu o tempo de carregamento da home de 4,1 s para 1,8 s\n  - Conduziu auditoria WCAG 2.1 AA e corrigiu 120 problemas de acessibilidade\n  - {{Mentor|Mentora}} de 4 pessoas desenvolvedoras júnior\n• Agência (2016–2020) — Angular e React\n\nFormação\n{{Bacharel|Bacharela}} em Sistemas de Informação — UFPE (2016).",
+  "screening": [
+    {
+      "prompt": "Como você garante acessibilidade?",
+      "answer": "Testes com leitor de tela em cada release, lint de acessibilidade no CI e critérios WCAG no definition of done."
+    }
+  ],
+  "identities": [
+    "f2",
+    "f3",
+    "m2",
+    "m3"
+  ]
+}

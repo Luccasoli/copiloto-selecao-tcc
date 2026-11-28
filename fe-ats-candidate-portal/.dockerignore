@@ -1,0 +1,9 @@
+.git
+.env
+dist
+node_modules
+.scratch
+.output
+.nitro
+.tanstack
+.wrangler

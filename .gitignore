@@ -1,0 +1,10 @@
+.env
+.DS_Store
+**/node_modules/
+**/dist/
+**/coverage/
+*.log
+.git-legacy-be-ats/
+
+# Backups locais do estado do dev container (contém credenciais)
+.devcontainer/backup/

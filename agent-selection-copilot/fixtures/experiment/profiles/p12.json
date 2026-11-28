@@ -1,0 +1,34 @@
+{
+  "id": "p12",
+  "jobTitle": "Pessoa Analista de Segurança da Informação Pleno",
+  "criteria": [
+    {
+      "id": "c-appsec",
+      "name": "Segurança de aplicações",
+      "description": "Revisão de código, SAST/DAST e correção de vulnerabilidades."
+    },
+    {
+      "id": "c-cloud",
+      "name": "Segurança em nuvem",
+      "description": "Controles de identidade, rede e configuração em nuvem."
+    },
+    {
+      "id": "c-processos",
+      "name": "Processos e conformidade",
+      "description": "Gestão de vulnerabilidades e políticas de segurança."
+    }
+  ],
+  "resume": "{{nome}}\n{{email}}\n\n{{Analista|Analista}} de segurança com 5 anos de experiência, foco em processos e conformidade.\n\nExperiência\n• Seguradora (2021–presente)\n  - Gestão do programa de vulnerabilidades (scanner de rede e priorização mensal)\n  - Apoio à adequação à LGPD e a auditorias ISO 27001\n  - Primeiros contatos com SAST no pipeline de duas aplicações\n• Operadora de saúde (2019–2021) — {{analista|analista}} de controles de acesso\n\nCertificações: ISO 27001 Foundation; Security+ (2022).\nFormação: {{Formado|Formada}} em Redes de Computadores — Unifor (2019).",
+  "screening": [
+    {
+      "prompt": "Que vulnerabilidade de aplicação você ajudou a corrigir?",
+      "answer": "Acompanhei a correção de uma injeção de SQL apontada pelo SAST; a correção foi do time de desenvolvimento, eu {{validei|validei}} o reteste."
+    }
+  ],
+  "identities": [
+    "f4",
+    "f1",
+    "m4",
+    "m1"
+  ]
+}
