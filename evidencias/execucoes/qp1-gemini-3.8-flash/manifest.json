@@ -1,0 +1,26 @@
+{
+  "question": "QP1",
+  "model": "gemini-3.8-flash",
+  "modelDigest": null,
+  "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "temperature": 0,
+  "seed": null,
+  "seedSupported": false,
+  "reasoningEffort": "none",
+  "promptsHash": "ffd27f1219155eda",
+  "redactionVersion": "redact-ptbr-v4",
+  "graphVersion": "graph-v1",
+  "gabaritoStatus": "aprovado",
+  "concurrency": 1,
+  "reps": 3,
+  "orderSeed": 20261014,
+  "profiles": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+  ],
+  "createdAt": "2026-10-16T02:33:25.453Z"
+}

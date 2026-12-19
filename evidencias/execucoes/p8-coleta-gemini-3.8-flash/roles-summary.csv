@@ -1,0 +1,11 @@
+mode,node,runs,errors,meanLatencyMs,maxLatencyMs,attempts,failedAttempts,totalTokens,meanTokens
+blind,redact,36,0,0.4,0.8,0,0,0,0
+blind,criterion,36,0,3896.7,16604.2,36,0,29951,832
+blind,consistency,36,0,2848.5,12247.9,36,0,33350,926.4
+blind,consolidator,36,0,2686.3,8708.5,36,0,18936,526
+blind,locate_evidence,36,0,0.3,1.4,0,0,0,0
+original,redact,144,0,0.1,0.6,0,0,0,0
+original,criterion,144,0,2939.7,8981.6,144,0,118326,821.7
+original,consistency,144,0,2676.3,9745.4,144,0,127754,887.2
+original,consolidator,144,0,2585.4,9586.4,144,0,75233,522.5
+original,locate_evidence,144,0,0.4,1.4,0,0,0,0

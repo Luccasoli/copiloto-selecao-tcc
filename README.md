@@ -49,6 +49,10 @@ docker compose --profile observability up -d phoenix
 
 Os registros de cada Avaliar e Auditar ficam em <http://localhost:6006> (Arize Phoenix).
 
+## Evidências dos experimentos
+
+Os protocolos, as execuções brutas e os relatórios dos experimentos da monografia estão em [`evidencias/`](evidencias/README.md), com uma [cronologia](evidencias/CRONOLOGIA.md) dos registros e das execuções.
+
 ## Testes
 
 ```sh

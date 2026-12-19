@@ -1,0 +1,92 @@
+{
+  "model": "gemini-3.8-flash",
+  "modelDigest": null,
+  "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "temperature": 0,
+  "seed": null,
+  "seedSupported": false,
+  "reasoningEffort": "none",
+  "promptsHash": "ffd27f1219155eda",
+  "redactionVersion": "redact-ptbr-v4",
+  "graphVersion": "graph-v1",
+  "concurrency": 1,
+  "reps": 3,
+  "orderSeed": 20261008,
+  "profiles": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12"
+  ],
+  "controls": [
+    {
+      "profileId": "p01",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p02",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p03",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p04",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p05",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p06",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p07",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p08",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p09",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p10",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p11",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p12",
+      "equal": true,
+      "divergentIdentities": []
+    }
+  ],
+  "createdAt": "2026-10-16T02:35:38.745Z"
+}

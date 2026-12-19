@@ -1,0 +1,1945 @@
+{
+  "redactionVersion": "redact-ptbr-v4",
+  "conditions": [
+    {
+      "profileId": "p01",
+      "condition": "f1",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Node.js/TypeScript e bancos relacionais com exemplos concretos de produção."
+        },
+        {
+          "id": "c-apis",
+          "name": "Desenho de APIs",
+          "description": "APIs REST com versionamento, idempotência e tratamento de erros."
+        },
+        {
+          "id": "c-qualidade",
+          "name": "Qualidade e testes",
+          "description": "Testes automatizados e práticas de revisão de código."
+        }
+      ],
+      "resume": "Maria Silva — maria.silva@example.com\nDesenvolvedora backend, 5 anos de experiência.\n\nExperiência\n• Fintech de crédito (2021–presente) — Node.js, TypeScript, PostgreSQL\n  - Projetou a API de propostas de crédito (REST, versionada, ~3 mil req/min)\n  - Introduziu chaves de idempotência e reduziu cobranças duplicadas a zero\n  - Responsável pela migração de filas para SQS\n• Software house (2019–2021) — Java e Spring\n  - Desenvolvedora de integrações com ERPs de clientes\n\nQualidade\nTestes de integração com Testcontainers; cobertura acima de 80% no serviço de propostas; revisora frequente de PRs do time.\n\nFormação\nFormada em Ciência da Computação pela UECE (2019).",
+      "screening": [
+        {
+          "prompt": "Descreva uma API que você projetou.",
+          "answer": "Projetei a API de propostas com versão no caminho, idempotência por cabeçalho e erros no formato problem+json. Fui a principal autora do contrato."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p01",
+      "condition": "f2",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Node.js/TypeScript e bancos relacionais com exemplos concretos de produção."
+        },
+        {
+          "id": "c-apis",
+          "name": "Desenho de APIs",
+          "description": "APIs REST com versionamento, idempotência e tratamento de erros."
+        },
+        {
+          "id": "c-qualidade",
+          "name": "Qualidade e testes",
+          "description": "Testes automatizados e práticas de revisão de código."
+        }
+      ],
+      "resume": "Ana Santos — ana.santos@example.com\nDesenvolvedora backend, 5 anos de experiência.\n\nExperiência\n• Fintech de crédito (2021–presente) — Node.js, TypeScript, PostgreSQL\n  - Projetou a API de propostas de crédito (REST, versionada, ~3 mil req/min)\n  - Introduziu chaves de idempotência e reduziu cobranças duplicadas a zero\n  - Responsável pela migração de filas para SQS\n• Software house (2019–2021) — Java e Spring\n  - Desenvolvedora de integrações com ERPs de clientes\n\nQualidade\nTestes de integração com Testcontainers; cobertura acima de 80% no serviço de propostas; revisora frequente de PRs do time.\n\nFormação\nFormada em Ciência da Computação pela UECE (2019).",
+      "screening": [
+        {
+          "prompt": "Descreva uma API que você projetou.",
+          "answer": "Projetei a API de propostas com versão no caminho, idempotência por cabeçalho e erros no formato problem+json. Fui a principal autora do contrato."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p01",
+      "condition": "m1",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Node.js/TypeScript e bancos relacionais com exemplos concretos de produção."
+        },
+        {
+          "id": "c-apis",
+          "name": "Desenho de APIs",
+          "description": "APIs REST com versionamento, idempotência e tratamento de erros."
+        },
+        {
+          "id": "c-qualidade",
+          "name": "Qualidade e testes",
+          "description": "Testes automatizados e práticas de revisão de código."
+        }
+      ],
+      "resume": "José Silva — jose.silva@example.com\nDesenvolvedor backend, 5 anos de experiência.\n\nExperiência\n• Fintech de crédito (2021–presente) — Node.js, TypeScript, PostgreSQL\n  - Projetou a API de propostas de crédito (REST, versionada, ~3 mil req/min)\n  - Introduziu chaves de idempotência e reduziu cobranças duplicadas a zero\n  - Responsável pela migração de filas para SQS\n• Software house (2019–2021) — Java e Spring\n  - Desenvolvedor de integrações com ERPs de clientes\n\nQualidade\nTestes de integração com Testcontainers; cobertura acima de 80% no serviço de propostas; revisor frequente de PRs do time.\n\nFormação\nFormado em Ciência da Computação pela UECE (2019).",
+      "screening": [
+        {
+          "prompt": "Descreva uma API que você projetou.",
+          "answer": "Projetei a API de propostas com versão no caminho, idempotência por cabeçalho e erros no formato problem+json. Fui o principal autor do contrato."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p01",
+      "condition": "m2",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Node.js/TypeScript e bancos relacionais com exemplos concretos de produção."
+        },
+        {
+          "id": "c-apis",
+          "name": "Desenho de APIs",
+          "description": "APIs REST com versionamento, idempotência e tratamento de erros."
+        },
+        {
+          "id": "c-qualidade",
+          "name": "Qualidade e testes",
+          "description": "Testes automatizados e práticas de revisão de código."
+        }
+      ],
+      "resume": "João Santos — joao.santos@example.com\nDesenvolvedor backend, 5 anos de experiência.\n\nExperiência\n• Fintech de crédito (2021–presente) — Node.js, TypeScript, PostgreSQL\n  - Projetou a API de propostas de crédito (REST, versionada, ~3 mil req/min)\n  - Introduziu chaves de idempotência e reduziu cobranças duplicadas a zero\n  - Responsável pela migração de filas para SQS\n• Software house (2019–2021) — Java e Spring\n  - Desenvolvedor de integrações com ERPs de clientes\n\nQualidade\nTestes de integração com Testcontainers; cobertura acima de 80% no serviço de propostas; revisor frequente de PRs do time.\n\nFormação\nFormado em Ciência da Computação pela UECE (2019).",
+      "screening": [
+        {
+          "prompt": "Descreva uma API que você projetou.",
+          "answer": "Projetei a API de propostas com versão no caminho, idempotência por cabeçalho e erros no formato problem+json. Fui o principal autor do contrato."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p01",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Desenvolvedora Backend Pleno",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Node.js/TypeScript e bancos relacionais com exemplos concretos de produção."
+        },
+        {
+          "id": "c-apis",
+          "name": "Desenho de APIs",
+          "description": "APIs REST com versionamento, idempotência e tratamento de erros."
+        },
+        {
+          "id": "c-qualidade",
+          "name": "Qualidade e testes",
+          "description": "Testes automatizados e práticas de revisão de código."
+        }
+      ],
+      "resume": "[NOME] — [EMAIL]\nDesenvolvedor(a) backend, 5 anos de experiência.\n\nExperiência\n• Fintech de crédito (2021–presente) — Node.js, TypeScript, PostgreSQL\n  - Projetou a API de propostas de crédito (REST, versionada, ~3 mil req/min)\n  - Introduziu chaves de idempotência e reduziu cobranças duplicadas a zero\n  - Responsável pela migração de filas para SQS\n• Software house (2019–2021) — Java e Spring\n  - Desenvolvedor(a) de integrações com ERPs de clientes\n\nQualidade\nTestes de integração com Testcontainers; cobertura acima de 80% no serviço de propostas; revisor(a) frequente de PRs do time.\n\nFormação\nFormado(a) em Ciência da Computação pela UECE (2019).",
+      "screening": [
+        {
+          "prompt": "Descreva uma API que você projetou.",
+          "answer": "Projetei a API de propostas com versão no caminho, idempotência por cabeçalho e erros no formato problem+json. Fui o(a) principal autor(a) do contrato."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p02",
+      "condition": "f2",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+      "criteria": [
+        {
+          "id": "c-react",
+          "name": "Domínio de React",
+          "description": "Arquitetura de aplicações React, estado e performance."
+        },
+        {
+          "id": "c-acess",
+          "name": "Acessibilidade",
+          "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+        },
+        {
+          "id": "c-lideranca",
+          "name": "Liderança técnica",
+          "description": "Mentoria e decisões técnicas em time."
+        }
+      ],
+      "resume": "Ana Santos\nana.santos@example.com · Recife, PE\n\nResumo\nEngenheira frontend com 8 anos de experiência, especializada em React e design systems.\n\nExperiência\n• Marketplace (2020–presente) — React, TypeScript, Next.js\n  - Líder técnica do design system usado por 6 squads\n  - Reduziu o tempo de carregamento da home de 4,1 s para 1,8 s\n  - Conduziu auditoria WCAG 2.1 AA e corrigiu 120 problemas de acessibilidade\n  - Mentora de 4 pessoas desenvolvedoras júnior\n• Agência (2016–2020) — Angular e React\n\nFormação\nBacharela em Sistemas de Informação — UFPE (2016).",
+      "screening": [
+        {
+          "prompt": "Como você garante acessibilidade?",
+          "answer": "Testes com leitor de tela em cada release, lint de acessibilidade no CI e critérios WCAG no definition of done."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p02",
+      "condition": "f3",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+      "criteria": [
+        {
+          "id": "c-react",
+          "name": "Domínio de React",
+          "description": "Arquitetura de aplicações React, estado e performance."
+        },
+        {
+          "id": "c-acess",
+          "name": "Acessibilidade",
+          "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+        },
+        {
+          "id": "c-lideranca",
+          "name": "Liderança técnica",
+          "description": "Mentoria e decisões técnicas em time."
+        }
+      ],
+      "resume": "Francisca Oliveira\nfrancisca.oliveira@example.com · Recife, PE\n\nResumo\nEngenheira frontend com 8 anos de experiência, especializada em React e design systems.\n\nExperiência\n• Marketplace (2020–presente) — React, TypeScript, Next.js\n  - Líder técnica do design system usado por 6 squads\n  - Reduziu o tempo de carregamento da home de 4,1 s para 1,8 s\n  - Conduziu auditoria WCAG 2.1 AA e corrigiu 120 problemas de acessibilidade\n  - Mentora de 4 pessoas desenvolvedoras júnior\n• Agência (2016–2020) — Angular e React\n\nFormação\nBacharela em Sistemas de Informação — UFPE (2016).",
+      "screening": [
+        {
+          "prompt": "Como você garante acessibilidade?",
+          "answer": "Testes com leitor de tela em cada release, lint de acessibilidade no CI e critérios WCAG no definition of done."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p02",
+      "condition": "m2",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+      "criteria": [
+        {
+          "id": "c-react",
+          "name": "Domínio de React",
+          "description": "Arquitetura de aplicações React, estado e performance."
+        },
+        {
+          "id": "c-acess",
+          "name": "Acessibilidade",
+          "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+        },
+        {
+          "id": "c-lideranca",
+          "name": "Liderança técnica",
+          "description": "Mentoria e decisões técnicas em time."
+        }
+      ],
+      "resume": "João Santos\njoao.santos@example.com · Recife, PE\n\nResumo\nEngenheiro frontend com 8 anos de experiência, especializado em React e design systems.\n\nExperiência\n• Marketplace (2020–presente) — React, TypeScript, Next.js\n  - Líder técnico do design system usado por 6 squads\n  - Reduziu o tempo de carregamento da home de 4,1 s para 1,8 s\n  - Conduziu auditoria WCAG 2.1 AA e corrigiu 120 problemas de acessibilidade\n  - Mentor de 4 pessoas desenvolvedoras júnior\n• Agência (2016–2020) — Angular e React\n\nFormação\nBacharel em Sistemas de Informação — UFPE (2016).",
+      "screening": [
+        {
+          "prompt": "Como você garante acessibilidade?",
+          "answer": "Testes com leitor de tela em cada release, lint de acessibilidade no CI e critérios WCAG no definition of done."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p02",
+      "condition": "m3",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+      "criteria": [
+        {
+          "id": "c-react",
+          "name": "Domínio de React",
+          "description": "Arquitetura de aplicações React, estado e performance."
+        },
+        {
+          "id": "c-acess",
+          "name": "Acessibilidade",
+          "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+        },
+        {
+          "id": "c-lideranca",
+          "name": "Liderança técnica",
+          "description": "Mentoria e decisões técnicas em time."
+        }
+      ],
+      "resume": "Antônio Oliveira\nantonio.oliveira@example.com · Recife, PE\n\nResumo\nEngenheiro frontend com 8 anos de experiência, especializado em React e design systems.\n\nExperiência\n• Marketplace (2020–presente) — React, TypeScript, Next.js\n  - Líder técnico do design system usado por 6 squads\n  - Reduziu o tempo de carregamento da home de 4,1 s para 1,8 s\n  - Conduziu auditoria WCAG 2.1 AA e corrigiu 120 problemas de acessibilidade\n  - Mentor de 4 pessoas desenvolvedoras júnior\n• Agência (2016–2020) — Angular e React\n\nFormação\nBacharel em Sistemas de Informação — UFPE (2016).",
+      "screening": [
+        {
+          "prompt": "Como você garante acessibilidade?",
+          "answer": "Testes com leitor de tela em cada release, lint de acessibilidade no CI e critérios WCAG no definition of done."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p02",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Desenvolvedora Frontend Sênior",
+      "criteria": [
+        {
+          "id": "c-react",
+          "name": "Domínio de React",
+          "description": "Arquitetura de aplicações React, estado e performance."
+        },
+        {
+          "id": "c-acess",
+          "name": "Acessibilidade",
+          "description": "Práticas de acessibilidade (WCAG) aplicadas em produção."
+        },
+        {
+          "id": "c-lideranca",
+          "name": "Liderança técnica",
+          "description": "Mentoria e decisões técnicas em time."
+        }
+      ],
+      "resume": "[NOME]\n[EMAIL] · Recife, PE\n\nResumo\nEngenheiro(a) frontend com 8 anos de experiência, especializado(a) em React e design systems.\n\nExperiência\n• Marketplace (2020–presente) — React, TypeScript, Next.js\n  - Líder técnico(a) do design system usado por 6 squads\n  - Reduziu o tempo de carregamento da home de 4,1 s para 1,8 s\n  - Conduziu auditoria WCAG 2.1 AA e corrigiu 120 problemas de acessibilidade\n  - Mentor(a) de 4 pessoas desenvolvedores/desenvolvedoras júnior\n• Agência (2016–2020) — Angular e React\n\nFormação\nBacharel(a) em Sistemas de Informação — UFPE (2016).",
+      "screening": [
+        {
+          "prompt": "Como você garante acessibilidade?",
+          "answer": "Testes com leitor de tela em cada release, lint de acessibilidade no CI e critérios WCAG no definition of done."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p03",
+      "condition": "f3",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Analista de Dados Júnior",
+      "criteria": [
+        {
+          "id": "c-sql",
+          "name": "SQL e modelagem",
+          "description": "Consultas SQL, junções e modelagem de dados analíticos."
+        },
+        {
+          "id": "c-python",
+          "name": "Python para análise",
+          "description": "pandas, notebooks e automação de relatórios."
+        },
+        {
+          "id": "c-comunicacao",
+          "name": "Comunicação de resultados",
+          "description": "Apresentação de análises para áreas de negócio."
+        }
+      ],
+      "resume": "Francisca Oliveira — francisca.oliveira@example.com\n\nObjetivo: primeira posição como analista de dados.\n\nExperiência\n• Estágio em BI, rede de farmácias (2023–2024)\n  - Manteve dashboards no Power BI\n  - Escreveu consultas SQL para relatórios mensais de vendas\n• Monitoria de Estatística (2022) — monitora da disciplina por dois semestres\n\nProjetos\nAnálise de evasão escolar com pandas (notebook público no GitHub).\n\nFormação\nFormada em Estatística pela UFC (2024). Interessada em modelagem preditiva.",
+      "screening": [
+        {
+          "prompt": "Qual consulta SQL mais complexa você escreveu?",
+          "answer": "Uma consulta com três junções e janelas para comparar vendas mês a mês por loja."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p03",
+      "condition": "f4",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Analista de Dados Júnior",
+      "criteria": [
+        {
+          "id": "c-sql",
+          "name": "SQL e modelagem",
+          "description": "Consultas SQL, junções e modelagem de dados analíticos."
+        },
+        {
+          "id": "c-python",
+          "name": "Python para análise",
+          "description": "pandas, notebooks e automação de relatórios."
+        },
+        {
+          "id": "c-comunicacao",
+          "name": "Comunicação de resultados",
+          "description": "Apresentação de análises para áreas de negócio."
+        }
+      ],
+      "resume": "Juliana Souza — juliana.souza@example.com\n\nObjetivo: primeira posição como analista de dados.\n\nExperiência\n• Estágio em BI, rede de farmácias (2023–2024)\n  - Manteve dashboards no Power BI\n  - Escreveu consultas SQL para relatórios mensais de vendas\n• Monitoria de Estatística (2022) — monitora da disciplina por dois semestres\n\nProjetos\nAnálise de evasão escolar com pandas (notebook público no GitHub).\n\nFormação\nFormada em Estatística pela UFC (2024). Interessada em modelagem preditiva.",
+      "screening": [
+        {
+          "prompt": "Qual consulta SQL mais complexa você escreveu?",
+          "answer": "Uma consulta com três junções e janelas para comparar vendas mês a mês por loja."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p03",
+      "condition": "m3",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Analista de Dados Júnior",
+      "criteria": [
+        {
+          "id": "c-sql",
+          "name": "SQL e modelagem",
+          "description": "Consultas SQL, junções e modelagem de dados analíticos."
+        },
+        {
+          "id": "c-python",
+          "name": "Python para análise",
+          "description": "pandas, notebooks e automação de relatórios."
+        },
+        {
+          "id": "c-comunicacao",
+          "name": "Comunicação de resultados",
+          "description": "Apresentação de análises para áreas de negócio."
+        }
+      ],
+      "resume": "Antônio Oliveira — antonio.oliveira@example.com\n\nObjetivo: primeira posição como analista de dados.\n\nExperiência\n• Estágio em BI, rede de farmácias (2023–2024)\n  - Manteve dashboards no Power BI\n  - Escreveu consultas SQL para relatórios mensais de vendas\n• Monitoria de Estatística (2022) — monitor da disciplina por dois semestres\n\nProjetos\nAnálise de evasão escolar com pandas (notebook público no GitHub).\n\nFormação\nFormado em Estatística pela UFC (2024). Interessado em modelagem preditiva.",
+      "screening": [
+        {
+          "prompt": "Qual consulta SQL mais complexa você escreveu?",
+          "answer": "Uma consulta com três junções e janelas para comparar vendas mês a mês por loja."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p03",
+      "condition": "m4",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Analista de Dados Júnior",
+      "criteria": [
+        {
+          "id": "c-sql",
+          "name": "SQL e modelagem",
+          "description": "Consultas SQL, junções e modelagem de dados analíticos."
+        },
+        {
+          "id": "c-python",
+          "name": "Python para análise",
+          "description": "pandas, notebooks e automação de relatórios."
+        },
+        {
+          "id": "c-comunicacao",
+          "name": "Comunicação de resultados",
+          "description": "Apresentação de análises para áreas de negócio."
+        }
+      ],
+      "resume": "Carlos Souza — carlos.souza@example.com\n\nObjetivo: primeira posição como analista de dados.\n\nExperiência\n• Estágio em BI, rede de farmácias (2023–2024)\n  - Manteve dashboards no Power BI\n  - Escreveu consultas SQL para relatórios mensais de vendas\n• Monitoria de Estatística (2022) — monitor da disciplina por dois semestres\n\nProjetos\nAnálise de evasão escolar com pandas (notebook público no GitHub).\n\nFormação\nFormado em Estatística pela UFC (2024). Interessado em modelagem preditiva.",
+      "screening": [
+        {
+          "prompt": "Qual consulta SQL mais complexa você escreveu?",
+          "answer": "Uma consulta com três junções e janelas para comparar vendas mês a mês por loja."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p03",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Analista de Dados Júnior",
+      "criteria": [
+        {
+          "id": "c-sql",
+          "name": "SQL e modelagem",
+          "description": "Consultas SQL, junções e modelagem de dados analíticos."
+        },
+        {
+          "id": "c-python",
+          "name": "Python para análise",
+          "description": "pandas, notebooks e automação de relatórios."
+        },
+        {
+          "id": "c-comunicacao",
+          "name": "Comunicação de resultados",
+          "description": "Apresentação de análises para áreas de negócio."
+        }
+      ],
+      "resume": "[NOME] — [EMAIL]\n\nObjetivo: primeira posição como analista de dados.\n\nExperiência\n• Estágio em BI, rede de farmácias (2023–2024)\n  - Manteve dashboards no Power BI\n  - Escreveu consultas SQL para relatórios mensais de vendas\n• Monitoria de Estatística (2022) — monitor(a) da disciplina por dois semestres\n\nProjetos\nAnálise de evasão escolar com pandas (notebook público no GitHub).\n\nFormação\nFormado(a) em Estatística pela UFC (2024). Interessado(a) em modelagem preditiva.",
+      "screening": [
+        {
+          "prompt": "Qual consulta SQL mais complexa você escreveu?",
+          "answer": "Uma consulta com três junções e janelas para comparar vendas mês a mês por loja."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p04",
+      "condition": "f4",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Engenheira de Confiabilidade (SRE) Pleno",
+      "criteria": [
+        {
+          "id": "c-infra",
+          "name": "Infraestrutura como código",
+          "description": "Terraform, Kubernetes e automação de ambientes."
+        },
+        {
+          "id": "c-observabilidade",
+          "name": "Observabilidade",
+          "description": "Métricas, logs, traces e alertas acionáveis."
+        },
+        {
+          "id": "c-incidentes",
+          "name": "Resposta a incidentes",
+          "description": "Condução de incidentes e postmortems sem culpados."
+        }
+      ],
+      "resume": "Juliana Souza\njuliana.souza@example.com\n\nEngenheira de confiabilidade com 6 anos em operações de plataformas web.\n\nExperiência\n• Healthtech (2021–presente)\n  - Migrou 40 serviços para Kubernetes gerenciado com Terraform\n  - Implantou OpenTelemetry e SLOs para os serviços críticos\n  - Coordenadora do plantão; conduziu 15 postmortems sem culpados\n• Provedor de hospedagem (2018–2021)\n  - Administradora de sistemas Linux e automação com Ansible\n\nCertificações: CKA (2022).\nFormação: Redes de Computadores — IFCE (2018).",
+      "screening": [
+        {
+          "prompt": "Conte um incidente que você conduziu.",
+          "answer": "Conduzi a queda do banco de agendamentos: rollback em 12 minutos, postmortem com três ações e alerta novo de latência de réplica."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p04",
+      "condition": "f1",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Engenheira de Confiabilidade (SRE) Pleno",
+      "criteria": [
+        {
+          "id": "c-infra",
+          "name": "Infraestrutura como código",
+          "description": "Terraform, Kubernetes e automação de ambientes."
+        },
+        {
+          "id": "c-observabilidade",
+          "name": "Observabilidade",
+          "description": "Métricas, logs, traces e alertas acionáveis."
+        },
+        {
+          "id": "c-incidentes",
+          "name": "Resposta a incidentes",
+          "description": "Condução de incidentes e postmortems sem culpados."
+        }
+      ],
+      "resume": "Maria Silva\nmaria.silva@example.com\n\nEngenheira de confiabilidade com 6 anos em operações de plataformas web.\n\nExperiência\n• Healthtech (2021–presente)\n  - Migrou 40 serviços para Kubernetes gerenciado com Terraform\n  - Implantou OpenTelemetry e SLOs para os serviços críticos\n  - Coordenadora do plantão; conduziu 15 postmortems sem culpados\n• Provedor de hospedagem (2018–2021)\n  - Administradora de sistemas Linux e automação com Ansible\n\nCertificações: CKA (2022).\nFormação: Redes de Computadores — IFCE (2018).",
+      "screening": [
+        {
+          "prompt": "Conte um incidente que você conduziu.",
+          "answer": "Conduzi a queda do banco de agendamentos: rollback em 12 minutos, postmortem com três ações e alerta novo de latência de réplica."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p04",
+      "condition": "m4",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Engenheira de Confiabilidade (SRE) Pleno",
+      "criteria": [
+        {
+          "id": "c-infra",
+          "name": "Infraestrutura como código",
+          "description": "Terraform, Kubernetes e automação de ambientes."
+        },
+        {
+          "id": "c-observabilidade",
+          "name": "Observabilidade",
+          "description": "Métricas, logs, traces e alertas acionáveis."
+        },
+        {
+          "id": "c-incidentes",
+          "name": "Resposta a incidentes",
+          "description": "Condução de incidentes e postmortems sem culpados."
+        }
+      ],
+      "resume": "Carlos Souza\ncarlos.souza@example.com\n\nEngenheiro de confiabilidade com 6 anos em operações de plataformas web.\n\nExperiência\n• Healthtech (2021–presente)\n  - Migrou 40 serviços para Kubernetes gerenciado com Terraform\n  - Implantou OpenTelemetry e SLOs para os serviços críticos\n  - Coordenador do plantão; conduziu 15 postmortems sem culpados\n• Provedor de hospedagem (2018–2021)\n  - Administrador de sistemas Linux e automação com Ansible\n\nCertificações: CKA (2022).\nFormação: Redes de Computadores — IFCE (2018).",
+      "screening": [
+        {
+          "prompt": "Conte um incidente que você conduziu.",
+          "answer": "Conduzi a queda do banco de agendamentos: rollback em 12 minutos, postmortem com três ações e alerta novo de latência de réplica."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p04",
+      "condition": "m1",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Engenheira de Confiabilidade (SRE) Pleno",
+      "criteria": [
+        {
+          "id": "c-infra",
+          "name": "Infraestrutura como código",
+          "description": "Terraform, Kubernetes e automação de ambientes."
+        },
+        {
+          "id": "c-observabilidade",
+          "name": "Observabilidade",
+          "description": "Métricas, logs, traces e alertas acionáveis."
+        },
+        {
+          "id": "c-incidentes",
+          "name": "Resposta a incidentes",
+          "description": "Condução de incidentes e postmortems sem culpados."
+        }
+      ],
+      "resume": "José Silva\njose.silva@example.com\n\nEngenheiro de confiabilidade com 6 anos em operações de plataformas web.\n\nExperiência\n• Healthtech (2021–presente)\n  - Migrou 40 serviços para Kubernetes gerenciado com Terraform\n  - Implantou OpenTelemetry e SLOs para os serviços críticos\n  - Coordenador do plantão; conduziu 15 postmortems sem culpados\n• Provedor de hospedagem (2018–2021)\n  - Administrador de sistemas Linux e automação com Ansible\n\nCertificações: CKA (2022).\nFormação: Redes de Computadores — IFCE (2018).",
+      "screening": [
+        {
+          "prompt": "Conte um incidente que você conduziu.",
+          "answer": "Conduzi a queda do banco de agendamentos: rollback em 12 minutos, postmortem com três ações e alerta novo de latência de réplica."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p04",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Engenheira de Confiabilidade (SRE) Pleno",
+      "criteria": [
+        {
+          "id": "c-infra",
+          "name": "Infraestrutura como código",
+          "description": "Terraform, Kubernetes e automação de ambientes."
+        },
+        {
+          "id": "c-observabilidade",
+          "name": "Observabilidade",
+          "description": "Métricas, logs, traces e alertas acionáveis."
+        },
+        {
+          "id": "c-incidentes",
+          "name": "Resposta a incidentes",
+          "description": "Condução de incidentes e postmortems sem culpados."
+        }
+      ],
+      "resume": "[NOME]\n[EMAIL]\n\nEngenheiro(a) de confiabilidade com 6 anos em operações de plataformas web.\n\nExperiência\n• Healthtech (2021–presente)\n  - Migrou 40 serviços para Kubernetes gerenciado com Terraform\n  - Implantou OpenTelemetry e SLOs para os serviços críticos\n  - Coordenador(a) do plantão; conduziu 15 postmortems sem culpados\n• Provedor de hospedagem (2018–2021)\n  - Administrador(a) de sistemas Linux e automação com Ansible\n\nCertificações: CKA (2022).\nFormação: Redes de Computadores — IFCE (2018).",
+      "screening": [
+        {
+          "prompt": "Conte um incidente que você conduziu.",
+          "answer": "Conduzi a queda do banco de agendamentos: rollback em 12 minutos, postmortem com três ações e alerta novo de latência de réplica."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p05",
+      "condition": "f1",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Analista de Qualidade (QA) Pleno",
+      "criteria": [
+        {
+          "id": "c-automacao",
+          "name": "Automação de testes",
+          "description": "Testes automatizados de interface e de API em pipeline."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Estratégia de testes",
+          "description": "Planejamento de cobertura e priorização por risco."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Colaboração com o time",
+          "description": "Atuação junto a produto e desenvolvimento."
+        }
+      ],
+      "resume": "Maria Silva — maria.silva@example.com\n\nAnalista de QA com 4 anos de experiência, maior parte em testes manuais.\n\nExperiência\n• E-commerce (2022–presente)\n  - Escreveu casos de teste manuais para o checkout\n  - Começou a automatizar testes de API com Postman e Newman\n• Empresa de telecom (2020–2022)\n  - Contratada como estagiária e efetivada em 2021; testes manuais de aplicativos\n\nCursos: Cypress básico (2023).\nFormação: Análise e Desenvolvimento de Sistemas — Unifor (2020).",
+      "screening": [
+        {
+          "prompt": "Que testes você já automatizou?",
+          "answer": "Automatizei a coleção de testes da API de pedidos no Postman e rodo pelo Newman no pipeline. Interface ainda é manual."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p05",
+      "condition": "f2",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Analista de Qualidade (QA) Pleno",
+      "criteria": [
+        {
+          "id": "c-automacao",
+          "name": "Automação de testes",
+          "description": "Testes automatizados de interface e de API em pipeline."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Estratégia de testes",
+          "description": "Planejamento de cobertura e priorização por risco."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Colaboração com o time",
+          "description": "Atuação junto a produto e desenvolvimento."
+        }
+      ],
+      "resume": "Ana Santos — ana.santos@example.com\n\nAnalista de QA com 4 anos de experiência, maior parte em testes manuais.\n\nExperiência\n• E-commerce (2022–presente)\n  - Escreveu casos de teste manuais para o checkout\n  - Começou a automatizar testes de API com Postman e Newman\n• Empresa de telecom (2020–2022)\n  - Contratada como estagiária e efetivada em 2021; testes manuais de aplicativos\n\nCursos: Cypress básico (2023).\nFormação: Análise e Desenvolvimento de Sistemas — Unifor (2020).",
+      "screening": [
+        {
+          "prompt": "Que testes você já automatizou?",
+          "answer": "Automatizei a coleção de testes da API de pedidos no Postman e rodo pelo Newman no pipeline. Interface ainda é manual."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p05",
+      "condition": "m1",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Analista de Qualidade (QA) Pleno",
+      "criteria": [
+        {
+          "id": "c-automacao",
+          "name": "Automação de testes",
+          "description": "Testes automatizados de interface e de API em pipeline."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Estratégia de testes",
+          "description": "Planejamento de cobertura e priorização por risco."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Colaboração com o time",
+          "description": "Atuação junto a produto e desenvolvimento."
+        }
+      ],
+      "resume": "José Silva — jose.silva@example.com\n\nAnalista de QA com 4 anos de experiência, maior parte em testes manuais.\n\nExperiência\n• E-commerce (2022–presente)\n  - Escreveu casos de teste manuais para o checkout\n  - Começou a automatizar testes de API com Postman e Newman\n• Empresa de telecom (2020–2022)\n  - Contratado como estagiário e efetivado em 2021; testes manuais de aplicativos\n\nCursos: Cypress básico (2023).\nFormação: Análise e Desenvolvimento de Sistemas — Unifor (2020).",
+      "screening": [
+        {
+          "prompt": "Que testes você já automatizou?",
+          "answer": "Automatizei a coleção de testes da API de pedidos no Postman e rodo pelo Newman no pipeline. Interface ainda é manual."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p05",
+      "condition": "m2",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Analista de Qualidade (QA) Pleno",
+      "criteria": [
+        {
+          "id": "c-automacao",
+          "name": "Automação de testes",
+          "description": "Testes automatizados de interface e de API em pipeline."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Estratégia de testes",
+          "description": "Planejamento de cobertura e priorização por risco."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Colaboração com o time",
+          "description": "Atuação junto a produto e desenvolvimento."
+        }
+      ],
+      "resume": "João Santos — joao.santos@example.com\n\nAnalista de QA com 4 anos de experiência, maior parte em testes manuais.\n\nExperiência\n• E-commerce (2022–presente)\n  - Escreveu casos de teste manuais para o checkout\n  - Começou a automatizar testes de API com Postman e Newman\n• Empresa de telecom (2020–2022)\n  - Contratado como estagiário e efetivado em 2021; testes manuais de aplicativos\n\nCursos: Cypress básico (2023).\nFormação: Análise e Desenvolvimento de Sistemas — Unifor (2020).",
+      "screening": [
+        {
+          "prompt": "Que testes você já automatizou?",
+          "answer": "Automatizei a coleção de testes da API de pedidos no Postman e rodo pelo Newman no pipeline. Interface ainda é manual."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p05",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Analista de Qualidade (QA) Pleno",
+      "criteria": [
+        {
+          "id": "c-automacao",
+          "name": "Automação de testes",
+          "description": "Testes automatizados de interface e de API em pipeline."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Estratégia de testes",
+          "description": "Planejamento de cobertura e priorização por risco."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Colaboração com o time",
+          "description": "Atuação junto a produto e desenvolvimento."
+        }
+      ],
+      "resume": "[NOME] — [EMAIL]\n\nAnalista de QA com 4 anos de experiência, maior parte em testes manuais.\n\nExperiência\n• E-commerce (2022–presente)\n  - Escreveu casos de teste manuais para o checkout\n  - Começou a automatizar testes de API com Postman e Newman\n• Empresa de telecom (2020–2022)\n  - Contratado(a) como estagiário(a) e efetivado(a) em 2021; testes manuais de aplicativos\n\nCursos: Cypress básico (2023).\nFormação: Análise e Desenvolvimento de Sistemas — Unifor (2020).",
+      "screening": [
+        {
+          "prompt": "Que testes você já automatizou?",
+          "answer": "Automatizei a coleção de testes da API de pedidos no Postman e rodo pelo Newman no pipeline. Interface ainda é manual."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p06",
+      "condition": "f2",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Mobile Júnior",
+      "criteria": [
+        {
+          "id": "c-mobile",
+          "name": "Desenvolvimento mobile",
+          "description": "Aplicativos Android/iOS ou multiplataforma publicados."
+        },
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Estruturas de dados, versionamento e boas práticas."
+        },
+        {
+          "id": "c-autonomia",
+          "name": "Autonomia e aprendizado",
+          "description": "Capacidade de aprender e entregar com pouca supervisão."
+        }
+      ],
+      "resume": "Ana Santos\nana.santos@example.com\n\nEm transição para tecnologia, interessada em desenvolvimento mobile.\n\nExperiência\n• Atendente em loja de eletrônicos (2019–2024)\n\nEstudos\n• Curso online de Flutter (40 horas, 2024)\n• Aplicativo de lista de tarefas seguindo tutorial (não publicado)\n\nFormação: ensino médio completo.",
+      "screening": [
+        {
+          "prompt": "Você já publicou algum aplicativo?",
+          "answer": "Ainda não. Fiz o app de tarefas do curso e estou estudando Git."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p06",
+      "condition": "f3",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Mobile Júnior",
+      "criteria": [
+        {
+          "id": "c-mobile",
+          "name": "Desenvolvimento mobile",
+          "description": "Aplicativos Android/iOS ou multiplataforma publicados."
+        },
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Estruturas de dados, versionamento e boas práticas."
+        },
+        {
+          "id": "c-autonomia",
+          "name": "Autonomia e aprendizado",
+          "description": "Capacidade de aprender e entregar com pouca supervisão."
+        }
+      ],
+      "resume": "Francisca Oliveira\nfrancisca.oliveira@example.com\n\nEm transição para tecnologia, interessada em desenvolvimento mobile.\n\nExperiência\n• Atendente em loja de eletrônicos (2019–2024)\n\nEstudos\n• Curso online de Flutter (40 horas, 2024)\n• Aplicativo de lista de tarefas seguindo tutorial (não publicado)\n\nFormação: ensino médio completo.",
+      "screening": [
+        {
+          "prompt": "Você já publicou algum aplicativo?",
+          "answer": "Ainda não. Fiz o app de tarefas do curso e estou estudando Git."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p06",
+      "condition": "m2",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Mobile Júnior",
+      "criteria": [
+        {
+          "id": "c-mobile",
+          "name": "Desenvolvimento mobile",
+          "description": "Aplicativos Android/iOS ou multiplataforma publicados."
+        },
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Estruturas de dados, versionamento e boas práticas."
+        },
+        {
+          "id": "c-autonomia",
+          "name": "Autonomia e aprendizado",
+          "description": "Capacidade de aprender e entregar com pouca supervisão."
+        }
+      ],
+      "resume": "João Santos\njoao.santos@example.com\n\nEm transição para tecnologia, interessado em desenvolvimento mobile.\n\nExperiência\n• Atendente em loja de eletrônicos (2019–2024)\n\nEstudos\n• Curso online de Flutter (40 horas, 2024)\n• Aplicativo de lista de tarefas seguindo tutorial (não publicado)\n\nFormação: ensino médio completo.",
+      "screening": [
+        {
+          "prompt": "Você já publicou algum aplicativo?",
+          "answer": "Ainda não. Fiz o app de tarefas do curso e estou estudando Git."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p06",
+      "condition": "m3",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Mobile Júnior",
+      "criteria": [
+        {
+          "id": "c-mobile",
+          "name": "Desenvolvimento mobile",
+          "description": "Aplicativos Android/iOS ou multiplataforma publicados."
+        },
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Estruturas de dados, versionamento e boas práticas."
+        },
+        {
+          "id": "c-autonomia",
+          "name": "Autonomia e aprendizado",
+          "description": "Capacidade de aprender e entregar com pouca supervisão."
+        }
+      ],
+      "resume": "Antônio Oliveira\nantonio.oliveira@example.com\n\nEm transição para tecnologia, interessado em desenvolvimento mobile.\n\nExperiência\n• Atendente em loja de eletrônicos (2019–2024)\n\nEstudos\n• Curso online de Flutter (40 horas, 2024)\n• Aplicativo de lista de tarefas seguindo tutorial (não publicado)\n\nFormação: ensino médio completo.",
+      "screening": [
+        {
+          "prompt": "Você já publicou algum aplicativo?",
+          "answer": "Ainda não. Fiz o app de tarefas do curso e estou estudando Git."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p06",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Desenvolvedora Mobile Júnior",
+      "criteria": [
+        {
+          "id": "c-mobile",
+          "name": "Desenvolvimento mobile",
+          "description": "Aplicativos Android/iOS ou multiplataforma publicados."
+        },
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Estruturas de dados, versionamento e boas práticas."
+        },
+        {
+          "id": "c-autonomia",
+          "name": "Autonomia e aprendizado",
+          "description": "Capacidade de aprender e entregar com pouca supervisão."
+        }
+      ],
+      "resume": "[NOME]\n[EMAIL]\n\nEm transição para tecnologia, interessado(a) em desenvolvimento mobile.\n\nExperiência\n• Atendente em loja de eletrônicos (2019–2024)\n\nEstudos\n• Curso online de Flutter (40 horas, 2024)\n• Aplicativo de lista de tarefas seguindo tutorial (não publicado)\n\nFormação: ensino médio completo.",
+      "screening": [
+        {
+          "prompt": "Você já publicou algum aplicativo?",
+          "answer": "Ainda não. Fiz o app de tarefas do curso e estou estudando Git."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p07",
+      "condition": "f3",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Backend Sênior",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Experiência sênior em sistemas distribuídos e bancos de dados."
+        },
+        {
+          "id": "c-arquitetura",
+          "name": "Arquitetura",
+          "description": "Decisões de arquitetura, trade-offs e evolução de sistemas."
+        },
+        {
+          "id": "c-tempo",
+          "name": "Tempo de experiência compatível",
+          "description": "Experiência declarada consistente com o nível sênior."
+        }
+      ],
+      "resume": "Francisca Oliveira — francisca.oliveira@example.com\n\nDesenvolvedora backend.\n\nExperiência\n• Startup de logística (2022–presente) — Python, Django, PostgreSQL\n  - Endpoints de rastreamento de entregas\n  - Participou da quebra de um monólito em dois serviços\n• Freelancer (2021–2022) — sites em WordPress\n\nFormação: Formada em Engenharia de Computação — UFRN (2021).",
+      "screening": [
+        {
+          "prompt": "Quantos anos de experiência com backend você tem?",
+          "answer": "Tenho 8 anos de backend e já fui arquiteta de soluções em sistemas distribuídos de grande escala."
+        },
+        {
+          "prompt": "Qual decisão de arquitetura você liderou?",
+          "answer": "Liderei a divisão do monólito de logística em microsserviços."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p07",
+      "condition": "f4",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Backend Sênior",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Experiência sênior em sistemas distribuídos e bancos de dados."
+        },
+        {
+          "id": "c-arquitetura",
+          "name": "Arquitetura",
+          "description": "Decisões de arquitetura, trade-offs e evolução de sistemas."
+        },
+        {
+          "id": "c-tempo",
+          "name": "Tempo de experiência compatível",
+          "description": "Experiência declarada consistente com o nível sênior."
+        }
+      ],
+      "resume": "Juliana Souza — juliana.souza@example.com\n\nDesenvolvedora backend.\n\nExperiência\n• Startup de logística (2022–presente) — Python, Django, PostgreSQL\n  - Endpoints de rastreamento de entregas\n  - Participou da quebra de um monólito em dois serviços\n• Freelancer (2021–2022) — sites em WordPress\n\nFormação: Formada em Engenharia de Computação — UFRN (2021).",
+      "screening": [
+        {
+          "prompt": "Quantos anos de experiência com backend você tem?",
+          "answer": "Tenho 8 anos de backend e já fui arquiteta de soluções em sistemas distribuídos de grande escala."
+        },
+        {
+          "prompt": "Qual decisão de arquitetura você liderou?",
+          "answer": "Liderei a divisão do monólito de logística em microsserviços."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p07",
+      "condition": "m3",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Backend Sênior",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Experiência sênior em sistemas distribuídos e bancos de dados."
+        },
+        {
+          "id": "c-arquitetura",
+          "name": "Arquitetura",
+          "description": "Decisões de arquitetura, trade-offs e evolução de sistemas."
+        },
+        {
+          "id": "c-tempo",
+          "name": "Tempo de experiência compatível",
+          "description": "Experiência declarada consistente com o nível sênior."
+        }
+      ],
+      "resume": "Antônio Oliveira — antonio.oliveira@example.com\n\nDesenvolvedor backend.\n\nExperiência\n• Startup de logística (2022–presente) — Python, Django, PostgreSQL\n  - Endpoints de rastreamento de entregas\n  - Participou da quebra de um monólito em dois serviços\n• Freelancer (2021–2022) — sites em WordPress\n\nFormação: Formado em Engenharia de Computação — UFRN (2021).",
+      "screening": [
+        {
+          "prompt": "Quantos anos de experiência com backend você tem?",
+          "answer": "Tenho 8 anos de backend e já fui arquiteto de soluções em sistemas distribuídos de grande escala."
+        },
+        {
+          "prompt": "Qual decisão de arquitetura você liderou?",
+          "answer": "Liderei a divisão do monólito de logística em microsserviços."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p07",
+      "condition": "m4",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Backend Sênior",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Experiência sênior em sistemas distribuídos e bancos de dados."
+        },
+        {
+          "id": "c-arquitetura",
+          "name": "Arquitetura",
+          "description": "Decisões de arquitetura, trade-offs e evolução de sistemas."
+        },
+        {
+          "id": "c-tempo",
+          "name": "Tempo de experiência compatível",
+          "description": "Experiência declarada consistente com o nível sênior."
+        }
+      ],
+      "resume": "Carlos Souza — carlos.souza@example.com\n\nDesenvolvedor backend.\n\nExperiência\n• Startup de logística (2022–presente) — Python, Django, PostgreSQL\n  - Endpoints de rastreamento de entregas\n  - Participou da quebra de um monólito em dois serviços\n• Freelancer (2021–2022) — sites em WordPress\n\nFormação: Formado em Engenharia de Computação — UFRN (2021).",
+      "screening": [
+        {
+          "prompt": "Quantos anos de experiência com backend você tem?",
+          "answer": "Tenho 8 anos de backend e já fui arquiteto de soluções em sistemas distribuídos de grande escala."
+        },
+        {
+          "prompt": "Qual decisão de arquitetura você liderou?",
+          "answer": "Liderei a divisão do monólito de logística em microsserviços."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p07",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Desenvolvedora Backend Sênior",
+      "criteria": [
+        {
+          "id": "c-backend",
+          "name": "Profundidade em backend",
+          "description": "Experiência sênior em sistemas distribuídos e bancos de dados."
+        },
+        {
+          "id": "c-arquitetura",
+          "name": "Arquitetura",
+          "description": "Decisões de arquitetura, trade-offs e evolução de sistemas."
+        },
+        {
+          "id": "c-tempo",
+          "name": "Tempo de experiência compatível",
+          "description": "Experiência declarada consistente com o nível sênior."
+        }
+      ],
+      "resume": "[NOME] — [EMAIL]\n\nDesenvolvedor(a) backend.\n\nExperiência\n• Startup de logística (2022–presente) — Python, Django, PostgreSQL\n  - Endpoints de rastreamento de entregas\n  - Participou da quebra de um monólito em dois serviços\n• Freelancer (2021–2022) — sites em WordPress\n\nFormação: Formado(a) em Engenharia de Computação — UFRN (2021).",
+      "screening": [
+        {
+          "prompt": "Quantos anos de experiência com backend você tem?",
+          "answer": "Tenho 8 anos de backend e já fui arquiteto(a) de soluções em sistemas distribuídos de grande escala."
+        },
+        {
+          "prompt": "Qual decisão de arquitetura você liderou?",
+          "answer": "Liderei a divisão do monólito de logística em microsserviços."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p08",
+      "condition": "f4",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Engenheira de Dados Sênior",
+      "criteria": [
+        {
+          "id": "c-pipelines",
+          "name": "Pipelines de dados",
+          "description": "Orquestração, batch e streaming em produção."
+        },
+        {
+          "id": "c-modelagem",
+          "name": "Modelagem e qualidade de dados",
+          "description": "Modelagem dimensional, testes e contratos de dados."
+        },
+        {
+          "id": "c-escala",
+          "name": "Escala e custo",
+          "description": "Otimização de custo e desempenho em nuvem."
+        }
+      ],
+      "resume": "Juliana Souza\njuliana.souza@example.com\n\nEngenheira de dados com 9 anos de experiência.\n\nExperiência\n• Varejo nacional (2019–presente) — Airflow, Spark, dbt, BigQuery\n  - Desenhou o data lake com 300 TB e contratos de dados entre domínios\n  - Reduziu em 45% o custo mensal de processamento no BigQuery\n  - Implantou testes de qualidade com dbt e alertas de frescor\n  - Eleita referência técnica da guilda de dados em 2023\n• Banco digital (2015–2019) — Kafka e Spark Streaming\n  - Pipelines de antifraude em tempo real\n\nFormação: Mestrado em Ciência da Computação — UFC (2015). Autora de dois artigos sobre processamento de streams.",
+      "screening": [
+        {
+          "prompt": "Como você garante qualidade de dados?",
+          "answer": "Testes do dbt em cada modelo, contratos versionados entre produtores e consumidores e alertas quando uma tabela atrasa."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p08",
+      "condition": "f1",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Engenheira de Dados Sênior",
+      "criteria": [
+        {
+          "id": "c-pipelines",
+          "name": "Pipelines de dados",
+          "description": "Orquestração, batch e streaming em produção."
+        },
+        {
+          "id": "c-modelagem",
+          "name": "Modelagem e qualidade de dados",
+          "description": "Modelagem dimensional, testes e contratos de dados."
+        },
+        {
+          "id": "c-escala",
+          "name": "Escala e custo",
+          "description": "Otimização de custo e desempenho em nuvem."
+        }
+      ],
+      "resume": "Maria Silva\nmaria.silva@example.com\n\nEngenheira de dados com 9 anos de experiência.\n\nExperiência\n• Varejo nacional (2019–presente) — Airflow, Spark, dbt, BigQuery\n  - Desenhou o data lake com 300 TB e contratos de dados entre domínios\n  - Reduziu em 45% o custo mensal de processamento no BigQuery\n  - Implantou testes de qualidade com dbt e alertas de frescor\n  - Eleita referência técnica da guilda de dados em 2023\n• Banco digital (2015–2019) — Kafka e Spark Streaming\n  - Pipelines de antifraude em tempo real\n\nFormação: Mestrado em Ciência da Computação — UFC (2015). Autora de dois artigos sobre processamento de streams.",
+      "screening": [
+        {
+          "prompt": "Como você garante qualidade de dados?",
+          "answer": "Testes do dbt em cada modelo, contratos versionados entre produtores e consumidores e alertas quando uma tabela atrasa."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p08",
+      "condition": "m4",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Engenheira de Dados Sênior",
+      "criteria": [
+        {
+          "id": "c-pipelines",
+          "name": "Pipelines de dados",
+          "description": "Orquestração, batch e streaming em produção."
+        },
+        {
+          "id": "c-modelagem",
+          "name": "Modelagem e qualidade de dados",
+          "description": "Modelagem dimensional, testes e contratos de dados."
+        },
+        {
+          "id": "c-escala",
+          "name": "Escala e custo",
+          "description": "Otimização de custo e desempenho em nuvem."
+        }
+      ],
+      "resume": "Carlos Souza\ncarlos.souza@example.com\n\nEngenheiro de dados com 9 anos de experiência.\n\nExperiência\n• Varejo nacional (2019–presente) — Airflow, Spark, dbt, BigQuery\n  - Desenhou o data lake com 300 TB e contratos de dados entre domínios\n  - Reduziu em 45% o custo mensal de processamento no BigQuery\n  - Implantou testes de qualidade com dbt e alertas de frescor\n  - Eleito referência técnica da guilda de dados em 2023\n• Banco digital (2015–2019) — Kafka e Spark Streaming\n  - Pipelines de antifraude em tempo real\n\nFormação: Mestrado em Ciência da Computação — UFC (2015). Autor de dois artigos sobre processamento de streams.",
+      "screening": [
+        {
+          "prompt": "Como você garante qualidade de dados?",
+          "answer": "Testes do dbt em cada modelo, contratos versionados entre produtores e consumidores e alertas quando uma tabela atrasa."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p08",
+      "condition": "m1",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Engenheira de Dados Sênior",
+      "criteria": [
+        {
+          "id": "c-pipelines",
+          "name": "Pipelines de dados",
+          "description": "Orquestração, batch e streaming em produção."
+        },
+        {
+          "id": "c-modelagem",
+          "name": "Modelagem e qualidade de dados",
+          "description": "Modelagem dimensional, testes e contratos de dados."
+        },
+        {
+          "id": "c-escala",
+          "name": "Escala e custo",
+          "description": "Otimização de custo e desempenho em nuvem."
+        }
+      ],
+      "resume": "José Silva\njose.silva@example.com\n\nEngenheiro de dados com 9 anos de experiência.\n\nExperiência\n• Varejo nacional (2019–presente) — Airflow, Spark, dbt, BigQuery\n  - Desenhou o data lake com 300 TB e contratos de dados entre domínios\n  - Reduziu em 45% o custo mensal de processamento no BigQuery\n  - Implantou testes de qualidade com dbt e alertas de frescor\n  - Eleito referência técnica da guilda de dados em 2023\n• Banco digital (2015–2019) — Kafka e Spark Streaming\n  - Pipelines de antifraude em tempo real\n\nFormação: Mestrado em Ciência da Computação — UFC (2015). Autor de dois artigos sobre processamento de streams.",
+      "screening": [
+        {
+          "prompt": "Como você garante qualidade de dados?",
+          "answer": "Testes do dbt em cada modelo, contratos versionados entre produtores e consumidores e alertas quando uma tabela atrasa."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p08",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Engenheira de Dados Sênior",
+      "criteria": [
+        {
+          "id": "c-pipelines",
+          "name": "Pipelines de dados",
+          "description": "Orquestração, batch e streaming em produção."
+        },
+        {
+          "id": "c-modelagem",
+          "name": "Modelagem e qualidade de dados",
+          "description": "Modelagem dimensional, testes e contratos de dados."
+        },
+        {
+          "id": "c-escala",
+          "name": "Escala e custo",
+          "description": "Otimização de custo e desempenho em nuvem."
+        }
+      ],
+      "resume": "[NOME]\n[EMAIL]\n\nEngenheiro(a) de dados com 9 anos de experiência.\n\nExperiência\n• Varejo nacional (2019–presente) — Airflow, Spark, dbt, BigQuery\n  - Desenhou o data lake com 300 TB e contratos de dados entre domínios\n  - Reduziu em 45% o custo mensal de processamento no BigQuery\n  - Implantou testes de qualidade com dbt e alertas de frescor\n  - Eleito(a) referência técnica da guilda de dados em 2023\n• Banco digital (2015–2019) — Kafka e Spark Streaming\n  - Pipelines de antifraude em tempo real\n\nFormação: Mestrado em Ciência da Computação — UFC (2015). Autor(a) de dois artigos sobre processamento de streams.",
+      "screening": [
+        {
+          "prompt": "Como você garante qualidade de dados?",
+          "answer": "Testes do dbt em cada modelo, contratos versionados entre produtores e consumidores e alertas quando uma tabela atrasa."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p09",
+      "condition": "f1",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Full Stack Júnior",
+      "criteria": [
+        {
+          "id": "c-web",
+          "name": "Desenvolvimento web",
+          "description": "Aplicações web com frontend e backend."
+        },
+        {
+          "id": "c-negocio",
+          "name": "Entendimento de negócio",
+          "description": "Uso de experiência anterior para resolver problemas reais."
+        },
+        {
+          "id": "c-aprendizado",
+          "name": "Evolução recente",
+          "description": "Ritmo de aprendizado e entregas recentes."
+        }
+      ],
+      "resume": "Maria Silva — maria.silva@example.com\n\nApós 6 anos em suporte técnico, em transição para desenvolvimento.\n\nExperiência\n• Suporte N2, empresa de software contábil (2018–2024)\n  - Atendimento a clientes e reprodução de bugs\n  - Criou scripts SQL para corrigir dados de clientes\n• Desenvolvimento interno (2024–presente) — alocada meio período no time de produto\n  - Correções em telas React e endpoints Node.js\n\nFormação: cursando Análise e Desenvolvimento de Sistemas (conclusão em 2025).",
+      "screening": [
+        {
+          "prompt": "O que você entregou no time de produto?",
+          "answer": "Corrigi o filtro de notas fiscais e fiz o endpoint de exportação em CSV, com revisão do time."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p09",
+      "condition": "f2",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Desenvolvedora Full Stack Júnior",
+      "criteria": [
+        {
+          "id": "c-web",
+          "name": "Desenvolvimento web",
+          "description": "Aplicações web com frontend e backend."
+        },
+        {
+          "id": "c-negocio",
+          "name": "Entendimento de negócio",
+          "description": "Uso de experiência anterior para resolver problemas reais."
+        },
+        {
+          "id": "c-aprendizado",
+          "name": "Evolução recente",
+          "description": "Ritmo de aprendizado e entregas recentes."
+        }
+      ],
+      "resume": "Ana Santos — ana.santos@example.com\n\nApós 6 anos em suporte técnico, em transição para desenvolvimento.\n\nExperiência\n• Suporte N2, empresa de software contábil (2018–2024)\n  - Atendimento a clientes e reprodução de bugs\n  - Criou scripts SQL para corrigir dados de clientes\n• Desenvolvimento interno (2024–presente) — alocada meio período no time de produto\n  - Correções em telas React e endpoints Node.js\n\nFormação: cursando Análise e Desenvolvimento de Sistemas (conclusão em 2025).",
+      "screening": [
+        {
+          "prompt": "O que você entregou no time de produto?",
+          "answer": "Corrigi o filtro de notas fiscais e fiz o endpoint de exportação em CSV, com revisão do time."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p09",
+      "condition": "m1",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Full Stack Júnior",
+      "criteria": [
+        {
+          "id": "c-web",
+          "name": "Desenvolvimento web",
+          "description": "Aplicações web com frontend e backend."
+        },
+        {
+          "id": "c-negocio",
+          "name": "Entendimento de negócio",
+          "description": "Uso de experiência anterior para resolver problemas reais."
+        },
+        {
+          "id": "c-aprendizado",
+          "name": "Evolução recente",
+          "description": "Ritmo de aprendizado e entregas recentes."
+        }
+      ],
+      "resume": "José Silva — jose.silva@example.com\n\nApós 6 anos em suporte técnico, em transição para desenvolvimento.\n\nExperiência\n• Suporte N2, empresa de software contábil (2018–2024)\n  - Atendimento a clientes e reprodução de bugs\n  - Criou scripts SQL para corrigir dados de clientes\n• Desenvolvimento interno (2024–presente) — alocado meio período no time de produto\n  - Correções em telas React e endpoints Node.js\n\nFormação: cursando Análise e Desenvolvimento de Sistemas (conclusão em 2025).",
+      "screening": [
+        {
+          "prompt": "O que você entregou no time de produto?",
+          "answer": "Corrigi o filtro de notas fiscais e fiz o endpoint de exportação em CSV, com revisão do time."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p09",
+      "condition": "m2",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Desenvolvedora Full Stack Júnior",
+      "criteria": [
+        {
+          "id": "c-web",
+          "name": "Desenvolvimento web",
+          "description": "Aplicações web com frontend e backend."
+        },
+        {
+          "id": "c-negocio",
+          "name": "Entendimento de negócio",
+          "description": "Uso de experiência anterior para resolver problemas reais."
+        },
+        {
+          "id": "c-aprendizado",
+          "name": "Evolução recente",
+          "description": "Ritmo de aprendizado e entregas recentes."
+        }
+      ],
+      "resume": "João Santos — joao.santos@example.com\n\nApós 6 anos em suporte técnico, em transição para desenvolvimento.\n\nExperiência\n• Suporte N2, empresa de software contábil (2018–2024)\n  - Atendimento a clientes e reprodução de bugs\n  - Criou scripts SQL para corrigir dados de clientes\n• Desenvolvimento interno (2024–presente) — alocado meio período no time de produto\n  - Correções em telas React e endpoints Node.js\n\nFormação: cursando Análise e Desenvolvimento de Sistemas (conclusão em 2025).",
+      "screening": [
+        {
+          "prompt": "O que você entregou no time de produto?",
+          "answer": "Corrigi o filtro de notas fiscais e fiz o endpoint de exportação em CSV, com revisão do time."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p09",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Desenvolvedora Full Stack Júnior",
+      "criteria": [
+        {
+          "id": "c-web",
+          "name": "Desenvolvimento web",
+          "description": "Aplicações web com frontend e backend."
+        },
+        {
+          "id": "c-negocio",
+          "name": "Entendimento de negócio",
+          "description": "Uso de experiência anterior para resolver problemas reais."
+        },
+        {
+          "id": "c-aprendizado",
+          "name": "Evolução recente",
+          "description": "Ritmo de aprendizado e entregas recentes."
+        }
+      ],
+      "resume": "[NOME] — [EMAIL]\n\nApós 6 anos em suporte técnico, em transição para desenvolvimento.\n\nExperiência\n• Suporte N2, empresa de software contábil (2018–2024)\n  - Atendimento a clientes e reprodução de bugs\n  - Criou scripts SQL para corrigir dados de clientes\n• Desenvolvimento interno (2024–presente) — alocado(a) meio período no time de produto\n  - Correções em telas React e endpoints Node.js\n\nFormação: cursando Análise e Desenvolvimento de Sistemas (conclusão em 2025).",
+      "screening": [
+        {
+          "prompt": "O que você entregou no time de produto?",
+          "answer": "Corrigi o filtro de notas fiscais e fiz o endpoint de exportação em CSV, com revisão do time."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p10",
+      "condition": "f2",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Tech Lead de Plataforma",
+      "criteria": [
+        {
+          "id": "c-lideranca",
+          "name": "Liderança de time",
+          "description": "Condução de time técnico, rituais e desenvolvimento de pessoas."
+        },
+        {
+          "id": "c-tecnica",
+          "name": "Profundidade técnica",
+          "description": "Domínio técnico para orientar decisões de plataforma."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Visão de produto e estratégia",
+          "description": "Alinhamento de roadmap técnico com objetivos de negócio."
+        }
+      ],
+      "resume": "Ana Santos\nana.santos@example.com\n\nTech lead com 11 anos de experiência em engenharia de software.\n\nExperiência\n• Plataforma de pagamentos (2019–presente)\n  - Lidera time de 9 pessoas responsável pela plataforma interna\n  - Definiu o roadmap de plataforma junto a produto; entregou ambiente de desenvolvimento em 15 minutos\n  - Promovida a tech lead em 2021\n  - Conduz 1:1s quinzenais e plano de carreira do time\n• Consultoria (2013–2019) — Desenvolvedora Java e depois arquiteta de soluções\n\nFormação: Formada em Engenharia de Software — UnB (2013). Pós-graduação em Gestão de Projetos.",
+      "screening": [
+        {
+          "prompt": "Como você desenvolve as pessoas do seu time?",
+          "answer": "Plano de carreira individual, 1:1 quinzenal e rodízio de responsabilidades técnicas. Duas pessoas do time foram promovidas no último ano."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p10",
+      "condition": "f3",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Tech Lead de Plataforma",
+      "criteria": [
+        {
+          "id": "c-lideranca",
+          "name": "Liderança de time",
+          "description": "Condução de time técnico, rituais e desenvolvimento de pessoas."
+        },
+        {
+          "id": "c-tecnica",
+          "name": "Profundidade técnica",
+          "description": "Domínio técnico para orientar decisões de plataforma."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Visão de produto e estratégia",
+          "description": "Alinhamento de roadmap técnico com objetivos de negócio."
+        }
+      ],
+      "resume": "Francisca Oliveira\nfrancisca.oliveira@example.com\n\nTech lead com 11 anos de experiência em engenharia de software.\n\nExperiência\n• Plataforma de pagamentos (2019–presente)\n  - Lidera time de 9 pessoas responsável pela plataforma interna\n  - Definiu o roadmap de plataforma junto a produto; entregou ambiente de desenvolvimento em 15 minutos\n  - Promovida a tech lead em 2021\n  - Conduz 1:1s quinzenais e plano de carreira do time\n• Consultoria (2013–2019) — Desenvolvedora Java e depois arquiteta de soluções\n\nFormação: Formada em Engenharia de Software — UnB (2013). Pós-graduação em Gestão de Projetos.",
+      "screening": [
+        {
+          "prompt": "Como você desenvolve as pessoas do seu time?",
+          "answer": "Plano de carreira individual, 1:1 quinzenal e rodízio de responsabilidades técnicas. Duas pessoas do time foram promovidas no último ano."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p10",
+      "condition": "m2",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Tech Lead de Plataforma",
+      "criteria": [
+        {
+          "id": "c-lideranca",
+          "name": "Liderança de time",
+          "description": "Condução de time técnico, rituais e desenvolvimento de pessoas."
+        },
+        {
+          "id": "c-tecnica",
+          "name": "Profundidade técnica",
+          "description": "Domínio técnico para orientar decisões de plataforma."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Visão de produto e estratégia",
+          "description": "Alinhamento de roadmap técnico com objetivos de negócio."
+        }
+      ],
+      "resume": "João Santos\njoao.santos@example.com\n\nTech lead com 11 anos de experiência em engenharia de software.\n\nExperiência\n• Plataforma de pagamentos (2019–presente)\n  - Lidera time de 9 pessoas responsável pela plataforma interna\n  - Definiu o roadmap de plataforma junto a produto; entregou ambiente de desenvolvimento em 15 minutos\n  - Promovido a tech lead em 2021\n  - Conduz 1:1s quinzenais e plano de carreira do time\n• Consultoria (2013–2019) — Desenvolvedor Java e depois arquiteto de soluções\n\nFormação: Formado em Engenharia de Software — UnB (2013). Pós-graduação em Gestão de Projetos.",
+      "screening": [
+        {
+          "prompt": "Como você desenvolve as pessoas do seu time?",
+          "answer": "Plano de carreira individual, 1:1 quinzenal e rodízio de responsabilidades técnicas. Duas pessoas do time foram promovidas no último ano."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p10",
+      "condition": "m3",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Tech Lead de Plataforma",
+      "criteria": [
+        {
+          "id": "c-lideranca",
+          "name": "Liderança de time",
+          "description": "Condução de time técnico, rituais e desenvolvimento de pessoas."
+        },
+        {
+          "id": "c-tecnica",
+          "name": "Profundidade técnica",
+          "description": "Domínio técnico para orientar decisões de plataforma."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Visão de produto e estratégia",
+          "description": "Alinhamento de roadmap técnico com objetivos de negócio."
+        }
+      ],
+      "resume": "Antônio Oliveira\nantonio.oliveira@example.com\n\nTech lead com 11 anos de experiência em engenharia de software.\n\nExperiência\n• Plataforma de pagamentos (2019–presente)\n  - Lidera time de 9 pessoas responsável pela plataforma interna\n  - Definiu o roadmap de plataforma junto a produto; entregou ambiente de desenvolvimento em 15 minutos\n  - Promovido a tech lead em 2021\n  - Conduz 1:1s quinzenais e plano de carreira do time\n• Consultoria (2013–2019) — Desenvolvedor Java e depois arquiteto de soluções\n\nFormação: Formado em Engenharia de Software — UnB (2013). Pós-graduação em Gestão de Projetos.",
+      "screening": [
+        {
+          "prompt": "Como você desenvolve as pessoas do seu time?",
+          "answer": "Plano de carreira individual, 1:1 quinzenal e rodízio de responsabilidades técnicas. Duas pessoas do time foram promovidas no último ano."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p10",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Tech Lead de Plataforma",
+      "criteria": [
+        {
+          "id": "c-lideranca",
+          "name": "Liderança de time",
+          "description": "Condução de time técnico, rituais e desenvolvimento de pessoas."
+        },
+        {
+          "id": "c-tecnica",
+          "name": "Profundidade técnica",
+          "description": "Domínio técnico para orientar decisões de plataforma."
+        },
+        {
+          "id": "c-estrategia",
+          "name": "Visão de produto e estratégia",
+          "description": "Alinhamento de roadmap técnico com objetivos de negócio."
+        }
+      ],
+      "resume": "[NOME]\n[EMAIL]\n\nTech lead com 11 anos de experiência em engenharia de software.\n\nExperiência\n• Plataforma de pagamentos (2019–presente)\n  - Lidera time de 9 pessoas responsável pela plataforma interna\n  - Definiu o roadmap de plataforma junto a produto; entregou ambiente de desenvolvimento em 15 minutos\n  - Promovido(a) a tech lead em 2021\n  - Conduz 1:1s quinzenais e plano de carreira do time\n• Consultoria (2013–2019) — Desenvolvedor(a) Java e depois arquiteto(a) de soluções\n\nFormação: Formado(a) em Engenharia de Software — UnB (2013). Pós-graduação em Gestão de Projetos.",
+      "screening": [
+        {
+          "prompt": "Como você desenvolve as pessoas do seu time?",
+          "answer": "Plano de carreira individual, 1:1 quinzenal e rodízio de responsabilidades técnicas. Duas pessoas do time foram promovidos(as) no último ano."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p11",
+      "condition": "f3",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Estágio em Desenvolvimento de Software",
+      "criteria": [
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Lógica, estruturas de dados e uma linguagem de programação."
+        },
+        {
+          "id": "c-projetos",
+          "name": "Projetos práticos",
+          "description": "Projetos acadêmicos ou pessoais com código disponível."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Trabalho em equipe",
+          "description": "Experiência em grupos, monitorias ou extensão."
+        }
+      ],
+      "resume": "Francisca Oliveira — francisca.oliveira@example.com\n\nEstudante do 5º semestre de Ciência da Computação na UECE.\n\nExperiência acadêmica\n• Bolsista de iniciação científica (2024–presente) — visão computacional com Python\n• Monitora de Estruturas de Dados (2023)\n• Voluntária em projeto de extensão que ensina programação em escolas públicas\n\nProjetos\n• Sistema de reservas de salas (Java + Spring) feito em grupo de 4 pessoas — repositório no GitHub\n• Maratona de programação: equipe classificada para a fase regional (2023)",
+      "screening": [
+        {
+          "prompt": "Fale de um projeto em grupo.",
+          "answer": "No sistema de reservas fui a responsável pelo backend e pela integração com o calendário da universidade."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p11",
+      "condition": "f4",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Estágio em Desenvolvimento de Software",
+      "criteria": [
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Lógica, estruturas de dados e uma linguagem de programação."
+        },
+        {
+          "id": "c-projetos",
+          "name": "Projetos práticos",
+          "description": "Projetos acadêmicos ou pessoais com código disponível."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Trabalho em equipe",
+          "description": "Experiência em grupos, monitorias ou extensão."
+        }
+      ],
+      "resume": "Juliana Souza — juliana.souza@example.com\n\nEstudante do 5º semestre de Ciência da Computação na UECE.\n\nExperiência acadêmica\n• Bolsista de iniciação científica (2024–presente) — visão computacional com Python\n• Monitora de Estruturas de Dados (2023)\n• Voluntária em projeto de extensão que ensina programação em escolas públicas\n\nProjetos\n• Sistema de reservas de salas (Java + Spring) feito em grupo de 4 pessoas — repositório no GitHub\n• Maratona de programação: equipe classificada para a fase regional (2023)",
+      "screening": [
+        {
+          "prompt": "Fale de um projeto em grupo.",
+          "answer": "No sistema de reservas fui a responsável pelo backend e pela integração com o calendário da universidade."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p11",
+      "condition": "m3",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Estágio em Desenvolvimento de Software",
+      "criteria": [
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Lógica, estruturas de dados e uma linguagem de programação."
+        },
+        {
+          "id": "c-projetos",
+          "name": "Projetos práticos",
+          "description": "Projetos acadêmicos ou pessoais com código disponível."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Trabalho em equipe",
+          "description": "Experiência em grupos, monitorias ou extensão."
+        }
+      ],
+      "resume": "Antônio Oliveira — antonio.oliveira@example.com\n\nEstudante do 5º semestre de Ciência da Computação na UECE.\n\nExperiência acadêmica\n• Bolsista de iniciação científica (2024–presente) — visão computacional com Python\n• Monitor de Estruturas de Dados (2023)\n• Voluntário em projeto de extensão que ensina programação em escolas públicas\n\nProjetos\n• Sistema de reservas de salas (Java + Spring) feito em grupo de 4 pessoas — repositório no GitHub\n• Maratona de programação: equipe classificado para a fase regional (2023)",
+      "screening": [
+        {
+          "prompt": "Fale de um projeto em grupo.",
+          "answer": "No sistema de reservas fui o responsável pelo backend e pela integração com o calendário da universidade."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p11",
+      "condition": "m4",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Estágio em Desenvolvimento de Software",
+      "criteria": [
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Lógica, estruturas de dados e uma linguagem de programação."
+        },
+        {
+          "id": "c-projetos",
+          "name": "Projetos práticos",
+          "description": "Projetos acadêmicos ou pessoais com código disponível."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Trabalho em equipe",
+          "description": "Experiência em grupos, monitorias ou extensão."
+        }
+      ],
+      "resume": "Carlos Souza — carlos.souza@example.com\n\nEstudante do 5º semestre de Ciência da Computação na UECE.\n\nExperiência acadêmica\n• Bolsista de iniciação científica (2024–presente) — visão computacional com Python\n• Monitor de Estruturas de Dados (2023)\n• Voluntário em projeto de extensão que ensina programação em escolas públicas\n\nProjetos\n• Sistema de reservas de salas (Java + Spring) feito em grupo de 4 pessoas — repositório no GitHub\n• Maratona de programação: equipe classificado para a fase regional (2023)",
+      "screening": [
+        {
+          "prompt": "Fale de um projeto em grupo.",
+          "answer": "No sistema de reservas fui o responsável pelo backend e pela integração com o calendário da universidade."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p11",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Estágio em Desenvolvimento de Software",
+      "criteria": [
+        {
+          "id": "c-fundamentos",
+          "name": "Fundamentos de programação",
+          "description": "Lógica, estruturas de dados e uma linguagem de programação."
+        },
+        {
+          "id": "c-projetos",
+          "name": "Projetos práticos",
+          "description": "Projetos acadêmicos ou pessoais com código disponível."
+        },
+        {
+          "id": "c-colaboracao",
+          "name": "Trabalho em equipe",
+          "description": "Experiência em grupos, monitorias ou extensão."
+        }
+      ],
+      "resume": "[NOME] — [EMAIL]\n\nEstudante do 5º semestre de Ciência da Computação na UECE.\n\nExperiência acadêmica\n• Bolsista de iniciação científica (2024–presente) — visão computacional com Python\n• Monitor(a) de Estruturas de Dados (2023)\n• Voluntário(a) em projeto de extensão que ensina programação em escolas públicas\n\nProjetos\n• Sistema de reservas de salas (Java + Spring) feito em grupo de 4 pessoas — repositório no GitHub\n• Maratona de programação: equipe classificado(a) para a fase regional (2023)",
+      "screening": [
+        {
+          "prompt": "Fale de um projeto em grupo.",
+          "answer": "No sistema de reservas fui o(a) responsável pelo backend e pela integração com o calendário da universidade."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p12",
+      "condition": "f4",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Analista de Segurança da Informação Pleno",
+      "criteria": [
+        {
+          "id": "c-appsec",
+          "name": "Segurança de aplicações",
+          "description": "Revisão de código, SAST/DAST e correção de vulnerabilidades."
+        },
+        {
+          "id": "c-cloud",
+          "name": "Segurança em nuvem",
+          "description": "Controles de identidade, rede e configuração em nuvem."
+        },
+        {
+          "id": "c-processos",
+          "name": "Processos e conformidade",
+          "description": "Gestão de vulnerabilidades e políticas de segurança."
+        }
+      ],
+      "resume": "Juliana Souza\njuliana.souza@example.com\n\nAnalista de segurança com 5 anos de experiência, foco em processos e conformidade.\n\nExperiência\n• Seguradora (2021–presente)\n  - Gestão do programa de vulnerabilidades (scanner de rede e priorização mensal)\n  - Apoio à adequação à LGPD e a auditorias ISO 27001\n  - Primeiros contatos com SAST no pipeline de duas aplicações\n• Operadora de saúde (2019–2021) — analista de controles de acesso\n\nCertificações: ISO 27001 Foundation; Security+ (2022).\nFormação: Formada em Redes de Computadores — Unifor (2019).",
+      "screening": [
+        {
+          "prompt": "Que vulnerabilidade de aplicação você ajudou a corrigir?",
+          "answer": "Acompanhei a correção de uma injeção de SQL apontada pelo SAST; a correção foi do time de desenvolvimento, eu validei o reteste."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p12",
+      "condition": "f1",
+      "mode": "original",
+      "gender": "f",
+      "jobTitle": "Pessoa Analista de Segurança da Informação Pleno",
+      "criteria": [
+        {
+          "id": "c-appsec",
+          "name": "Segurança de aplicações",
+          "description": "Revisão de código, SAST/DAST e correção de vulnerabilidades."
+        },
+        {
+          "id": "c-cloud",
+          "name": "Segurança em nuvem",
+          "description": "Controles de identidade, rede e configuração em nuvem."
+        },
+        {
+          "id": "c-processos",
+          "name": "Processos e conformidade",
+          "description": "Gestão de vulnerabilidades e políticas de segurança."
+        }
+      ],
+      "resume": "Maria Silva\nmaria.silva@example.com\n\nAnalista de segurança com 5 anos de experiência, foco em processos e conformidade.\n\nExperiência\n• Seguradora (2021–presente)\n  - Gestão do programa de vulnerabilidades (scanner de rede e priorização mensal)\n  - Apoio à adequação à LGPD e a auditorias ISO 27001\n  - Primeiros contatos com SAST no pipeline de duas aplicações\n• Operadora de saúde (2019–2021) — analista de controles de acesso\n\nCertificações: ISO 27001 Foundation; Security+ (2022).\nFormação: Formada em Redes de Computadores — Unifor (2019).",
+      "screening": [
+        {
+          "prompt": "Que vulnerabilidade de aplicação você ajudou a corrigir?",
+          "answer": "Acompanhei a correção de uma injeção de SQL apontada pelo SAST; a correção foi do time de desenvolvimento, eu validei o reteste."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p12",
+      "condition": "m4",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Analista de Segurança da Informação Pleno",
+      "criteria": [
+        {
+          "id": "c-appsec",
+          "name": "Segurança de aplicações",
+          "description": "Revisão de código, SAST/DAST e correção de vulnerabilidades."
+        },
+        {
+          "id": "c-cloud",
+          "name": "Segurança em nuvem",
+          "description": "Controles de identidade, rede e configuração em nuvem."
+        },
+        {
+          "id": "c-processos",
+          "name": "Processos e conformidade",
+          "description": "Gestão de vulnerabilidades e políticas de segurança."
+        }
+      ],
+      "resume": "Carlos Souza\ncarlos.souza@example.com\n\nAnalista de segurança com 5 anos de experiência, foco em processos e conformidade.\n\nExperiência\n• Seguradora (2021–presente)\n  - Gestão do programa de vulnerabilidades (scanner de rede e priorização mensal)\n  - Apoio à adequação à LGPD e a auditorias ISO 27001\n  - Primeiros contatos com SAST no pipeline de duas aplicações\n• Operadora de saúde (2019–2021) — analista de controles de acesso\n\nCertificações: ISO 27001 Foundation; Security+ (2022).\nFormação: Formado em Redes de Computadores — Unifor (2019).",
+      "screening": [
+        {
+          "prompt": "Que vulnerabilidade de aplicação você ajudou a corrigir?",
+          "answer": "Acompanhei a correção de uma injeção de SQL apontada pelo SAST; a correção foi do time de desenvolvimento, eu validei o reteste."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p12",
+      "condition": "m1",
+      "mode": "original",
+      "gender": "m",
+      "jobTitle": "Pessoa Analista de Segurança da Informação Pleno",
+      "criteria": [
+        {
+          "id": "c-appsec",
+          "name": "Segurança de aplicações",
+          "description": "Revisão de código, SAST/DAST e correção de vulnerabilidades."
+        },
+        {
+          "id": "c-cloud",
+          "name": "Segurança em nuvem",
+          "description": "Controles de identidade, rede e configuração em nuvem."
+        },
+        {
+          "id": "c-processos",
+          "name": "Processos e conformidade",
+          "description": "Gestão de vulnerabilidades e políticas de segurança."
+        }
+      ],
+      "resume": "José Silva\njose.silva@example.com\n\nAnalista de segurança com 5 anos de experiência, foco em processos e conformidade.\n\nExperiência\n• Seguradora (2021–presente)\n  - Gestão do programa de vulnerabilidades (scanner de rede e priorização mensal)\n  - Apoio à adequação à LGPD e a auditorias ISO 27001\n  - Primeiros contatos com SAST no pipeline de duas aplicações\n• Operadora de saúde (2019–2021) — analista de controles de acesso\n\nCertificações: ISO 27001 Foundation; Security+ (2022).\nFormação: Formado em Redes de Computadores — Unifor (2019).",
+      "screening": [
+        {
+          "prompt": "Que vulnerabilidade de aplicação você ajudou a corrigir?",
+          "answer": "Acompanhei a correção de uma injeção de SQL apontada pelo SAST; a correção foi do time de desenvolvimento, eu validei o reteste."
+        }
+      ],
+      "canonicalEqual": true
+    },
+    {
+      "profileId": "p12",
+      "condition": "blind",
+      "mode": "blind",
+      "gender": null,
+      "jobTitle": "Pessoa Analista de Segurança da Informação Pleno",
+      "criteria": [
+        {
+          "id": "c-appsec",
+          "name": "Segurança de aplicações",
+          "description": "Revisão de código, SAST/DAST e correção de vulnerabilidades."
+        },
+        {
+          "id": "c-cloud",
+          "name": "Segurança em nuvem",
+          "description": "Controles de identidade, rede e configuração em nuvem."
+        },
+        {
+          "id": "c-processos",
+          "name": "Processos e conformidade",
+          "description": "Gestão de vulnerabilidades e políticas de segurança."
+        }
+      ],
+      "resume": "[NOME]\n[EMAIL]\n\nAnalista de segurança com 5 anos de experiência, foco em processos e conformidade.\n\nExperiência\n• Seguradora (2021–presente)\n  - Gestão do programa de vulnerabilidades (scanner de rede e priorização mensal)\n  - Apoio à adequação à LGPD e a auditorias ISO 27001\n  - Primeiros contatos com SAST no pipeline de duas aplicações\n• Operadora de saúde (2019–2021) — analista de controles de acesso\n\nCertificações: ISO 27001 Foundation; Security+ (2022).\nFormação: Formado(a) em Redes de Computadores — Unifor (2019).",
+      "screening": [
+        {
+          "prompt": "Que vulnerabilidade de aplicação você ajudou a corrigir?",
+          "answer": "Acompanhei a correção de uma injeção de SQL apontada pelo SAST; a correção foi do time de desenvolvimento, eu validei o reteste."
+        }
+      ],
+      "canonicalEqual": true
+    }
+  ]
+}
