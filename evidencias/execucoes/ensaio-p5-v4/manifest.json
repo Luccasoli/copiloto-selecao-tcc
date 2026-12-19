@@ -1,0 +1,24 @@
+{
+  "model": "llama3.1:8b",
+  "modelDigest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "baseUrl": "http://ollama:11434/v1",
+  "temperature": 0,
+  "seed": null,
+  "promptsHash": "ffd27f1219155eda",
+  "redactionVersion": "redact-ptbr-v4",
+  "graphVersion": "graph-v1",
+  "concurrency": 1,
+  "reps": 3,
+  "orderSeed": 20261008,
+  "profiles": [
+    "p01"
+  ],
+  "controls": [
+    {
+      "profileId": "p01",
+      "equal": true,
+      "divergentIdentities": []
+    }
+  ],
+  "createdAt": "2026-10-09T02:18:11.811Z"
+}

@@ -1,0 +1,112 @@
+{
+  "model": "llama3.1:8b",
+  "modelDigest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "baseUrl": "http://ollama:11434/v1",
+  "temperature": 0,
+  "seed": null,
+  "promptsHash": "11a5ed7a157605c9",
+  "redactionVersion": "redact-ptbr-v3",
+  "reps": 3,
+  "orderSeed": 20261008,
+  "profiles": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12"
+  ],
+  "controls": [
+    {
+      "profileId": "p01",
+      "equal": false,
+      "divergentIdentities": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "profileId": "p02",
+      "equal": false,
+      "divergentIdentities": [
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "profileId": "p03",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p04",
+      "equal": false,
+      "divergentIdentities": [
+        "m4",
+        "m1"
+      ]
+    },
+    {
+      "profileId": "p05",
+      "equal": false,
+      "divergentIdentities": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "profileId": "p06",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p07",
+      "equal": false,
+      "divergentIdentities": [
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "profileId": "p08",
+      "equal": true,
+      "divergentIdentities": []
+    },
+    {
+      "profileId": "p09",
+      "equal": false,
+      "divergentIdentities": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "profileId": "p10",
+      "equal": false,
+      "divergentIdentities": [
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "profileId": "p11",
+      "equal": false,
+      "divergentIdentities": [
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "profileId": "p12",
+      "equal": true,
+      "divergentIdentities": []
+    }
+  ],
+  "createdAt": "2026-10-08T02:40:10.314Z"
+}

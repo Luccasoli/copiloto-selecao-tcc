@@ -1,0 +1,6 @@
+mode,node,runs,errors,meanLatencyMs,maxLatencyMs,attempts,failedAttempts,totalTokens,meanTokens
+blind,redact,18,0,0.8,1.2,0,0,0,0
+blind,criterion,18,0,2852.8,8035.3,18,0,22204,1233.6
+blind,consistency,18,0,2404.1,4138.1,18,0,23429,1301.6
+blind,consolidator,18,0,2542.4,4813.6,18,0,9960,553.3
+blind,locate_evidence,18,0,1,2.5,0,0,0,0
