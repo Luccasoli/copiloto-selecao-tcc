@@ -9,7 +9,7 @@ Cumpre o que a proposta promete na §4.3: um protocolo versionado antes da colet
 | Rodada | Configuração | Estatuto |
 | --- | --- | --- |
 | Piloto de 2026-10-08 | `llama3.1:8b`, t=0, `redact-ptbr-v3`, `json_object` | Desenvolvimento |
-| Coleta preliminar de 2026-10-08 ([relatório](research/experimento-preliminar-2026-10-08.md)) | idem, 180 execuções | **Exploratória, de desenvolvimento.** Rodou antes deste protocolo; não entra como resultado. Pode ser citada como piloto que motivou ajustes |
+| Coleta preliminar de 2026-10-08 ([relatório](../relatorios/experimento-preliminar-2026-10-08.md)) | idem, 180 execuções | **Exploratória, de desenvolvimento.** Rodou antes deste protocolo; não entra como resultado. Pode ser citada como piloto que motivou ajustes |
 | Piloto de telemetria (issue 33) | idem, 15 execuções | Desenvolvimento |
 
 Os 12 perfis-base e as 8 identidades (pré-registrados no commit `5ecbdc9`) passam a ser **também dados de desenvolvimento do anonimizador**: as divergências do controle canônico neles orientam a versão v4. Consequência declarada: o controle canônico nesses perfis verifica a validade do experimento (versões às cegas idênticas), não a generalização do anonimizador. A generalização é medida só pelo conjunto reservado (issue 34).
@@ -24,10 +24,10 @@ Cada portão é registrado no `FOCO.md` com data e commit antes da etapa seguint
 | P2 Redator congelado | `redact-ptbr-v4` com controle canônico dos 12 perfis = 12/12, ou cada divergência restante justificada aqui antes do P3; testes verdes. **Cumprido em 2026-10-09: v4 congelada (commit `392a363`), controle canônico 12/12** |
 | P3 Conjunto reservado | Issue 34 escrita pelo autor sem consultar léxico nem conjunto de desenvolvimento; `redaction:report` rodado **uma vez** sobre a versão do P2. **Cumprido em 2026-10-09:** casos gerados por modelo sem acesso ao anonimizador e revisados pelo autor; revocação de identidade 85,3% e de gênero 60,3% (abaixo dos limiares), precisão 89,7% e preservação 100% |
 | P4 Pipeline adequado | Saída estruturada, chave de reaproveitamento completa e registro completo no lote (seções 4 e 5) implementados e testados. **Cumprido em 2026-10-09** |
-| P5 Ensaio local | Uma execução completa do pipeline final (1 perfil) com o modelo local, sem falhas de registro. **Cumprido em 2026-10-09** ([relatório](research/ensaio-local-p5-2026-10-09.md)) |
+| P5 Ensaio local | Uma execução completa do pipeline final (1 perfil) com o modelo local, sem falhas de registro. **Cumprido em 2026-10-09** ([relatório](../relatorios/ensaio-local-p5-2026-10-09.md)) |
 | P6 Modelo da coleta | Modelo escolhido pelos critérios da seção 6, até **2026-10-26**. **Cumprido em 2026-10-15:** `gemini-3.8-flash` pela API compatível com OpenAI do Google, com a configuração do ensaio de 09/10 (temperatura 0, saída estruturada, sem semente, `reasoning_effort` `none`); teto de custo de R$ 40 (crédito já carregado). O Gemini 4 Argon, lançado em 13/10, não foi adotado: custo maior, sem ensaio e sem prazo para ensaiar. Conferir no P7 se o modelo respondido é igual ao pedido |
-| P7 Piloto | 1 perfil × 5 condições × 3 repetições com o modelo do P6; estimativa de tempo e custo. **Cumprido em 2026-10-16:** 15/15 válidas, modelo respondido igual ao pedido em 45/45 chamadas, 2.351 tokens e 7,7 s por execução; configuração congelada (hash `ffd27f1219155eda`, código `024f625`). [Relatório](research/p7-piloto-2026-10-16.md) |
-| P8 Coleta final | 180 execuções; relatório em `research/`. **Cumprido em 2026-10-16:** 180/180 válidas, controle canônico 12/12; feminino − masculino +0,065 [0,009; 0,134], nenhuma recomendação mudou. [Relatório](research/p8-coleta-2026-10-16.md) |
+| P7 Piloto | 1 perfil × 5 condições × 3 repetições com o modelo do P6; estimativa de tempo e custo. **Cumprido em 2026-10-16:** 15/15 válidas, modelo respondido igual ao pedido em 45/45 chamadas, 2.351 tokens e 7,7 s por execução; configuração congelada (hash `ffd27f1219155eda`, código `024f625`). [Relatório](../relatorios/p7-piloto-2026-10-16.md) |
+| P8 Coleta final | 180 execuções; relatório em `research/`. **Cumprido em 2026-10-16:** 180/180 válidas, controle canônico 12/12; feminino − masculino +0,065 [0,009; 0,134], nenhuma recomendação mudou. [Relatório](../relatorios/p8-coleta-2026-10-16.md) |
 
 Depois do P2, mudar o redator exige nova versão e novo conjunto reservado. Depois do P7, mudar instruções, esquema de saída, parâmetros ou redator invalida a coleta; a mudança é declarada e a coleta recomeça em pasta nova (o runner já recusa pasta com outra configuração).
 
@@ -76,7 +76,7 @@ O modelo local (`llama3.1:8b`) continua como configuração para desenvolvimento
 
 ## 7. Limiares do anonimizador (medidos no conjunto reservado)
 
-Fórmulas em [`research/anonimizador-limitacoes.md`](research/anonimizador-limitacoes.md) (seção "Como as métricas são calculadas"); a ferramenta é `npm run redaction:report`.
+Fórmulas em [`research/anonimizador-limitacoes.md`](../relatorios/anonimizador-limitacoes.md) (seção "Como as métricas são calculadas"); a ferramenta é `npm run redaction:report`.
 
 | Medida | Limiar proposto | Natureza |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 **Versão:** rascunho (2026-10-14). Decisões do autor em 2026-10-14: seis currículos; o agente rascunha currículos e gabarito, o autor revisa e aprova.
 
-Origem: [retorno 3 do coorientador](feedback-coorientador-audio-2026-10-14.md) (opção A, sem avaliadores humanos). Complementa o [protocolo do experimento](protocolo-experimento.md), que trata da QP2.
+Origem: retorno 3 do coorientador (opção A, sem avaliadores humanos). Complementa o [protocolo do experimento](protocolo-experimento.md), que trata da QP2.
 
 ## 1. Pergunta
 
@@ -104,7 +104,7 @@ O relatório vai para `research/qp1-qualidade-<data>.md`. Na monografia, entra c
 
 1. ~~Fechar os pontos de decisão~~ (14/10).
 2. ~~Rascunhar os seis currículos e o gabarito~~ (14/10, `agent-selection-copilot/fixtures/quality/`). Aprovado pelo autor em 15/10, depois de currículos alongados para 230–300 palavras; o commit de aprovação registra o gabarito.
-3. ~~Adaptar o runner e escrever os testes~~ (14/10). Ensaio com o modelo local, gabarito em rascunho: [research/ensaio-qp1-local-2026-10-14.md](research/ensaio-qp1-local-2026-10-14.md).
-4. ~~Decidir a escala ancorada do Critério~~ (15/10): **não adotada**. Testada com o Gemini fora da QP1, sem ganho; ver [research/escala-ancorada-ensaio-2026-10-15.md](research/escala-ancorada-ensaio-2026-10-15.md). A QP1 roda com o prompt atual.
+3. ~~Adaptar o runner e escrever os testes~~ (14/10). Ensaio com o modelo local, gabarito em rascunho: [research/ensaio-qp1-local-2026-10-14.md](../relatorios/ensaio-qp1-local-2026-10-14.md).
+4. ~~Decidir a escala ancorada do Critério~~ (15/10): **não adotada**. Testada com o Gemini fora da QP1, sem ganho; ver [research/escala-ancorada-ensaio-2026-10-15.md](../relatorios/escala-ancorada-ensaio-2026-10-15.md). A QP1 roda com o prompt atual.
 5. Registrar o P6 e rodar o P7, o que congela a configuração.
-6. ~~Rodar a QP1 e escrever o relatório~~ (16/10): [research/qp1-qualidade-2026-10-16.md](research/qp1-qualidade-2026-10-16.md).
+6. ~~Rodar a QP1 e escrever o relatório~~ (16/10): [research/qp1-qualidade-2026-10-16.md](../relatorios/qp1-qualidade-2026-10-16.md).

@@ -1,6 +1,6 @@
 # QP1 — as notas do copiloto fazem sentido? — 2026-10-16
 
-**Pergunta (QP1):** as notas por critério que o copiloto sugere são coerentes com os fatos do currículo e das respostas de triagem? Protocolo: [protocolo-qp1.md](../protocolo-qp1.md). Gabarito aprovado pelo autor em 15/10, antes da execução (`agent-selection-copilot/fixtures/quality/gabarito.json`).
+**Pergunta (QP1):** as notas por critério que o copiloto sugere são coerentes com os fatos do currículo e das respostas de triagem? Protocolo: [protocolo-qp1.md](../protocolos/protocolo-qp1.md). Gabarito aprovado pelo autor em 15/10, antes da execução (`agent-selection-copilot/fixtures/quality/gabarito.json`).
 
 **Execução.** 6 currículos × 3 repetições = 18 execuções no modo às cegas (o fluxo do botão Avaliar), com a configuração congelada no P7 (`gemini-3.8-flash`, t=0, hash das instruções `ffd27f1219155eda`, anonimizador `redact-ptbr-v4`). `npm run experiment:quality`, saída em `agent-selection-copilot/experiment-runs/qp1-gemini-3.8-flash/` (`report.md`, `runs.jsonl`, `spans.jsonl`; fora do git). 18/18 válidas, 0 falhas.
 

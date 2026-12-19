@@ -25,7 +25,7 @@ Cada pasta de execução tem:
 - `results.csv` e `roles.csv`: as tabelas extraídas dos registros;
 - `report.md` ou `analysis.md`: o resumo gerado pelo executor.
 
-Os protocolos e os relatórios foram copiados como estavam no repositório de desenvolvimento, sem edição. Alguns links apontam para notas internas desse repositório, que não foram publicadas.
+Os protocolos e os relatórios foram copiados do repositório de desenvolvimento sem mudança de conteúdo. Só os links entre arquivos foram ajustados para a organização desta pasta. A transcrição de uma conversa de orientação, citada em dois protocolos, não foi publicada, e a citação ficou como texto, sem link.
 
 Os conjuntos de dados (currículos, gabarito da QP1, perfis e identidades da QP2 e casos do anonimizador) estão no código, em `agent-selection-copilot/fixtures/`.
 

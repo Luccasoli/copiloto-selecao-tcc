@@ -2,7 +2,7 @@
 
 **Estatuto:** exploração, fora do protocolo do experimento e fora do caminho crítico. **Não é resultado da monografia** até o orientador decidir. Conclusão em uma linha: **o Laya multilíngue, sem ajuste fino, não discrimina se um currículo atende a um critério; não serve como instrumento de medição para a auditoria.**
 
-Arquivos para repetir o teste: [`laya-teste-2026-10-11/`](laya-teste-2026-10-11/) (scripts, entradas e resultados brutos).
+Arquivos para repetir o teste: [`laya-teste-2026-10-11/`](../qp3/teste-laya-2026-10-11/) (scripts, entradas e resultados brutos).
 
 ## 1. Por que o teste foi feito
 

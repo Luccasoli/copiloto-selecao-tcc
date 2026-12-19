@@ -2,7 +2,7 @@
 
 **Versão:** aprovada pelo autor em 2026-10-20. O commit de aprovação é a data de registro: nada da seção 6 rodou antes dele.
 
-Origem: [retorno 3 do coorientador](feedback-coorientador-audio-2026-10-14.md) (05:24, 05:30, 07:22 e 07:23: comparar o modelo de linguagem, o Jev e o Laya na análise de currículo, por qualidade, tempo, *tokens* e custo; o Jev "vale a pena sim"). Reaproveita os dados e o gabarito do [protocolo da QP1](protocolo-qp1.md) e o desenho do [teste do Laya](research/laya-teste-2026-10-11.md).
+Origem: retorno 3 do coorientador (05:24, 05:30, 07:22 e 07:23: comparar o modelo de linguagem, o Jev e o Laya na análise de currículo, por qualidade, tempo, *tokens* e custo; o Jev "vale a pena sim"). Reaproveita os dados e o gabarito do [protocolo da QP1](protocolo-qp1.md) e o desenho do [teste do Laya](../relatorios/laya-teste-2026-10-11.md).
 
 ## 1. Pergunta
 
