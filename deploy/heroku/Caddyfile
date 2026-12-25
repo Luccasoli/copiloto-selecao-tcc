@@ -1,0 +1,45 @@
+# O Heroku cuida do HTTPS; o Caddy escuta em $PORT, separa os portais pelo endereço
+# e pede senha. A API manda "Authorization: Bearer", que tomaria o lugar da senha
+# do navegador: por isso a senha vale para as páginas, que entregam um cookie, e
+# /api e /selection-copilot só respondem a quem tem esse cookie.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+(portal) {
+	@semcookie not header Cookie *demo_gate={$GATE_SECRET}*
+
+	handle_path /api/* {
+		respond @semcookie 401
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle_path /selection-copilot/* {
+		respond @semcookie 401
+		reverse_proxy 127.0.0.1:3002
+	}
+
+	handle {
+		basic_auth {
+			{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+		}
+		header Set-Cookie "demo_gate={$GATE_SECRET}; Path=/; HttpOnly; Secure; SameSite=Strict"
+		reverse_proxy 127.0.0.1:{args[0]}
+	}
+}
+
+:{$PORT} {
+	@recrutador host {$RECRUITER_HOST}
+	handle @recrutador {
+		import portal 5173
+	}
+
+	@candidato host {$CANDIDATE_HOST}
+	handle @candidato {
+		import portal 5174
+	}
+
+	respond 404
+}
